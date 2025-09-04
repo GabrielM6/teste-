@@ -1,0 +1,74 @@
+<div
+  (mouseenter)="showButton = true"
+  (mouseleave)="showButton = false"
+  class="card p-6 relative hover:shadow-lg transition duration-200 ease-out-swift flex flex-col items-center">
+  <div
+    [ngClass]="iconClass"
+    class="rounded-full w-12 h-12 flex items-center justify-center">
+    <mat-icon [svgIcon]="icon"></mat-icon>
+  </div>
+
+  <h2 class="display-2 font-bold mt-4 mb-2">{{ value }}</h2>
+  <h3 class="subheading-2 font-medium text-secondary m-0">{{ label }}</h3>
+
+  <h4
+    [class.text-green-600]="change > 0"
+    [class.text-red-600]="change <= 0"
+    class="subheading-1 font-medium mt-4 mb-0 flex items-center">
+    <mat-icon
+      *ngIf="change > 0"
+      class="icon-sm"
+      svgIcon="mat:arrow_drop_up"></mat-icon>
+    <mat-icon
+      *ngIf="change <= 0"
+      class="icon-sm"
+      svgIcon="mat:arrow_drop_down"></mat-icon>
+    <span>{{ change }}{{ unit === 'percent' ? '%' : 'min' }}</span>
+  </h4>
+
+  <button
+    *ngIf="helpText"
+    [matTooltip]="helpText"
+    class="absolute top-0 left-0 mt-2 ml-2 text-hint"
+    mat-icon-button
+    matTooltipPosition="after"
+    type="button">
+    <mat-icon class="icon-sm" svgIcon="mat:help"></mat-icon>
+  </button>
+
+  <div *ngIf="showButton" class="absolute -top-3 -right-3 bg-foreground shadow-xl">
+    
+  </div>
+
+  <!--<vex-tooltip *ngIf="showButton"
+  @tooltipAnim
+    value={{value}}
+    oldValue={{oldValue}}
+    change={{change}}
+    tooltip={{tooltip}}
+    posicao={{posicao}}
+    class="absolute left-1/2 -translate-x-1/2 mt-2 w-72 p-4 rounded bg-white border border-gray-300 shadow-lg text-sm text-gray-700
+                z-[999] tooltip" >
+    
+  </vex-tooltip>-->
+
+  <div class="p-2 absolute left-1/2 -translate-x-1/2 mt-2 w-72 p-4 rounded bg-white border border-gray-300 shadow-lg text-sm text-gray-700
+                z-[999] tooltip" *ngIf="showButton" [ngClass]="{'bottom-full': posicao === 'cima','top-full': posicao === 'baixo'}">
+    <strong>Detalhes do período</strong><br>
+    <span>Valor atual:</span> {{value}}<br />
+    <span>Valor anterior:</span> {{oldValue}}<br />
+    <span>Variação:</span> {{change}}%<br />
+    <span>{{tooltip}}</span>
+  </div>
+
+  <button
+    (click)="openSheet()"
+    *ngIf="showButton"
+    @scaleInOut
+    class="absolute -top-3 -right-3 bg-foreground shadow-xl"
+    color="primary"
+    mat-icon-button
+    type="button">
+    <mat-icon svgIcon="mat:share"></mat-icon>
+  </button>
+</div>
