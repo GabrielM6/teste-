@@ -16,6 +16,7 @@ import { DashboardService, DateFilter, PresetType } from 'src/app/services/dashb
 import { TableColumn } from '@vex/interfaces/table-column.interface';
 import { FormsModule } from '@angular/forms';
 import { interval, Subscription } from 'rxjs';
+import { StatusInstanceComponent } from 'src/app/layouts/components/status-instance/status-instance.component';
 
 
 
@@ -31,7 +32,7 @@ import { interval, Subscription } from 'rxjs';
     MatInputModule,
     MatIconModule,
     MatButtonModule,
-    MatProgressSpinnerModule, MatChipsModule, CommonModule, WidgetTableComponent, FormsModule],
+    MatProgressSpinnerModule, MatChipsModule, CommonModule, WidgetTableComponent, FormsModule, StatusInstanceComponent],
   templateUrl: './leads.component.html',
   styleUrl: './leads.component.scss'
 })
@@ -55,7 +56,7 @@ export class LeadsComponent {
       },
       {
         label: 'Follow-up',
-        property: 'follow',
+        property: 'follow_up',
         type: 'text',
         cssClasses: ['text-secondary']
       },

@@ -44,7 +44,7 @@ export class NavigationLoaderService {
           {
             type: 'link',
             label: 'Configurações',
-            route: '/',
+            route: '/config',
             icon: 'mat:settings',
             routerLinkActiveOptions: { exact: true }
           }])

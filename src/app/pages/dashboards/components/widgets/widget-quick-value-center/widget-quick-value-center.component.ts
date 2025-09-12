@@ -51,7 +51,7 @@ import { trigger, state, style, transition, animate } from '@angular/animations'
 })
 export class WidgetQuickValueCenterComponent implements OnInit {
   @Input({ required: true }) icon!: string;
-  @Input({ required: true }) value!: string;
+  @Input({ required: true }) value!: number;
   @Input({ required: true }) label!: string;
   @Input({ required: true }) change!: number;
   @Input({ required: true }) oldValue!: number;

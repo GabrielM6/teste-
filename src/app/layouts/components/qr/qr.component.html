@@ -1,0 +1,27 @@
+<form [formGroup]="form" (ngSubmit)="conectar()" class="flex w-full items-center gap-4">
+  <div *ngIf="instancias.length" class="mt-2">
+    <label class="text-lg text-gray-600">Instância:</label>
+    <select formControlName="instancia" class="border rounded px-2 py-1 ml-1">
+      <option *ngFor="let i of instancias" [value]="i.nome">{{ i.nome }}</option>
+    </select>
+  </div>
+
+  <div class="mt-2">
+    <button type="submit" mat-flat-button color="primary" *ngIf="statusReady && status !== 'open'">
+      Gerar QRCODE
+    </button>
+  </div>
+</form>
+
+<div *ngIf="qrUrl && status !== 'open'" class="mt-2">
+  <img [src]="qrUrl" alt="QR Code" style="max-width:320px">
+</div>
+
+<p *ngIf=" status==='waiting'" class="mt-2 px-3 py-2 rounded border bg-amber-100 border-amber-200 text-amber-800">Aguardando conexão…</p>
+
+<div *ngIf="status==='open'"
+     class="mt-2 px-3 py-2 rounded border bg-emerald-100 border-emerald-200 text-emerald-800">
+  Conectado!
+</div>
+
+<p *ngIf="status==='close'" class="mt-2 text-rose-700">Não foi possível conectar.</p>

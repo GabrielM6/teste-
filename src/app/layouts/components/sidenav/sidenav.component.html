@@ -60,9 +60,9 @@
       <img
         alt="User Avatar"
         class="vex-sidenav-user__image flex-none"
-        src="../../../../assets/img/avatars/1.jpg" />
+        [src]="profileImage" />
       <div class="vex-sidenav-user__content flex-auto">
-        <div class="vex-sidenav-user__title">David Smith</div>
+        <div class="vex-sidenav-user__title">{{ profile.name }}</div>
         <div class="vex-sidenav-user__subtitle">Product Manager</div>
       </div>
       <mat-icon

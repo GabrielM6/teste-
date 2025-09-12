@@ -1,20 +1,12 @@
 import { Component } from '@angular/core';
-import { defaultChartOptions } from '@vex/utils/default-chart-options';
-import { TableColumn } from '@vex/interfaces/table-column.interface';
-import { WidgetTableComponent } from '../components/widgets/widget-table/widget-table.component';
-import { WidgetLargeChartComponent } from '../components/widgets/widget-large-chart/widget-large-chart.component';
 import { WidgetQuickValueCenterComponent } from '../components/widgets/widget-quick-value-center/widget-quick-value-center.component';
-import { WidgetLargeGoalChartComponent } from '../components/widgets/widget-large-goal-chart/widget-large-goal-chart.component';
-import { WidgetQuickLineChartComponent } from '../components/widgets/widget-quick-line-chart/widget-quick-line-chart.component';
-import { WidgetAssistantComponent } from '../components/widgets/widget-assistant/widget-assistant.component';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import { VexBreadcrumbsComponent } from '@vex/components/vex-breadcrumbs/vex-breadcrumbs.component';
-import { VexSecondaryToolbarComponent } from '@vex/components/vex-secondary-toolbar/vex-secondary-toolbar.component';
 import { DashboardService, DateFilter, Lead, PresetType } from 'src/app/services/dashboard.service';
-import { interval, Subscription } from 'rxjs';
+import { from, interval, Subscription } from 'rxjs';
 import { NgModel, FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { StatusInstanceComponent } from 'src/app/layouts/components/status-instance/status-instance.component';
 
 @Component({
   selector: 'vex-dashboard-analytics',
@@ -25,82 +17,12 @@ import { CommonModule } from '@angular/common';
     MatButtonModule,
     MatIconModule,
     WidgetQuickValueCenterComponent,
-    WidgetTableComponent, FormsModule, CommonModule
+    FormsModule, CommonModule, StatusInstanceComponent
   ]
 })
+
+
 export class DashboardAnalyticsComponent {
-  tableColumns: TableColumn<Lead>[] = [
-    {
-      label: '',
-      property: 'status',
-      type: 'badge'
-    },
-    {
-      label: 'PRODUCT',
-      property: 'name',
-      type: 'text'
-    },
-    {
-      label: '$ PRICE',
-      property: 'price',
-      type: 'text',
-      cssClasses: ['font-medium']
-    },
-    {
-      label: 'DATE',
-      property: 'timestamp',
-      type: 'text',
-      cssClasses: ['text-secondary']
-    }
-  ];
-
-  series: ApexAxisChartSeries = [
-    {
-      name: 'Subscribers',
-      data: [28, 40, 36, 0, 52, 38, 60, 55, 67, 33, 89, 44]
-    }
-  ];
-
-  userSessionsSeries: ApexAxisChartSeries = [
-    {
-      name: 'Users',
-      data: [10, 50, 26, 50, 38, 60, 50, 25, 61, 80, 40, 60]
-    },
-    {
-      name: 'Sessions',
-      data: [5, 21, 42, 70, 41, 20, 35, 50, 10, 15, 30, 50]
-    }
-  ];
-
-  salesSeries: ApexAxisChartSeries = [
-    {
-      name: 'Sales',
-      data: [28, 40, 36, 0, 52, 38, 60, 55, 99, 54, 38, 87]
-    }
-  ];
-
-  pageViewsSeries: ApexAxisChartSeries = [
-    {
-      name: 'Page Views',
-      data: [405, 800, 200, 600, 105, 788, 600, 204]
-    }
-  ];
-
-  uniqueUsersSeries: ApexAxisChartSeries = [
-    {
-      name: 'Unique Users',
-      data: [356, 806, 600, 754, 432, 854, 555, 1004]
-    }
-  ];
-
-  uniqueUsersOptions = defaultChartOptions({
-    chart: {
-      type: 'area',
-      height: 100
-    },
-    colors: ['#ff9800']
-  });
-
     
   presets: { label: string; value: PresetType }[] = [
     { label: 'Última 1h', value: 'last1h' },
@@ -124,39 +46,104 @@ export class DashboardAnalyticsComponent {
   loading = false;
   error: string | null = null;
 
+
   constructor(private dashboardService: DashboardService) {}
 
   ngOnInit() {
-    this.loadMetrics();
-    this.loadLeads(); 
+    this.loadLeadsQualificados();
+    this.loadConversasIniciadas()
+    this.loadReunioesAgendadas()
+    this.loadShowRate()
+    this.loadTempoMedioResposta()
+    this.loadAgendamentoPorLead()
+    this.loadLeadsPerdidos()
+
+    const dateFilter: DateFilter = {preset: 'today'} 
   }
+
 
   onPresetChange(preset: PresetType) {
     this.selectedPreset = preset;
     if (preset !== 'custom') {
-      // consulta imediata para presets prontos
-      this.loadMetrics();
+      this.loadLeadsQualificados();
+      this.loadConversasIniciadas()
+      this.loadReunioesAgendadas()
+      this.loadAgendamentoPorLead()
+      this.loadShowRate()
+      this.loadTempoMedioResposta()
+      this.loadLeadsPerdidos()
+
     }
   }
 
   applyCustomRange() {
-    if (!this.customFrom || !this.customTo) {
-      console.warn('Selecione as duas datas (de/até) para aplicar o intervalo personalizado.');
-      return;
+     if (!this.customFrom || !this.customTo) {
+    console.warn('Selecione as duas datas (de/até) para aplicar o intervalo personalizado.');
+    
+    return;
     }
-    const fromDate = new Date(this.customFrom);
-    const toDate = new Date(this.customTo);
-    if (isNaN(+fromDate) || isNaN(+toDate) || fromDate > toDate) {
-      console.warn('Intervalo de datas inválido.');
-      return;
-    }
-    this.loadMetrics({
-      preset: 'custom',
-      from: fromDate,
-      to: toDate,
-    });
-    console.log(fromDate, toDate)
+
+  
+  const fromDate = this.parseDateInputLocal(this.customFrom);
+  const toDate   = this.parseDateInputLocal(this.customTo);
+
+  if (isNaN(+fromDate) || isNaN(+toDate) || fromDate > toDate) {
+    console.warn('Intervalo de datas inválido.');
+    return;
   }
+  this.loadConversasIniciadas({
+    preset: 'custom',
+    from: fromDate,
+    to: toDate
+  })
+
+  this.loadLeads({
+    preset: 'custom',
+    from: fromDate,
+    to: toDate,
+  });
+  this.loadLeadsQualificados({
+    preset:'custom',
+    from: fromDate,
+    to: toDate
+  })
+  this.loadReunioesAgendadas({
+    preset:'custom',
+    from: fromDate,
+    to: toDate
+  })
+  this.loadAgendamentoPorLead({
+    preset:'custom',
+    from: fromDate,
+    to: toDate
+  })
+  this.loadShowRate({
+    preset:'custom',
+    from: fromDate,
+    to: toDate
+  })
+  this.loadTempoMedioResposta({
+    preset:'custom',
+    from: fromDate,
+    to: toDate
+  })
+  this.loadLeadsPerdidos({
+    preset:'custom',
+    from: fromDate,
+    to: toDate
+  })
+  }
+
+  private parseDateInputLocal(input: string): Date {
+  if (!input) return new Date(NaN);
+  if (input.includes('-')) {
+    const [yyyy, mm, dd] = input.split('-').map(Number);
+    return new Date(yyyy, (mm ?? 1) - 1, dd ?? 1); 
+  } else {
+    const [dd, mm, yyyy] = input.split('/').map(Number);
+    return new Date(yyyy, (mm ?? 1) - 1, dd ?? 1); 
+  }
+}
 
 
   loadLeads(filter?: DateFilter) {
@@ -166,12 +153,12 @@ export class DashboardAnalyticsComponent {
       this.selectedPreset === 'custom'
         ? {
             preset: 'custom',
-            from: this.customFrom ? new Date(this.customFrom) : undefined,
-            to: this.customTo ? new Date(this.customTo) : undefined,
+            from: this.customFrom ? this.parseDateInputLocal(this.customFrom) : undefined,
+            to: this.customTo   ? this.parseDateInputLocal(this.customTo)   : undefined,
           }
         : { preset: this.selectedPreset }
       );
-    this.dashboardService.fetchLeads(effectiveFilter).subscribe({
+    this.dashboardService.fetch(effectiveFilter, 'leadsqualificados').subscribe({
       next: (data) => {
         this.leadsData = data;
         console.log('Leads carregados:', data);
@@ -183,55 +170,235 @@ export class DashboardAnalyticsComponent {
     });
   }
 
-  // Se estiver usando loadMetrics também, declare-o
-   loadMetrics(filter?: DateFilter) {
-    this.loading = true;
+  currentLeadsQualificados: number = 0
+  previousLeadsQualificados: number = 0
+  variacaoLeadsQualificados: number = 0
 
+
+  loadLeadsQualificados(filter?: DateFilter) {
     const effectiveFilter: DateFilter = filter ?? (
-      this.selectedPreset === 'custom'
-        ? {
-            preset: 'custom',
-            from: this.customFrom ? new Date(this.customFrom) : undefined,
-            to: this.customTo ? new Date(this.customTo) : undefined,
-          }
-        : { preset: this.selectedPreset }
-      );
+    this.selectedPreset === 'custom'
+      ? {
+          preset: 'custom',
+          from: this.customFrom ? this.parseDateInputLocal(this.customFrom) : undefined,
+          to: this.customTo ? this.parseDateInputLocal(this.customTo) : undefined,
+        }
+      : { preset: this.selectedPreset }
+  );
 
-    this.dashboardService.fetchMetrics(effectiveFilter).subscribe({
-      next: (data) => {
-        this.metricsData = data;
-        this.loading = false;
-      },
-      error: (error) => {
-        this.error = 'Erro ao carregar métricas';
-        this.loading = false;
-        console.error('Erro:', error);
-      }
-    });
+  this.dashboardService.fetch(effectiveFilter, 'leadsqualificados').subscribe({
+    next: (data) => {
+      this.currentLeadsQualificados = data.current_value;
+      this.previousLeadsQualificados = data.previous_value;
+      this.variacaoLeadsQualificados = data.variacao
+      console.log('Leads Qualificados:', data);
+    },
+    error: (error) => {
+      console.error('Erro ao carregar leads qualificados:', error);
+      this.error = 'Erro ao carregar leads qualificados';
+    }
+  });
   }
 
-  // Método para recarregar (se estiver usando no template)
+  currentConversasIniciadas: number = 0
+  previousConversasIniciadas: number = 0
+  variacaoConversasIniciadas: number = 0
+
+  loadConversasIniciadas(filter?: DateFilter) {
+    const effectiveFilter: DateFilter = filter ?? (
+    this.selectedPreset === 'custom'
+      ? {
+          preset: 'custom',
+          from: this.customFrom ? this.parseDateInputLocal(this.customFrom) : undefined,
+          to: this.customTo ? this.parseDateInputLocal(this.customTo) : undefined,
+        }
+      : { preset: this.selectedPreset }
+  );
+
+  this.dashboardService.fetch(effectiveFilter, 'conversasiniciadas').subscribe({
+    next: (data) => {
+      this.currentConversasIniciadas = data.current_value;
+      this.previousConversasIniciadas = data.previous_value;
+      this.variacaoConversasIniciadas = data.variacao
+    },
+    error: (error) => {
+      console.error('Erro ao carregar conversas iniciadas:', error);
+    }
+  });
+  }
+
+  currentReunioesAgendadas: number = 0
+  previousReunioesAgendadas: number = 0
+  variacaoReunioesAgendadas: number = 0
+
+  loadReunioesAgendadas(filter?: DateFilter) {
+    const effectiveFilter: DateFilter = filter ?? (
+    this.selectedPreset === 'custom'
+      ? {
+          preset: 'custom',
+          from: this.customFrom ? this.parseDateInputLocal(this.customFrom) : undefined,
+          to: this.customTo ? this.parseDateInputLocal(this.customTo) : undefined,
+        }
+      : { preset: this.selectedPreset }
+  );
+
+  this.dashboardService.fetch(effectiveFilter, 'reunioesagendadas').subscribe({
+    next: (data) => {
+      this.currentReunioesAgendadas = data.current_value;
+      this.previousReunioesAgendadas = data.previous_value;
+      this.variacaoReunioesAgendadas = data.variacao
+      console.log('current: ', this.currentReunioesAgendadas)
+    },
+    error: (error) => {
+      console.error('Erro ao carregar Reuniões agendadas:', error);
+    }
+  });
+  }
+
+  currentAgendamentoPorLead: number = 0
+  previousAgendamentoPorLead: number = 0
+  variacaoAgendamentoPorLead: number = 0
+
+  loadAgendamentoPorLead(filter?: DateFilter) {
+    const effectiveFilter: DateFilter = filter ?? (
+    this.selectedPreset === 'custom'
+      ? {
+          preset: 'custom',
+          from: this.customFrom ? this.parseDateInputLocal(this.customFrom) : undefined,
+          to: this.customTo ? this.parseDateInputLocal(this.customTo) : undefined,
+        }
+      : { preset: this.selectedPreset }
+  );
+
+  this.dashboardService.fetch(effectiveFilter, 'agendamentoporlead').subscribe({
+    next: (data) => {
+      this.currentAgendamentoPorLead = data.current_value;
+      this.previousAgendamentoPorLead = data.previous_value;
+      this.variacaoAgendamentoPorLead = data.variacao
+      console.log('current: ', this.currentAgendamentoPorLead)
+    },
+    error: (error) => {
+      console.error('Erro ao carregar agendamento por lead:', error);
+    }
+  });
+  }
+
+  currentShowRate: number = 0
+  previousShowRate: number = 0
+  variacaoShowRate: number = 0
+
+  loadShowRate(filter?: DateFilter) {
+    const effectiveFilter: DateFilter = filter ?? (
+    this.selectedPreset === 'custom'
+      ? {
+          preset: 'custom',
+          from: this.customFrom ? this.parseDateInputLocal(this.customFrom) : undefined,
+          to: this.customTo ? this.parseDateInputLocal(this.customTo) : undefined,
+        }
+      : { preset: this.selectedPreset }
+  );
+
+  this.dashboardService.fetch(effectiveFilter, 'showrate').subscribe({
+    next: (data) => {
+      this.currentShowRate = data.current_value;
+      this.previousShowRate = data.previous_value;
+      this.variacaoShowRate = data.variacao
+      console.log('current: ', this.currentShowRate)
+    },
+    error: (error) => {
+      console.error('Erro ao carregar show rate:', error);
+    }
+  });
+  }
+  currentTempoMedioResposta: number = 0
+  previousTempoMedioResposta: number = 0
+  variacaoTempoMedopResposta: number = 0
+  
+  loadTempoMedioResposta(filter?: DateFilter) {
+    const effectiveFilter: DateFilter = filter ?? (
+    this.selectedPreset === 'custom'
+      ? {
+          preset: 'custom',
+          from: this.customFrom ? this.parseDateInputLocal(this.customFrom) : undefined,
+          to: this.customTo ? this.parseDateInputLocal(this.customTo) : undefined,
+        }
+      : { preset: this.selectedPreset }
+  );
+
+  this.dashboardService.fetch(effectiveFilter, 'tempomedioresposta').subscribe({
+    next: (data) => {
+      this.currentTempoMedioResposta = data.current_value;
+      this.previousTempoMedioResposta = data.previous_value;
+      this.variacaoTempoMedopResposta = data.variacao
+      console.log('current: ', this.currentShowRate)
+    },
+    error: (error) => {
+      console.error('Erro ao carregar tempo médio de resposta:', error);
+    }
+  });
+  }
+
+
+  currentLeadsPerdidos: number = 0
+  previousLeadsPerdidos: number = 0
+  variacaoLeadsPerdidos: number = 0
+  
+  loadLeadsPerdidos(filter?: DateFilter) {
+    const effectiveFilter: DateFilter = filter ?? (
+    this.selectedPreset === 'custom'
+      ? {
+          preset: 'custom',
+          from: this.customFrom ? this.parseDateInputLocal(this.customFrom) : undefined,
+          to: this.customTo ? this.parseDateInputLocal(this.customTo) : undefined,
+        }
+      : { preset: this.selectedPreset }
+  );
+
+  this.dashboardService.fetch(effectiveFilter, 'taxaleadsperdidos').subscribe({
+    next: (data) => {
+      this.currentLeadsPerdidos = data.current_value;
+      this.previousLeadsPerdidos = data.previous_value;
+      this.variacaoLeadsPerdidos = data.variacao
+      console.log('current: ', this.currentLeadsPerdidos)
+    },
+    error: (error) => {
+      console.error('Erro ao carregar leads perdidos:', error);
+    }
+  });
+  }
+
   reloadData() {
-    this.loadMetrics();
-    this.loadLeads();
+    this.loadLeadsQualificados();
+    this.loadConversasIniciadas();
+    this.loadAgendamentoPorLead()
+    this.loadShowRate()
+    this.loadTempoMedioResposta()
+    this.loadLeadsPerdidos()
   }
 
-  autoRefresh: boolean = false; // começa desativado
+  autoRefresh: boolean = false; 
   private refreshSub?: Subscription;
 
   toggleAutoRefresh() {
     if (this.autoRefresh) {
-      // ativa o autorefresh
       this.refreshSub = interval(60000).subscribe(() => {
         this.reloadData()
       });
     } else {
-      // desativa o autorefresh
       this.refreshSub?.unsubscribe();
     }
   }
+  totalAlice: number = 0;
 
-
-  
-
+  loadTotalAlice(filter?: DateFilter) {
+  let params: any = {};
+  if (filter?.preset === 'custom') {
+    if (filter.from) params.from = filter.from.toISOString();
+    if (filter.to) params.to = filter.to.toISOString();
+  }
+  this.dashboardService.getTotalAlice(params).subscribe({
+    next: (data) => this.totalAlice = data.total,
+    error: (err) => console.error('Erro ao carregar total de Alice', err)
+  });
+}
 }

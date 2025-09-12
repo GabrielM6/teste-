@@ -23,7 +23,7 @@
       *ngIf="change <= 0"
       class="icon-sm"
       svgIcon="mat:arrow_drop_down"></mat-icon>
-    <span>{{ change }}{{ unit === 'percent' ? '%' : 'min' }}</span>
+    <span>{{ change }}{{ unit === 'percent' ? '%' : ' min' }}</span>
   </h4>
 
   <button
@@ -57,7 +57,7 @@
     <strong>Detalhes do período</strong><br>
     <span>Valor atual:</span> {{value}}<br />
     <span>Valor anterior:</span> {{oldValue}}<br />
-    <span>Variação:</span> {{change}}%<br />
+    <span>Variação:</span> {{change}}{{ unit === 'percent' ? '%' : ' min' }}<br />
     <span>{{tooltip}}</span>
   </div>
 

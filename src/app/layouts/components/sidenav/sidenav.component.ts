@@ -15,6 +15,7 @@ import { MatRippleModule } from '@angular/material/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { AsyncPipe, NgFor, NgIf } from '@angular/common';
+import { AuthService } from 'src/app/services/authgoogle.service';
 
 @Component({
   selector: 'vex-sidenav',
@@ -60,10 +61,19 @@ export class SidenavComponent implements OnInit {
     private layoutService: VexLayoutService,
     private configService: VexConfigService,
     private readonly popoverService: VexPopoverService,
-    private readonly dialog: MatDialog
+    private readonly dialog: MatDialog,
+    private auth: AuthService
   ) {}
 
-  ngOnInit() {}
+  profileImage: string = 'https://img.freepik.com/psd-gratuitas/ilustracao-de-renderizacao-3d-isolada-do-icone-do-google_47987-9777.jpg'
+
+  profile: any
+
+  ngOnInit(): void {
+    console.log(this.auth.getLoggedProfile())
+    this.profile = this.auth.getLoggedProfile();
+    this.auth.loadUserProfile()
+  }
 
   collapseOpenSidenav() {
     this.layoutService.collapseOpenSidenav();

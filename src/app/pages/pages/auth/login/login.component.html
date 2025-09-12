@@ -1,8 +1,8 @@
-<div class="w-full h-full bg-pattern flex flex-col items-center justify-center">
+<!--<div class="w-full h-full bg-pattern flex flex-col items-center justify-center">
   <div @fadeInUp class="card overflow-hidden w-full max-w-md">
     <div class="p-6 pb-0 flex flex-col items-center justify-center">
       <div class="fill-current text-center">
-        <img class="w-16" src="assets/img/logo/logo.svg" />
+        <img class="w-16" src="assets/img/logo/aea65f2f-75c7-4099-8927-c82beb7e4398.png" />
       </div>
     </div>
 
@@ -56,10 +56,39 @@
         SIGN IN
       </button>
 
-      <p class="text-secondary text-center">
-        Don't have an account?<br />
-        <a [routerLink]="['/register']">Click here to create one</a>
-      </p>
+      <div class="flex flex-col items-center justify-center">
+        <h1 class="text-2xl mb-4">Faça login</h1>
+        <button
+          (click)="loginGoogle()"
+          class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600">
+          Entrar com Google
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+-->
+<div class="w-full h-full bg-pattern flex flex-col items-center justify-center">
+  <div @fadeInUp class="card overflow-hidden w-full max-w-md">
+    <div class="p-6 pb-0 flex flex-col items-center justify-center">
+      <div class="fill-current text-center">
+        <img class="w-16" src="assets/img/logo/aea65f2f-75c7-4099-8927-c82beb7e4398.png" />
+      </div>
+    </div>
+
+    <div class="text-center mt-4">
+      <h2 class="title m-0">Bem-vindo de volta</h2>
+      <h4 class="body-2 text-secondary m-0">
+        Faça login com sua conta Google
+      </h4>
+    </div>
+
+    <div class="p-6 flex flex-col gap-4 items-center">
+      <button
+        (click)="loginWithGoogle()"
+        class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600">
+        Entrar com Google
+      </button>
     </div>
   </div>
 </div>

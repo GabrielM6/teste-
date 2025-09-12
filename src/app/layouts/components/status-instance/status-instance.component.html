@@ -1,0 +1,25 @@
+ <div class="mt-4">
+  <!--<div *ngIf="summary" class="text-sm text-gray-700 flex flex-wrap gap-3">
+    <span>Total: <strong>{{ summary.total }}</strong></span>
+    <span>Conectadas: <strong class="text-emerald-700">{{ summary.open }}</strong></span>
+    <span>Aguardando: <strong class="text-amber-700">{{ summary.waiting }}</strong></span>
+    <span>Falhas: <strong class="text-rose-700">{{ summary.fail }}</strong></span>
+  </div>
+
+  <p *ngIf="statusAllError" class="mt-2 text-amber-700 text-sm">
+    {{ statusAllError }}
+  </p>-->
+
+  <ul class="mt-2 border rounded divide-y">
+    <li *ngFor="let r of statusList" class="flex items-center justify-between p-2">
+      <div class="flex items-center gap-2">
+        <span class="font-medium">{{ r.nome }}</span>
+        <span *ngIf="!r.ok" class="text-xs text-rose-600">(erro)</span>
+      </div>
+      <span class="px-2 py-0.5 rounded-full text-xs"
+      [ngClass]="badgeClass(r.normalized)">
+        {{ labels[r.normalized] || r.normalized }}
+      </span>
+    </li>
+  </ul>
+</div>

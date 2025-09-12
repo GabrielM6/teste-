@@ -124,26 +124,66 @@ export interface Order {
   providedIn: 'root'
 })
 export class DashboardService {
+
+  private toDayBoundaryISO(date: Date, isEnd = false): string {
+  const local = new Date(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate(),
+    isEnd ? 23 : 0,
+    isEnd ? 59 : 0,
+    isEnd ? 59 : 0,
+    isEnd ? 999 : 0
+  );
+  const utc = new Date(local.getTime() + local.getTimezoneOffset() * 60000);
+  return utc.toISOString();
+}
+
   constructor(private http: HttpClient) {}
 
-  fetchMetrics(dateFilter: DateFilter): Observable<MetricsResponse> {
-    let params = new HttpParams().set('preset', dateFilter.preset);
-
-    if (dateFilter.preset === 'custom' && dateFilter.from && dateFilter.to) {
-      params = params
-        .set('from', dateFilter.from.toISOString())
-        .set('to', dateFilter.to.toISOString());
-    }
-
-    return this.http.get<MetricsResponse>(`${API_BASE_URL}/metrics`, {
-      params
-    });
-  }
-
   fetchLeads(dateFilter: DateFilter): Observable<LeadsResponse> {
-    return this.http.get<LeadsResponse>(`${API_BASE_URL}/leads`, {
-    });
+  let params = new HttpParams().set('preset', dateFilter.preset);
+
+  if (dateFilter.preset === 'custom' && dateFilter.from && dateFilter.to) {
+    params = params
+      .set('from', this.toDayBoundaryISO(dateFilter.from, false))
+      .set('to',   this.toDayBoundaryISO(dateFilter.to,   true));
   }
+  return this.http.get<LeadsResponse>(`${API_BASE_URL}/listarleads`, { params });
+}
+
+fetch(dateFilter: DateFilter, link: string): Observable<any> {
+  let params = new HttpParams().set('preset', dateFilter.preset);
+
+  if (dateFilter.preset === 'custom' && dateFilter.from && dateFilter.to) {
+    params = params
+      .set('from', this.toDayBoundaryISO(dateFilter.from, false))
+      .set('to',   this.toDayBoundaryISO(dateFilter.to,   true));
+  }
+  return this.http.get<LeadsResponse>(`${API_BASE_URL}/${link}`, { params });
+}
+
+fetchConversasIniciadas(dateFilter: DateFilter): Observable<any>{
+  let params = new HttpParams().set('preset', dateFilter.preset);
+
+  if (dateFilter.preset === 'custom' && dateFilter.from && dateFilter.to) {
+    params = params
+      .set('from', this.toDayBoundaryISO(dateFilter.from, false))
+      .set('to',   this.toDayBoundaryISO(dateFilter.to,   true));
+  }
+  return this.http.get<{ current_value: number, previous_value: number, variacao: number }>(`${API_BASE_URL}/conversasiniciadas`, { params });
+}
+
+fetchLeadsQualificados(dateFilter: DateFilter): Observable<any> {
+  let params = new HttpParams().set('preset', dateFilter.preset);
+
+  if (dateFilter.preset === 'custom' && dateFilter.from && dateFilter.to) {
+    params = params
+      .set('from', this.toDayBoundaryISO(dateFilter.from, false))
+      .set('to',   this.toDayBoundaryISO(dateFilter.to,   true));
+  }
+  return this.http.get<{ current_value: number, previous_value: number }>(`${API_BASE_URL}/leadsqualificados`, { params });
+}
 
   fetchChats(): Observable<any> {
     return this.http.get(`${API_BASE_URL}/alicis-chats`, {
@@ -155,4 +195,10 @@ export class DashboardService {
       params: { id: conversationId }
     });
   }
+  getTotalAlice(filter?: { from?: string, to?: string }) {
+    let params: any = {};
+    if (filter?.from) params.from = filter.from;
+    if (filter?.to) params.to = filter.to;
+    return this.http.get<{ total: number }>('/api/contar_alice', { params });
+}
 }
