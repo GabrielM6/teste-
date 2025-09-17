@@ -24,6 +24,8 @@ import { VexPopoverService } from '@vex/components/vex-popover/vex-popover.servi
 import {
   FormControl,
   FormGroup,
+  FormsModule,
+  NgForm,
   ReactiveFormsModule,
   UntypedFormControl,
   Validators
@@ -41,6 +43,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { VexSecondaryToolbarComponent } from '@vex/components/vex-secondary-toolbar/vex-secondary-toolbar.component';
 import { AsyncPipe, NgClass, NgFor, NgIf } from '@angular/common';
+import { MatSelectModule } from '@angular/material/select';
+import { ScrumboardCardComponent } from './components/scrumboard-card/scrumboard-card.component';
+import { AuthService } from 'src/app/services/authgoogle.service';
 
 @Component({
   selector: 'vex-scrumboard',
@@ -65,11 +70,25 @@ import { AsyncPipe, NgClass, NgFor, NgIf } from '@angular/common';
     MatInputModule,
     ReactiveFormsModule,
     AsyncPipe,
-    VexDateFormatTokensPipe
+    VexDateFormatTokensPipe, FormsModule, MatSelectModule, ScrumboardCardComponent,
   ]
 })
 export class ScrumboardComponent implements OnInit {
+
   static nextId = 100;
+
+  searchText: string = '';
+
+  pipelines = ['Prospecção - Consórcio', 'Vendas - Imóveis'];
+  selectedPipeline = this.pipelines[0];
+
+  users = [
+    { name: 'Gabriel', role: 'Referência', image: 'assets/user.jpg' },
+    { name: 'Maria', role: 'Gestora', image: 'assets/user2.jpg' }
+  ];
+  selectedUser = this.users[0];
+
+  user = this.users[0];
 
   board$ = this.route.paramMap.pipe(
     map((paramMap) => paramMap.get('scrumboardId')),
@@ -102,10 +121,15 @@ export class ScrumboardComponent implements OnInit {
     private dialog: MatDialog,
     private route: ActivatedRoute,
     private popover: VexPopoverService,
-    private readonly configService: VexConfigService
+    private readonly configService: VexConfigService,
+    private auth: AuthService,
   ) {}
 
-  ngOnInit() {}
+  profile: any
+
+  ngOnInit() {
+       this.profile = this.auth.getLoggedProfile()
+  }
 
   open(board: Scrumboard, list: ScrumboardList, card: ScrumboardCard) {
     this.addCardForm.reset();

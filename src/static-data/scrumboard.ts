@@ -92,7 +92,9 @@ export const scrumboardUsers: ScrumboardUser[] = [
   {
     name: 'Peter Moffeen',
     imageSrc: 'assets/img/avatars/7.jpg'
-  }
+  },
+
+
 ];
 
 export const scrumboardComments: ScrumboardComment[] = [
@@ -163,71 +165,26 @@ export const scrumboards: Scrumboard[] = [
     children: [
       {
         id: 1,
-        label: 'Backlog',
+        label: '0. Novos',
         children: [
-          {
-            id: 11,
-            title: 'Fix Issue #332',
-            description:
-              'Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean.',
-            dueDate: {
-              date: DateTime.local().plus({ days: 5 }),
-              done: true
-            },
-            attachments: [
-              scrumboardAttachments[0],
-              scrumboardAttachments[1],
-              scrumboardAttachments[2]
-            ],
-            comments: [
-              scrumboardComments[0],
-              scrumboardComments[1],
-              scrumboardComments[2]
-            ],
-            users: [scrumboardUsers[0], scrumboardUsers[1], scrumboardUsers[2]],
-            labels: [scrumboardLabels[0], scrumboardLabels[1]],
-            cover: scrumboardAttachments[0]
-          },
           {
             id: 12,
             title: 'Create new User Profiles',
             comments: [scrumboardComments[4], scrumboardComments[3]],
-            users: [scrumboardUsers[1]]
-          },
-          {
-            id: 13,
-            title: 'Add Dashboard',
-            description: '',
-            attachments: [scrumboardAttachments[2], scrumboardAttachments[3]],
-            users: [scrumboardUsers[2], scrumboardUsers[3]],
-            labels: [scrumboardLabels[3]],
-            comments: [scrumboardComments[0]],
-            cover: scrumboardAttachments[2]
+            users: [scrumboardUsers[1]],
+            responsavel: 'Gabriel Moreno',
+            origem: 'Ale'
           },
           {
             id: 14,
             title: 'Improve User Onboarding',
             labels: [scrumboardLabels[0], scrumboardLabels[2]]
           },
-          {
-            id: 5,
-            title: 'Create new All-In-One Widget',
-            description:
-              'This widget has superpowers and can display all the great things you love and want in life.',
-            attachments: [scrumboardAttachments[4], scrumboardAttachments[1]],
-            users: [scrumboardUsers[5], scrumboardUsers[4]],
-            labels: [
-              scrumboardLabels[4],
-              scrumboardLabels[0],
-              scrumboardLabels[2]
-            ],
-            cover: scrumboardAttachments[1]
-          }
         ]
       },
       {
         id: 2,
-        label: 'Hot Backlog',
+        label: '1. Abertura',
         children: [
           {
             id: 21,
@@ -273,7 +230,7 @@ export const scrumboards: Scrumboard[] = [
       },
       {
         id: 3,
-        label: 'In Progress',
+        label: '2. Conexão',
         children: [
           {
             id: 31,
@@ -318,7 +275,7 @@ export const scrumboards: Scrumboard[] = [
       },
       {
         id: 4,
-        label: 'Ready to Deploy',
+        label: '3. Qualificados',
         children: [
           {
             id: 41,
@@ -360,6 +317,159 @@ export const scrumboards: Scrumboard[] = [
           },
           {
             id: 45,
+            title: 'Participate in Design Contest',
+            users: [scrumboardUsers[1], scrumboardUsers[0]],
+            comments: [scrumboardComments[0]],
+            labels: [scrumboardLabels[0]]
+          }
+        ]
+      },
+      {
+        id: 5,
+        label: '4. No show',
+        children: [
+          {
+            id: 46,
+            title: 'Add Meta Description',
+            dueDate: {
+              date: DateTime.local().plus({ days: 2 }),
+              done: false
+            },
+            labels: [scrumboardLabels[0], scrumboardLabels[2]],
+            attachments: [scrumboardAttachments[5], scrumboardAttachments[6]],
+            users: [scrumboardUsers[2]]
+          },
+          {
+            id: 47,
+            title: 'Redesign Homepage',
+            labels: [scrumboardLabels[3]],
+            attachments: [scrumboardAttachments[5]],
+            comments: [scrumboardComments[4]],
+            users: [scrumboardUsers[0], scrumboardUsers[4]]
+          },
+          {
+            id: 48,
+            title: 'Work on SEO',
+            dueDate: {
+              date: DateTime.local().plus({ days: 1 }),
+              done: true
+            },
+            attachments: [scrumboardAttachments[7]],
+            cover: scrumboardAttachments[7],
+            users: [scrumboardUsers[4]],
+            comments: [scrumboardComments[2]]
+          },
+          {
+            id: 49,
+            title: 'Create new Side-Navigation',
+            attachments: [scrumboardAttachments[0]],
+            cover: scrumboardAttachments[0],
+            users: [scrumboardUsers[3], scrumboardUsers[2]]
+          },
+          {
+            id: 50,
+            title: 'Participate in Design Contest',
+            users: [scrumboardUsers[1], scrumboardUsers[0]],
+            comments: [scrumboardComments[0]],
+            labels: [scrumboardLabels[0]]
+          }
+        ]
+      },
+      {
+        id: 6,
+        label: '5. Agendamento',
+        children: [
+          {
+            id: 51,
+            title: 'Add Meta Description',
+            dueDate: {
+              date: DateTime.local().plus({ days: 2 }),
+              done: false
+            },
+            labels: [scrumboardLabels[0], scrumboardLabels[2]],
+            attachments: [scrumboardAttachments[5], scrumboardAttachments[6]],
+            users: [scrumboardUsers[2]]
+          },
+          {
+            id: 52,
+            title: 'Redesign Homepage',
+            labels: [scrumboardLabels[3]],
+            attachments: [scrumboardAttachments[5]],
+            comments: [scrumboardComments[4]],
+            users: [scrumboardUsers[0], scrumboardUsers[4]]
+          },
+          {
+            id: 53,
+            title: 'Work on SEO',
+            dueDate: {
+              date: DateTime.local().plus({ days: 1 }),
+              done: true
+            },
+            attachments: [scrumboardAttachments[7]],
+            cover: scrumboardAttachments[7],
+            users: [scrumboardUsers[4]],
+            comments: [scrumboardComments[2]]
+          },
+          {
+            id: 54,
+            title: 'Create new Side-Navigation',
+            attachments: [scrumboardAttachments[0]],
+            cover: scrumboardAttachments[0],
+            users: [scrumboardUsers[3], scrumboardUsers[2]]
+          },
+          {
+            id: 55,
+            title: 'Participate in Design Contest',
+            users: [scrumboardUsers[1], scrumboardUsers[0]],
+            comments: [scrumboardComments[0]],
+            labels: [scrumboardLabels[0]]
+          }
+        ]
+      },
+      {
+        id: 7,
+        label: '6. Oportunidade',
+        children: [
+          {
+            id: 56,
+            title: 'Add Meta Description',
+            dueDate: {
+              date: DateTime.local().plus({ days: 2 }),
+              done: false
+            },
+            labels: [scrumboardLabels[0], scrumboardLabels[2]],
+            attachments: [scrumboardAttachments[5], scrumboardAttachments[6]],
+            users: [scrumboardUsers[2]]
+          },
+          {
+            id: 57,
+            title: 'Redesign Homepage',
+            labels: [scrumboardLabels[3]],
+            attachments: [scrumboardAttachments[5]],
+            comments: [scrumboardComments[4]],
+            users: [scrumboardUsers[0], scrumboardUsers[4]]
+          },
+          {
+            id: 58,
+            title: 'Work on SEO',
+            dueDate: {
+              date: DateTime.local().plus({ days: 1 }),
+              done: true
+            },
+            attachments: [scrumboardAttachments[7]],
+            cover: scrumboardAttachments[7],
+            users: [scrumboardUsers[4]],
+            comments: [scrumboardComments[2]]
+          },
+          {
+            id: 59,
+            title: 'Create new Side-Navigation',
+            attachments: [scrumboardAttachments[0]],
+            cover: scrumboardAttachments[0],
+            users: [scrumboardUsers[3], scrumboardUsers[2]]
+          },
+          {
+            id: 60,
             title: 'Participate in Design Contest',
             users: [scrumboardUsers[1], scrumboardUsers[0]],
             comments: [scrumboardComments[0]],

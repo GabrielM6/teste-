@@ -38,7 +38,7 @@ export class EvolutionService {
 
   constructor(private http: HttpClient) {}
 
-  listarInstancias(clienteId: string) {
+  listarInstancias() {
     return this.http.get<{instancias: Instancia[]}>(`${this.base}/clientes/instancias/`);
   }
 
@@ -56,7 +56,7 @@ export class EvolutionService {
 
   statusAllDoCliente(clienteId: string): Observable<StatusAllResponse> {
     return this.http.get<StatusAllResponse>(
-      `${this.base}/clientes/${clienteId}/instancias/status/`
+      `${this.base}/clientes/instancias/status/`
     );
   }
 }

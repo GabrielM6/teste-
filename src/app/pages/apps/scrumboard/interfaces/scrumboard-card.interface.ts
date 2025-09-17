@@ -17,4 +17,6 @@ export interface ScrumboardCard {
   users?: ScrumboardUser[];
   labels?: ScrumboardLabel[];
   cover?: ScrumboardAttachment;
+  responsavel?: string;
+  origem?: string
 }

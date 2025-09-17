@@ -18,8 +18,8 @@ export class QrComponent implements OnInit, OnDestroy {
   form: FormGroup;
   instancias: Instancia[] = [];
   qrUrl?: SafeUrl;
-  status: 'idle'|'waiting'|'open'|'close' = 'idle';
-  clientId: string = '58986005-5629-4b8e-a038-869d5b31b4bd';
+  status!: 'idle'|'waiting'|'open'|'close';
+  clientId: string = '';
 
   // subjects de controle
   private destroy$ = new Subject<void>();
@@ -47,7 +47,7 @@ export class QrComponent implements OnInit, OnDestroy {
   }
 
   carregarInstancias() {
-    this.qrService.listarInstancias(this.clientId).subscribe({
+    this.qrService.listarInstancias().subscribe({
       next: ({ instancias }) => {
         this.instancias = instancias;
         if (instancias.length) {
@@ -89,13 +89,13 @@ export class QrComponent implements OnInit, OnDestroy {
 
     this.statusStop$.next();
 
-    timer(0, 5000).pipe(
+    timer(0, 15000).pipe(
       takeUntil(this.destroy$),
       takeUntil(this.statusStop$),
-      switchMap(() => this.qrService.status(clienteId, nome).pipe(
+      switchMap(() => this.qrService.statusAllDoCliente(clienteId).pipe(
         catchError(err => { console.error('Falha status', err); return EMPTY; })
       ))
-    ).subscribe((r: StatusRaw) => {
+    ).subscribe((r) => {
       if (!this.statusReady) this.statusReady = true;
       const st: State =
         (r?.instance?.state as State) ??

@@ -1,0 +1,27 @@
+<div class="bg-white rounded-lg shadow-md p-4 w-full relative mb-4">
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-3">
+    <h3 class="text-lg font-semibold text-gray-800">{{ title }}</h3>
+    <img *ngIf="avatarUrl" [src]="avatarUrl" alt="avatar" class="w-10 h-10 rounded-full object-cover">
+  </div>
+
+  <!-- Body -->
+  <div class="space-y-2 text-sm text-gray-700">
+    <p class="flex items-center gap-2"><mat-icon svgIcon="mat:fiber_manual_record"></mat-icon> {{ origem }}</p>
+    <p class="flex items-center gap-2"><mat-icon svgIcon="mat:person"></mat-icon>  {{ responsavel }}</p>
+    <p class="flex items-center gap-2"><mat-icon svgIcon="mat:call"></mat-icon>  {{ telefone }}</p>
+    <p class="flex items-center gap-2"><mat-icon svgIcon="mat:forward"></mat-icon>  {{ valor }}</p>
+    <p class="flex items-center gap-2"><mat-icon svgIcon="mat:calendar_today"></mat-icon>  {{ dataCriacao }}</p>
+    <p class="flex items-center gap-2"><mat-icon svgIcon="mat:event"></mat-icon>  {{ ultimaAtualizacao }}</p>
+  </div>
+
+  <!-- Actions 
+  <div class="absolute top-4 right-4 flex gap-2">
+    <button class="p-1.5 rounded-full bg-blue-100 hover:bg-blue-200 text-blue-600">
+      ✏️
+    </button>
+    <button class="p-1.5 rounded-full bg-red-100 hover:bg-red-200 text-red-600">
+      ⚠️
+    </button>
+  </div>-->
+</div>
