@@ -170,15 +170,13 @@ export const scrumboards: Scrumboard[] = [
           {
             id: 12,
             title: 'Create new User Profiles',
-            comments: [scrumboardComments[4], scrumboardComments[3]],
-            users: [scrumboardUsers[1]],
             responsavel: 'Gabriel Moreno',
-            origem: 'Ale'
-          },
-          {
-            id: 14,
-            title: 'Improve User Onboarding',
-            labels: [scrumboardLabels[0], scrumboardLabels[2]]
+            origem: 'Ale',
+            telefone: '61998093711',
+            valor: 'R$ 60.000.000,00',
+            dataCadastro: '25/07/2025',
+            ultmContato: '14/08/2025 15:10',
+            idCol: 1
           },
         ]
       },
@@ -187,45 +185,17 @@ export const scrumboards: Scrumboard[] = [
         label: '1. Abertura',
         children: [
           {
-            id: 21,
-            title: 'Create Support Center',
-            comments: [
-              scrumboardComments[4],
-              scrumboardComments[2],
-              scrumboardComments[1],
-              scrumboardComments[0]
-            ],
-            labels: [scrumboardLabels[0], scrumboardLabels[3]],
-            users: [scrumboardUsers[1], scrumboardUsers[0], scrumboardUsers[2]]
+            id: 12,
+            title: 'TESTE TESTE',
+            responsavel: 'Arthur Maciel',
+            origem: 'Ale',
+            telefone: '4897469834',
+            valor: 'R$ 0,00',
+            dataCadastro: '17/07/2025',
+            ultmContato: '04/08/2025 15:10',
+            idCol: 2
+
           },
-          {
-            id: 22,
-            title: 'Add Forgot Password functionality',
-            dueDate: {
-              date: DateTime.local().plus({ days: 2 }),
-              done: false
-            },
-            attachments: [scrumboardAttachments[1], scrumboardAttachments[3]],
-            users: [scrumboardUsers[0], scrumboardUsers[3]],
-            cover: scrumboardAttachments[3]
-          },
-          {
-            id: 23,
-            title: 'Win a Design Award',
-            labels: [scrumboardLabels[1]]
-          },
-          {
-            id: 24,
-            title: 'Create new Design Prototypes',
-            dueDate: {
-              date: DateTime.local().plus({ days: 7 }),
-              done: true
-            },
-            labels: [scrumboardLabels[0], scrumboardLabels[3]],
-            users: [scrumboardUsers[4], scrumboardUsers[1]],
-            attachments: [scrumboardAttachments[4], scrumboardAttachments[0]],
-            cover: scrumboardAttachments[4]
-          }
         ]
       },
       {
@@ -233,44 +203,17 @@ export const scrumboards: Scrumboard[] = [
         label: '2. Conexão',
         children: [
           {
-            id: 31,
-            title: 'Add new Material Design 2 Icons',
-            attachments: [
-              scrumboardAttachments[1],
-              scrumboardAttachments[0],
-              scrumboardAttachments[6],
-              scrumboardAttachments[2]
-            ],
-            comments: [scrumboardComments[0]],
-            cover: scrumboardAttachments[6]
+            id: 12,
+            title: 'TESTE PEDRO',
+            responsavel: 'Rodrigo Oliveira',
+            origem: 'Ale',
+            telefone: '78945643',
+            valor: 'R$ 40.000.000,00',
+            dataCadastro: '25/05/2025',
+            ultmContato: '18/08/2025 15:10',
+            idCol: 3
+
           },
-          {
-            id: 32,
-            title: 'Improve Dashboard Grid',
-            comments: [scrumboardComments[4]],
-            users: [scrumboardUsers[2], scrumboardUsers[1], scrumboardUsers[0]]
-          },
-          {
-            id: 33,
-            title: 'Use Google Fonts',
-            dueDate: {
-              date: DateTime.local().plus({ days: 2 }),
-              done: false
-            },
-            labels: [scrumboardLabels[3]],
-            attachments: [
-              scrumboardAttachments[1],
-              scrumboardAttachments[5],
-              scrumboardAttachments[2]
-            ],
-            comments: [
-              scrumboardComments[0],
-              scrumboardComments[4],
-              scrumboardComments[2]
-            ],
-            users: [scrumboardUsers[0], scrumboardUsers[3], scrumboardUsers[2]],
-            cover: scrumboardAttachments[5]
-          }
         ]
       },
       {
@@ -278,50 +221,17 @@ export const scrumboards: Scrumboard[] = [
         label: '3. Qualificados',
         children: [
           {
-            id: 41,
-            title: 'Add Meta Description',
-            dueDate: {
-              date: DateTime.local().plus({ days: 2 }),
-              done: false
-            },
-            labels: [scrumboardLabels[0], scrumboardLabels[2]],
-            attachments: [scrumboardAttachments[5], scrumboardAttachments[6]],
-            users: [scrumboardUsers[2]]
+            id: 12,
+            title: 'Create new User Profiles',
+            responsavel: 'Gabriel Moreno',
+            origem: 'Ale',
+            telefone: '61998093711',
+            valor: 'R$ 60.000.000,00',
+            dataCadastro: '25/07/2025',
+            ultmContato: '14/08/2025 15:10',
+            idCol: 4
+
           },
-          {
-            id: 42,
-            title: 'Redesign Homepage',
-            labels: [scrumboardLabels[3]],
-            attachments: [scrumboardAttachments[5]],
-            comments: [scrumboardComments[4]],
-            users: [scrumboardUsers[0], scrumboardUsers[4]]
-          },
-          {
-            id: 43,
-            title: 'Work on SEO',
-            dueDate: {
-              date: DateTime.local().plus({ days: 1 }),
-              done: true
-            },
-            attachments: [scrumboardAttachments[7]],
-            cover: scrumboardAttachments[7],
-            users: [scrumboardUsers[4]],
-            comments: [scrumboardComments[2]]
-          },
-          {
-            id: 44,
-            title: 'Create new Side-Navigation',
-            attachments: [scrumboardAttachments[0]],
-            cover: scrumboardAttachments[0],
-            users: [scrumboardUsers[3], scrumboardUsers[2]]
-          },
-          {
-            id: 45,
-            title: 'Participate in Design Contest',
-            users: [scrumboardUsers[1], scrumboardUsers[0]],
-            comments: [scrumboardComments[0]],
-            labels: [scrumboardLabels[0]]
-          }
         ]
       },
       {
@@ -329,50 +239,17 @@ export const scrumboards: Scrumboard[] = [
         label: '4. No show',
         children: [
           {
-            id: 46,
-            title: 'Add Meta Description',
-            dueDate: {
-              date: DateTime.local().plus({ days: 2 }),
-              done: false
-            },
-            labels: [scrumboardLabels[0], scrumboardLabels[2]],
-            attachments: [scrumboardAttachments[5], scrumboardAttachments[6]],
-            users: [scrumboardUsers[2]]
+            id: 12,
+            title: 'Create new User Profiles',
+            responsavel: 'Gabriel Moreno',
+            origem: 'Ale',
+            telefone: '61998093711',
+            valor: 'R$ 60.000.000,00',
+            dataCadastro: '25/07/2025',
+            ultmContato: '14/08/2025 15:10',
+            idCol: 5
+
           },
-          {
-            id: 47,
-            title: 'Redesign Homepage',
-            labels: [scrumboardLabels[3]],
-            attachments: [scrumboardAttachments[5]],
-            comments: [scrumboardComments[4]],
-            users: [scrumboardUsers[0], scrumboardUsers[4]]
-          },
-          {
-            id: 48,
-            title: 'Work on SEO',
-            dueDate: {
-              date: DateTime.local().plus({ days: 1 }),
-              done: true
-            },
-            attachments: [scrumboardAttachments[7]],
-            cover: scrumboardAttachments[7],
-            users: [scrumboardUsers[4]],
-            comments: [scrumboardComments[2]]
-          },
-          {
-            id: 49,
-            title: 'Create new Side-Navigation',
-            attachments: [scrumboardAttachments[0]],
-            cover: scrumboardAttachments[0],
-            users: [scrumboardUsers[3], scrumboardUsers[2]]
-          },
-          {
-            id: 50,
-            title: 'Participate in Design Contest',
-            users: [scrumboardUsers[1], scrumboardUsers[0]],
-            comments: [scrumboardComments[0]],
-            labels: [scrumboardLabels[0]]
-          }
         ]
       },
       {
@@ -380,50 +257,17 @@ export const scrumboards: Scrumboard[] = [
         label: '5. Agendamento',
         children: [
           {
-            id: 51,
-            title: 'Add Meta Description',
-            dueDate: {
-              date: DateTime.local().plus({ days: 2 }),
-              done: false
-            },
-            labels: [scrumboardLabels[0], scrumboardLabels[2]],
-            attachments: [scrumboardAttachments[5], scrumboardAttachments[6]],
-            users: [scrumboardUsers[2]]
+            id: 12,
+            title: 'Create new User Profiles',
+            responsavel: 'Gabriel Moreno',
+            origem: 'Ale',
+            telefone: '61998093711',
+            valor: 'R$ 60.000.000,00',
+            dataCadastro: '25/07/2025',
+            ultmContato: '14/08/2025 15:10',
+            idCol: 6
+
           },
-          {
-            id: 52,
-            title: 'Redesign Homepage',
-            labels: [scrumboardLabels[3]],
-            attachments: [scrumboardAttachments[5]],
-            comments: [scrumboardComments[4]],
-            users: [scrumboardUsers[0], scrumboardUsers[4]]
-          },
-          {
-            id: 53,
-            title: 'Work on SEO',
-            dueDate: {
-              date: DateTime.local().plus({ days: 1 }),
-              done: true
-            },
-            attachments: [scrumboardAttachments[7]],
-            cover: scrumboardAttachments[7],
-            users: [scrumboardUsers[4]],
-            comments: [scrumboardComments[2]]
-          },
-          {
-            id: 54,
-            title: 'Create new Side-Navigation',
-            attachments: [scrumboardAttachments[0]],
-            cover: scrumboardAttachments[0],
-            users: [scrumboardUsers[3], scrumboardUsers[2]]
-          },
-          {
-            id: 55,
-            title: 'Participate in Design Contest',
-            users: [scrumboardUsers[1], scrumboardUsers[0]],
-            comments: [scrumboardComments[0]],
-            labels: [scrumboardLabels[0]]
-          }
         ]
       },
       {
@@ -431,50 +275,17 @@ export const scrumboards: Scrumboard[] = [
         label: '6. Oportunidade',
         children: [
           {
-            id: 56,
-            title: 'Add Meta Description',
-            dueDate: {
-              date: DateTime.local().plus({ days: 2 }),
-              done: false
-            },
-            labels: [scrumboardLabels[0], scrumboardLabels[2]],
-            attachments: [scrumboardAttachments[5], scrumboardAttachments[6]],
-            users: [scrumboardUsers[2]]
+            id: 12,
+            title: 'Create new User Profiles',
+            responsavel: 'Gabriel Moreno',
+            origem: 'Ale',
+            telefone: '61998093711',
+            valor: 'R$ 60.000.000,00',
+            dataCadastro: '25/07/2025',
+            ultmContato: '14/08/2025 15:10',
+            idCol: 7
+
           },
-          {
-            id: 57,
-            title: 'Redesign Homepage',
-            labels: [scrumboardLabels[3]],
-            attachments: [scrumboardAttachments[5]],
-            comments: [scrumboardComments[4]],
-            users: [scrumboardUsers[0], scrumboardUsers[4]]
-          },
-          {
-            id: 58,
-            title: 'Work on SEO',
-            dueDate: {
-              date: DateTime.local().plus({ days: 1 }),
-              done: true
-            },
-            attachments: [scrumboardAttachments[7]],
-            cover: scrumboardAttachments[7],
-            users: [scrumboardUsers[4]],
-            comments: [scrumboardComments[2]]
-          },
-          {
-            id: 59,
-            title: 'Create new Side-Navigation',
-            attachments: [scrumboardAttachments[0]],
-            cover: scrumboardAttachments[0],
-            users: [scrumboardUsers[3], scrumboardUsers[2]]
-          },
-          {
-            id: 60,
-            title: 'Participate in Design Contest',
-            users: [scrumboardUsers[1], scrumboardUsers[0]],
-            comments: [scrumboardComments[0]],
-            labels: [scrumboardLabels[0]]
-          }
         ]
       }
     ]

@@ -18,4 +18,6 @@ export class ScrumboardCardComponent {
   @Input() dataCriacao!: string;
   @Input() ultimaAtualizacao!: string;
   @Input() avatarUrl?: string;
+  @Input() idCol?: number;
+
 }

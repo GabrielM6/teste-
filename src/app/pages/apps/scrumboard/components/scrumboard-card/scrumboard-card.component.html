@@ -1,19 +1,60 @@
-<div class="bg-white rounded-lg shadow-md p-4 w-full relative mb-4">
+<div class="bg-white rounded-lg shadow-md p-2 w-full relative mb-4">
   <!-- Header -->
   <div class="flex items-center justify-between mb-3">
-    <h3 class="text-lg font-semibold text-gray-800">{{ title }}</h3>
-    <img *ngIf="avatarUrl" [src]="avatarUrl" alt="avatar" class="w-10 h-10 rounded-full object-cover">
+    <h3 class="text-sm font-semibold text-gray-800 truncate w-48">{{ title }}</h3>
+     <div
+      *ngIf="avatarUrl"
+      class="absolute top-2 right-2 z-10 select-none">
+
+      <div
+        class="group flex items-center rounded-full bg-slate-700 text-white shadow-lg
+               pr-0 group-hover:pr-3 transition-all duration-300 ease-out">
+
+        <img
+          [src]="avatarUrl"
+          alt="Responsável"
+          class="w-9 h-9 rounded-full object-cover ring-2 ring-white
+                 transition-transform duration-1000 ease-out
+                 group-hover:-translate-x-2" />
+
+        <span
+          class="text-[14px]
+                 max-w-0 opacity-0 overflow-hidden whitespace-nowrap truncate
+                 transition-all duration-1000 ease-out
+                 group-hover:max-w-[180px] group-hover:opacity-100">
+          {{ responsavel }}
+        </span>
+      </div>
+    </div>
   </div>
 
   <!-- Body -->
-  <div class="space-y-2 text-sm text-gray-700">
-    <p class="flex items-center gap-2"><mat-icon svgIcon="mat:fiber_manual_record"></mat-icon> {{ origem }}</p>
-    <p class="flex items-center gap-2"><mat-icon svgIcon="mat:person"></mat-icon>  {{ responsavel }}</p>
-    <p class="flex items-center gap-2"><mat-icon svgIcon="mat:call"></mat-icon>  {{ telefone }}</p>
-    <p class="flex items-center gap-2"><mat-icon svgIcon="mat:forward"></mat-icon>  {{ valor }}</p>
-    <p class="flex items-center gap-2"><mat-icon svgIcon="mat:calendar_today"></mat-icon>  {{ dataCriacao }}</p>
-    <p class="flex items-center gap-2"><mat-icon svgIcon="mat:event"></mat-icon>  {{ ultimaAtualizacao }}</p>
-  </div>
+  <div class="space-y-0.5 text-xs text-gray-700">
+  <p class="flex items-center gap-1.5 text-xs">
+    <mat-icon class="w-4 h-4 text-gray-500" svgIcon="mat:fiber_manual_record"></mat-icon>
+    {{ origem }}
+  </p>
+  <p class="flex items-center gap-1.5 text-xs">
+    <mat-icon class="w-4 h-4 text-gray-500" svgIcon="mat:person"></mat-icon>
+    {{ responsavel }}
+  </p>
+  <p class="flex items-center gap-1.5 text-xs">
+    <mat-icon class="w-4 h-4 text-gray-500" svgIcon="mat:call"></mat-icon>
+    {{ telefone }}
+  </p>
+  <p class="flex items-center gap-1.5 text-xs">
+    <mat-icon class="w-4 h-4 text-gray-500" svgIcon="mat:forward"></mat-icon>
+    {{ valor }}
+  </p>
+  <p class="flex items-center gap-1.5 text-xs">
+    <mat-icon class="w-4 h-4 text-gray-500" svgIcon="mat:calendar_today"></mat-icon>
+    {{ dataCriacao }}
+  </p>
+  <p class="flex items-center gap-1.5 text-xs">
+    <mat-icon class="w-4 h-4 text-gray-500" svgIcon="mat:event"></mat-icon>
+    {{ ultimaAtualizacao }}
+  </p>
+</div>
 
   <!-- Actions 
   <div class="absolute top-4 right-4 flex gap-2">

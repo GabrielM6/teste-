@@ -4,7 +4,7 @@ import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angula
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { EMPTY, Subject, timer } from 'rxjs';
 import { switchMap, takeUntil, filter, catchError } from 'rxjs/operators';
-import { EvolutionService, Instancia, State, StatusRaw } from 'src/app/services/evo.service';
+import { EvolutionService, Instancia, StatusSummary, InstanceStatus } from 'src/app/services/evo.service';
 import { MatButtonModule } from '@angular/material/button';
 
 @Component({
@@ -20,6 +20,9 @@ export class QrComponent implements OnInit, OnDestroy {
   qrUrl?: SafeUrl;
   status!: 'idle'|'waiting'|'open'|'close';
   clientId: string = '';
+  statusList: InstanceStatus[] = [];
+  summary?: StatusSummary;
+  statusAllError = '';
 
   // subjects de controle
   private destroy$ = new Subject<void>();
@@ -53,6 +56,7 @@ export class QrComponent implements OnInit, OnDestroy {
         if (instancias.length) {
           const nome = instancias[0].nome;
           this.form.get('instancia')!.setValue(nome);
+          
 
           this.startStatusPolling(this.clientId, nome);
         }
@@ -84,35 +88,22 @@ export class QrComponent implements OnInit, OnDestroy {
   }
 
   private startStatusPolling(clienteId: string, nome: string) {
-    if (!clienteId || !nome) return;
 
-
-    this.statusStop$.next();
-
-    timer(0, 15000).pipe(
-      takeUntil(this.destroy$),
-      takeUntil(this.statusStop$),
-      switchMap(() => this.qrService.statusAllDoCliente(clienteId).pipe(
-        catchError(err => { console.error('Falha status', err); return EMPTY; })
-      ))
-    ).subscribe((r) => {
-      if (!this.statusReady) this.statusReady = true;
-      const st: State =
-        (r?.instance?.state as State) ??
-        (r?.state as State) ??
-        (r?.status === 'connected' || r?.connected === true ? 'open' : 'close');
-
-      if (st === 'open') {
-        this.status = 'open';
-
-        this.qrRefreshStop$.next();
-        this.qrUrl = undefined; 
-      } else {
-        if (this.status !== 'waiting' && this.status !== 'open') {
-          this.status = 'waiting'; 
-        }
-      }
-    });
+    this.statusStop$.next();         // sinaliza parada
+    setTimeout(() => {               // dá um "respiro" p/ resposta terminar
+      timer(0, 5000).pipe(
+        takeUntil(this.destroy$),
+        takeUntil(this.statusStop$),
+        switchMap(() => this.qrService.status(nome).pipe(
+          catchError(err => { console.error('Falha status', err); return EMPTY; })
+        ))
+    ).subscribe(res => {
+      if (!res) return;
+      this.statusAllError = '';
+      this.statusList = res.results;
+      this.summary = res.summary;
+      console.log(this.statusList)})
+  },50);
   }
 
   private startQrRefresh(clienteId: string, nome: string) {

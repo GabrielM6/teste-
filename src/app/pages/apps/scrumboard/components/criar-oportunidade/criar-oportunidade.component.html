@@ -1,0 +1,63 @@
+<h2 mat-dialog-title>Adicionar oportunidades</h2>
+<mat-dialog-content>
+  <form [formGroup]="form" class="grid grid-cols-2 gap-4">
+    <mat-form-field appearance="outline">
+      <mat-label>Título</mat-label>
+      <input matInput formControlName="titulo" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Funil</mat-label>
+      <mat-select formControlName="funil">
+        <mat-option *ngFor="let f of funis" [value]="f">{{ f }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Etapa do funil</mat-label>
+      <mat-select formControlName="etapa">
+        <mat-option *ngFor="let e of etapas" [value]="e">{{ e }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Dono</mat-label>
+      <mat-select formControlName="dono">
+        <mat-option *ngFor="let d of donos" [value]="d">{{ d }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Origem da negociação</mat-label>
+      <mat-select formControlName="origem">
+        <mat-option *ngFor="let o of origens" [value]="o">{{ o }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nome completo</mat-label>
+      <input matInput formControlName="nome" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>CPF</mat-label>
+      <input matInput formControlName="cpf" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Telefone</mat-label>
+      <input matInput formControlName="telefone" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="col-span-2">
+      <mat-label>E-mail</mat-label>
+      <input matInput formControlName="email" />
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="center">
+  <button mat-raised-button color="primary" (click)="salvar()">+ Salvar</button>
+  <button mat-raised-button color="accent" (click)="salvar()">Salvar e ir para oportunidade</button>
+  <button mat-button (click)="fechar()">Cancelar</button>
+</mat-dialog-actions>

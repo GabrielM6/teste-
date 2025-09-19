@@ -47,12 +47,12 @@ export class EvolutionService {
     return this.http.get(`${this.base}/clientes/instancias/${n}/qr/`, { responseType: 'blob' });
   }
 
-  status(clienteId: string, nome: string): Observable<StatusRaw> {
+  status(nome: string): Observable<StatusAllResponse> {
     const n = encodeURIComponent(nome);
-    return this.http.get<StatusRaw>(`${this.base}/clientes/instancias/${n}/status/`)
+    console.log(this.http.get<StatusAllResponse>(`${this.base}/clientes/instancias/${n}/status/`))
 
+    return this.http.get<StatusAllResponse>(`${this.base}/clientes/instancias/${n}/status/`)
   }
-  // ... seus métodos existentes (listarInstancias, qr, status) ...
 
   statusAllDoCliente(clienteId: string): Observable<StatusAllResponse> {
     return this.http.get<StatusAllResponse>(

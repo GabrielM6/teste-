@@ -74,6 +74,7 @@ export class SidenavComponent implements OnInit {
     console.log(this.auth.getLoggedProfile())
     this.profile = this.auth.getLoggedProfile();
     this.auth.loadUserProfile()
+    this.profileImage = this.profile.picture
   }
 
   collapseOpenSidenav() {

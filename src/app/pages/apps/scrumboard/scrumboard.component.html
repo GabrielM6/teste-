@@ -1,25 +1,8 @@
 <div
   *ngIf="board$ | async as board"
   class="h-full w-full overflow-hidden flex flex-col">
-  <vex-secondary-toolbar current="Line" class="h-16">
-    <div class="search-box">
-      <mat-icon class="mr-1 -ml-1" svgIcon="mat:search"></mat-icon>
-      <input
-        type="text"
-        matInput
-        placeholder="Busca global"
-        [(ngModel)]="searchText" />
-    </div>
-
-    <button mat-raised-button color="primary" class="ml-4">
-      <mat-icon class="mr-1 -ml-1" svgIcon="mat:add"></mat-icon>
-      Oportunidade
-    </button>
-
-    <span class="flex-spacer"></span>
-
-
-      <mat-form-field appearance="outline"
+  <vex-header botao="Oportunidade" [func]="abrirModal">
+    <mat-form-field appearance="outline"
           class="h-12 mr-4 ml-4
           [&_.mat-mdc-form-field-flex]:h-12
           [&_.mdc-text-field--outlined]:h-12
@@ -49,18 +32,7 @@
         </mat-select>
       </mat-form-field>
 
-
-
-    <div class="user-profile">
-      <img [src]="user.image" alt="User" class="avatar" />
-      <div class="ml-2">
-        <div class="font-medium">{{ profile.name }}</div>
-        <div class="text-xs text-gray-500">{{ user.role }}</div>
-      </div>
-    </div>
-
-  </vex-secondary-toolbar>
-
+  </vex-header>
   
   
 
@@ -68,7 +40,7 @@
     @stagger
     [class.container]="isVerticalLayout$ | async"
     
-    class="p-6 min-h-0 overflow-x-auto flex-auto flex items-start gap-6">
+    class="p-6 min-h-0 overflow-x-auto flex-auto flex items-start gap-4">
     <div
       *ngFor="let list of board.children; trackBy: trackById"
       @fadeInUp
@@ -85,24 +57,24 @@
         [cdkDropListConnectedTo]="getConnectedList(board)"
         [cdkDropListData]="list.children"
         cdkDropList
-        class="px-4 pb-4"
+        class="px-2 pb-4"
         id="{{ list.id }}"
         >
 
-            <div class="p-4 space-y-6">
+            <div class="p-1 space-y-6">
 
-              <vex-scrumboard-card class=""
-              (click)="open(board, list, card)"
+              <vex-scrumboard-card class="" routerLink="/oportunidade"
+              [queryParams]="{ step: card.idCol }"
                 *ngFor="let card of list.children; trackBy: trackById"
                 [cdkDragData]="card"
                 cdkDrag
-                title="TESTE PEDRO"
-                origem="Ale"
-                responsavel="ARTHUR MACIEL"
-                telefone="556182726392"
-                valor="R$ 40.000.000,00"
-                dataCriacao="11/04/2025"
-                ultimaAtualizacao="27/08/2025 15:18:36"
+                [title]="card.title"
+                [origem]="card.origem ?? ''"
+                [responsavel]="card.responsavel ?? ''"
+                [telefone]="card.telefone ?? ''"
+                [valor]="card.valor ?? ''"
+                [dataCriacao]="card.dataCadastro ?? ''"
+                [ultimaAtualizacao]="card.ultmContato ?? ''"
                 avatarUrl="https://i.pravatar.cc/100"
               />
               

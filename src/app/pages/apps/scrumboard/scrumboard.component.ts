@@ -46,6 +46,9 @@ import { AsyncPipe, NgClass, NgFor, NgIf } from '@angular/common';
 import { MatSelectModule } from '@angular/material/select';
 import { ScrumboardCardComponent } from './components/scrumboard-card/scrumboard-card.component';
 import { AuthService } from 'src/app/services/authgoogle.service';
+import { HeaderComponent } from '../../dashboards/components/header/header.component';
+import { RouterLink } from '@angular/router';
+import { CriarOportunidadeComponent } from './components/criar-oportunidade/criar-oportunidade.component';
 
 @Component({
   selector: 'vex-scrumboard',
@@ -70,7 +73,7 @@ import { AuthService } from 'src/app/services/authgoogle.service';
     MatInputModule,
     ReactiveFormsModule,
     AsyncPipe,
-    VexDateFormatTokensPipe, FormsModule, MatSelectModule, ScrumboardCardComponent,
+    VexDateFormatTokensPipe, FormsModule, MatSelectModule, ScrumboardCardComponent,HeaderComponent, RouterLink
   ]
 })
 export class ScrumboardComponent implements OnInit {
@@ -274,5 +277,11 @@ export class ScrumboardComponent implements OnInit {
 
   toggleStar(board: Scrumboard) {
     board.starred = !board.starred;
+  }
+  abrirModal = () => {
+    this.dialog.open(CriarOportunidadeComponent, {
+      width: '800px',
+      disableClose: true
+    });
   }
 }
