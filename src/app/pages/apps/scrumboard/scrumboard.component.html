@@ -1,15 +1,16 @@
-<div
-  *ngIf="board$ | async as board"
-  class="h-full w-full overflow-hidden flex flex-col">
-  <vex-header botao="Oportunidade" [func]="abrirModal">
-    <mat-form-field appearance="outline"
-          class="h-12 mr-4 ml-4
-          [&_.mat-mdc-form-field-flex]:h-12
-          [&_.mdc-text-field--outlined]:h-12
-          [&_.mat-mdc-form-field-infix]:py-0
-          [&_.mat-mdc-select-trigger]:h-12
-          [&_.mat-mdc-select-trigger]:flex
-          [&_.mat-mdc-select-trigger]:items-center">
+<div *ngIf="board$ | async as board" class="h-screen w-full overflow-hidden flex flex-col">
+  <div class="flex-none">
+    <vex-header botao="Oportunidade" [func]="abrirModal">
+
+      <mat-form-field
+        appearance="outline"
+        class="h-12 mr-4 ml-4
+              [&_.mat-mdc-form-field-flex]:h-12
+              [&_.mdc-text-field--outlined]:h-12
+              [&_.mat-mdc-form-field-infix]:py-0
+              [&_.mat-mdc-select-trigger]:h-12
+              [&_.mat-mdc-select-trigger]:flex
+              [&_.mat-mdc-select-trigger]:items-center">
         <mat-select placeholder="Prospecção - Consórcio" [(value)]="selectedPipeline">
           <mat-option *ngFor="let pipeline of pipelines" [value]="pipeline">
             {{ pipeline }}
@@ -17,7 +18,8 @@
         </mat-select>
       </mat-form-field>
 
-      <mat-form-field appearance="outline"
+      <mat-form-field
+        appearance="outline"
         class="h-12 mr-4
               [&_.mat-mdc-form-field-flex]:h-12
               [&_.mdc-text-field--outlined]:h-12
@@ -31,70 +33,69 @@
           </mat-option>
         </mat-select>
       </mat-form-field>
-
-  </vex-header>
+    </vex-header>
   
   
-
+    <div class="card mt-2 p-3">
+      <span class="font-bold" >{{selectedPipeline}}</span> <span class="text-[11px] ml-[10px]">{{board.children.length}} oportunidades | Total de P&S: R$ 340.000.000,00 | Total de MMR: R$ 0,00</span>
+    </div>
+  </div>
   <div
     @stagger
     [class.container]="isVerticalLayout$ | async"
-    
-    class="p-6 min-h-0 overflow-x-auto flex-auto flex items-start gap-4">
-    <div
+    class="flex-1 min-h-0 overflow-hidden flex flex-col">
+
+    <div class="p-6 overflow-x-auto flex-1 min-h-0 flex items-start gap-4">
+      <div
       *ngFor="let list of board.children; trackBy: trackById"
       @fadeInUp
-      class="rounded bg-app-bar dark:bg-base dark:border overflow-hidden max-h-full w-full max-w-2xs flex-none flex flex-col">
+      class="rounded bg-app-bar dark:bg-base dark:border overflow-hidden h-full min-h-0 w-full max-w-2xs flex-none flex flex-col">
+
       <div class="p-4 cursor-pointer flex-none">
         <h2 class="subheading-2 font-medium m-0 select-none flex-none">
           {{ list.label }}
         </h2>
       </div>
 
-      <vex-scrollbar class="flex-auto">
-        <div 
-        (cdkDropListDropped)="drop($event)"
-        [cdkDropListConnectedTo]="getConnectedList(board)"
-        [cdkDropListData]="list.children"
-        cdkDropList
-        class="px-2 pb-4"
-        id="{{ list.id }}"
-        >
+      <vex-scrollbar class="flex-auto h-full">
+        <div
+          (cdkDropListDropped)="drop($event)"
+          [cdkDropListConnectedTo]="getConnectedList(board)"
+          [cdkDropListData]="list.children"
+          cdkDropList
+          class="flex-auto min-h-[300px] px-2 pb-4"
+          id="{{ list.id }}">
 
-            <div class="p-1 space-y-6">
-
-              <vex-scrumboard-card class="" routerLink="/oportunidade"
-              [queryParams]="{ step: card.idCol }"
-                *ngFor="let card of list.children; trackBy: trackById"
-                [cdkDragData]="card"
-                cdkDrag
-                [title]="card.title"
-                [origem]="card.origem ?? ''"
-                [responsavel]="card.responsavel ?? ''"
-                [telefone]="card.telefone ?? ''"
-                [valor]="card.valor ?? ''"
-                [dataCriacao]="card.dataCadastro ?? ''"
-                [ultimaAtualizacao]="card.ultmContato ?? ''"
-                avatarUrl="https://i.pravatar.cc/100"
-              />
-              
-
-            </div>
+          <div class="p-1 space-y-6">
+            <vex-scrumboard-card
+              class="cursor-pointer"
+              routerLink="/oportunidade"
+              [queryParams]="{ id: card.id }"
+              *ngFor="let card of list.children; trackBy: trackById"
+              [cdkDragData]="card"
+              cdkDrag
+              [title]="card.title"
+              [origem]="card.origem ?? ''"
+              [responsavel]="card.responsavel ?? ''"
+              [telefone]="card.telefone ?? ''"
+              [valor]="card.valor ?? ''"
+              [dataCriacao]="card.dataCadastro ?? ''"
+              [ultimaAtualizacao]="card.ultmContato ?? ''"
+              avatarUrl="https://i.pravatar.cc/100"
+              [cor]="card.cor"
+            />
+          </div>
         </div>
       </vex-scrollbar>
-
-      <div #addCardOriginRef class="bg-hover flex-none">
+    </div>
+  </div>
+    <!--<div #addCardOriginRef class="bg-hover flex-none">
         <ng-template #addCardTemplate let-close="close">
           <div class="card px-4 py-6">
-            <form
-              (ngSubmit)="createCard(list, close)"
-              [formGroup]="addCardForm">
+            <form (ngSubmit)="createCard(list, close)" [formGroup]="addCardForm">
               <mat-form-field subscriptSizing="dynamic">
                 <mat-label>Card Title</mat-label>
-                <input
-                  formControlName="title"
-                  matInput
-                  placeholder="Enter your title..." />
+                <input formControlName="title" matInput placeholder="Enter your title..." />
                 <button color="primary" mat-icon-button matIconSuffix type="submit">
                   <mat-icon svgIcon="mat:add"></mat-icon>
                 </button>
@@ -102,7 +103,6 @@
             </form>
           </div>
         </ng-template>
-      </div>
-    </div>
-  </div>
+      </div>-->
 </div>
+

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, EventEmitter, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
@@ -14,6 +14,7 @@ import { MatButtonModule } from '@angular/material/button';
   templateUrl: './qr.component.html',
 })
 export class QrComponent implements OnInit, OnDestroy {
+  @Output() loadingChange = new EventEmitter<boolean>();
   statusReady = false
   form: FormGroup;
   instancias: Instancia[] = [];
@@ -38,10 +39,11 @@ export class QrComponent implements OnInit, OnDestroy {
       instancia: ['', [Validators.required]],
     });
   }
+  private loading = false
 
-  ngOnInit() {
-    this.carregarInstancias();
-  }
+ ngOnInit() {
+  this.carregarInstancias();
+}
 
   ngOnDestroy() {
     this.destroy$.next(); this.destroy$.complete();
@@ -50,20 +52,24 @@ export class QrComponent implements OnInit, OnDestroy {
   }
 
   carregarInstancias() {
-    this.qrService.listarInstancias().subscribe({
-      next: ({ instancias }) => {
-        this.instancias = instancias;
-        if (instancias.length) {
-          const nome = instancias[0].nome;
-          this.form.get('instancia')!.setValue(nome);
-          
+  this.loading = true;
+  this.loadingChange.emit(this.loading);
+  this.qrService.listarInstancias().subscribe({
+    next: ({ instancias }) => {
+      this.instancias = instancias;
+      if (instancias.length) {
+        const nome = instancias[0].nome;
+        this.form.get('instancia')!.setValue(nome);
 
-          this.startStatusPolling(this.clientId, nome);
-        }
-      },
-      error: (err) => console.error('Falha ao listar instâncias', err),
-    });
-  }
+        this.startStatusPolling(this.clientId, nome);
+
+        this.statusReady = true;       // ✅ libera botão
+
+      }
+    },
+    error: (err) => console.error('Falha ao listar instâncias', err),
+  });
+}
 
   conectar() {
     if (this.form.invalid) return;
@@ -88,23 +94,50 @@ export class QrComponent implements OnInit, OnDestroy {
   }
 
   private startStatusPolling(clienteId: string, nome: string) {
+  this.statusStop$.next(); // sinaliza parada
 
-    this.statusStop$.next();         // sinaliza parada
-    setTimeout(() => {               // dá um "respiro" p/ resposta terminar
-      timer(0, 5000).pipe(
-        takeUntil(this.destroy$),
-        takeUntil(this.statusStop$),
-        switchMap(() => this.qrService.status(nome).pipe(
-          catchError(err => { console.error('Falha status', err); return EMPTY; })
-        ))
+  setTimeout(() => { 
+    timer(0, 5000).pipe(
+      takeUntil(this.destroy$),
+      takeUntil(this.statusStop$),
+      switchMap(() => this.qrService.status(nome).pipe(
+        catchError(err => { 
+          console.error('Falha status', err); 
+          return EMPTY; 
+        })
+      ))
     ).subscribe(res => {
       if (!res) return;
+
       this.statusAllError = '';
-      this.statusList = res.results;
       this.summary = res.summary;
-      console.log(this.statusList)})
-  },50);
-  }
+
+      // 🔹 Se results for array, usa direto. Se for objeto, embrulha em array.
+      this.statusList = Array.isArray(res.results) ? res.results : [res.results];
+
+      // 🔹 Pega status da instância atual
+      const atual = this.statusList.find(r => r.nome === nome) ?? this.statusList[0];
+
+      if (atual) {
+        const prox = atual.normalized as ('open'|'waiting'|'close');
+
+        if (this.status !== prox) {
+          this.status = prox;
+
+          if (prox === 'open') {
+            // parar refresh de QR e ocultar QR
+            this.qrRefreshStop$.next();
+            this.qrUrl = undefined;
+          }
+        }
+      }
+        this.loading = false;
+        this.loadingChange.emit(this.loading);
+
+      // console.log('status:', this.status, this.statusList);
+    });
+  }, 50);
+}
 
   private startQrRefresh(clienteId: string, nome: string) {
     if (!clienteId || !nome) return;

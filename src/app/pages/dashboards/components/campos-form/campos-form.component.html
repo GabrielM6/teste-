@@ -1,0 +1,35 @@
+<h2 mat-dialog-title>Adicionar campo customizado</h2>
+
+<div mat-dialog-content>
+  <form class="flex flex-col gap-4">
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Nome</mat-label>
+      <input matInput [(ngModel)]="nome" name="nome" required />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Pertence a</mat-label>
+      <mat-select [(ngModel)]="pertenceA" name="pertenceA" required>
+        <mat-option value="Oportunidades">Oportunidades</mat-option>
+        <mat-option value="Empresas">Empresas</mat-option>
+        <mat-option value="Atividades">Atividades</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Tipo</mat-label>
+      <mat-select [(ngModel)]="tipo" name="tipo" required>
+        <mat-option value="Texto">Texto</mat-option>
+        <mat-option value="Única escolha">Única escolha</mat-option>
+        <mat-option value="Múltipla escolha">Múltipla escolha</mat-option>
+        <mat-option value="Número">Número</mat-option>
+        <mat-option value="Upload de arquivo">Upload de arquivo</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </form>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-button color="warn" (click)="cancelar()">Cancelar</button>
+  <button mat-flat-button color="primary" (click)="salvar()">Salvar</button>
+</div>  

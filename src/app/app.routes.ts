@@ -72,11 +72,18 @@ export const appRoutes: VexRoutes = [
         canActivate: [AuthGuard]
       },
       {
+        path: 'config/usuario',
+        loadComponent: () => import('./pages/dashboards/config-usuario/config-usuario.component')
+          .then(m => m.ConfigUsuarioComponent),
+        canActivate: [AuthGuard]
+      },
+      {
         path: 'config/instancia',
         loadComponent: () => import('./pages/dashboards/config-instancias/config-instancias.component')
           .then(m => m.ConfigInstanciasComponent),
         canActivate: [AuthGuard]
       },
+      
       {
         path: 'motivos-perda',
         loadComponent: () => import('./pages/dashboards/motivos-perdas/motivos-perdas.component')

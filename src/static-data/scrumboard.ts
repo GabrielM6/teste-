@@ -168,7 +168,7 @@ export const scrumboards: Scrumboard[] = [
         label: '0. Novos',
         children: [
           {
-            id: 12,
+            id: 1,
             title: 'Create new User Profiles',
             responsavel: 'Gabriel Moreno',
             origem: 'Ale',
@@ -176,7 +176,8 @@ export const scrumboards: Scrumboard[] = [
             valor: 'R$ 60.000.000,00',
             dataCadastro: '25/07/2025',
             ultmContato: '14/08/2025 15:10',
-            idCol: 1
+            idCol: 1,
+            cor: "#ff0000"
           },
         ]
       },
@@ -185,7 +186,7 @@ export const scrumboards: Scrumboard[] = [
         label: '1. Abertura',
         children: [
           {
-            id: 12,
+            id: 2,
             title: 'TESTE TESTE',
             responsavel: 'Arthur Maciel',
             origem: 'Ale',
@@ -203,7 +204,7 @@ export const scrumboards: Scrumboard[] = [
         label: '2. Conexão',
         children: [
           {
-            id: 12,
+            id: 3,
             title: 'TESTE PEDRO',
             responsavel: 'Rodrigo Oliveira',
             origem: 'Ale',
@@ -221,7 +222,7 @@ export const scrumboards: Scrumboard[] = [
         label: '3. Qualificados',
         children: [
           {
-            id: 12,
+            id: 4,
             title: 'Create new User Profiles',
             responsavel: 'Gabriel Moreno',
             origem: 'Ale',
@@ -239,7 +240,7 @@ export const scrumboards: Scrumboard[] = [
         label: '4. No show',
         children: [
           {
-            id: 12,
+            id: 5,
             title: 'Create new User Profiles',
             responsavel: 'Gabriel Moreno',
             origem: 'Ale',
@@ -257,7 +258,7 @@ export const scrumboards: Scrumboard[] = [
         label: '5. Agendamento',
         children: [
           {
-            id: 12,
+            id: 6,
             title: 'Create new User Profiles',
             responsavel: 'Gabriel Moreno',
             origem: 'Ale',
@@ -275,7 +276,7 @@ export const scrumboards: Scrumboard[] = [
         label: '6. Oportunidade',
         children: [
           {
-            id: 12,
+            id: 7,
             title: 'Create new User Profiles',
             responsavel: 'Gabriel Moreno',
             origem: 'Ale',

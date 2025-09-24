@@ -4,6 +4,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { scrumboards } from 'src/static-data/scrumboard';
+
 export interface Opportunity {
   id: string;
   valorPS: number;
@@ -42,6 +44,8 @@ export interface HistoryEntry {
 
 export class OportunidadeComponent {
 
+  data = scrumboards
+
   steps = [
     { name: 'Novos', days: 131, id: 1 },
     { name: 'Abertura', days: 5, id:2 },
@@ -54,22 +58,33 @@ export class OportunidadeComponent {
 
   constructor(private route: ActivatedRoute) {
     this.route.queryParams.subscribe(params => {
-      if (params['step']) {
-        this.currentStep = +params['step'];
+      if (params['id']) {
+        this.currentOportunidade = +params['id'];
       }
     });
   }
 
-  currentStep = 4;
+  get oportunidade(){
+    for (const board of this.data) {
+    for (const column of board.children) {
+      const card = column.children.find(c => c.id === this.currentOportunidade);
+      if (card) return card;
+      }
+    }
+    return null;
+  }
+
+
+  currentOportunidade = 4;
   opportunityCategory = 'Prospecção - Consórcio';
   responsavelAvatar = 'assets/avatar.jpg';
 
   get currentStepIndex(): number {
-    return this.steps.findIndex(s => s.id === this.currentStep);
+    return this.steps.findIndex(s => s.id === this.oportunidade?.idCol);
   }
 
   get currentStepName(): string {
-    const step = this.steps.find(s => s.id === this.currentStep);
+    const step = this.steps.find(s => s.id === this.oportunidade?.idCol);
     return step ? step.name : '';
   }
 

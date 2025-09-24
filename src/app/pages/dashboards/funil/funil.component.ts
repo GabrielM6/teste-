@@ -4,6 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { HeaderComponent } from '../components/header/header.component';
 import { MatDialogModule } from '@angular/material/dialog';
 import { FunilFormComponent } from '../components/funil-form/funil-form.component';
+import { MatDialog } from '@angular/material/dialog';
 
 interface Stage {
   id: number;
@@ -66,5 +67,19 @@ export class FunilComponent {
       ]
     }
   ];
+
+  constructor(private dialog: MatDialog) {}
+  
+    openModal = () => {
+      const dialogRef = this.dialog.open(FunilFormComponent, {
+        width: '600px'
+      });
+  
+      dialogRef.afterClosed().subscribe(result => {
+        if (result) {
+          console.log('Campo adicionado:', result);
+        }
+      });
+    }
 
 }

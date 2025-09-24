@@ -58,22 +58,17 @@ import { CriarOportunidadeComponent } from './components/criar-oportunidade/cria
   standalone: true,
   imports: [
     NgIf,
-    VexSecondaryToolbarComponent,
     MatButtonModule,
     MatIconModule,
     NgFor,
     MatTooltipModule,
     CdkDropList,
     CdkDrag,
-    CdkDropListGroup,
-    CdkDragHandle,
     VexScrollbarComponent,
-    NgClass,
     MatFormFieldModule,
     MatInputModule,
     ReactiveFormsModule,
-    AsyncPipe,
-    VexDateFormatTokensPipe, FormsModule, MatSelectModule, ScrumboardCardComponent,HeaderComponent, RouterLink
+    AsyncPipe, FormsModule, MatSelectModule, ScrumboardCardComponent,HeaderComponent, RouterLink
   ]
 })
 export class ScrumboardComponent implements OnInit {

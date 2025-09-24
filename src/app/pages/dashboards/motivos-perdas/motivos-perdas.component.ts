@@ -7,6 +7,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { HeaderComponent } from '../components/header/header.component';
+import { MotivosPerdasFormComponent } from '../components/motivos-perdas-form/motivos-perdas-form.component';
+import { MatDialog } from '@angular/material/dialog';
 
 export interface LossReason {
   id: string;
@@ -73,4 +75,18 @@ export class MotivosPerdasComponent {
     const end = Math.min(this.pageSize(), total);
     return `Exibindo ${start}-${end} de ${total} resultados.`;
   }
+
+constructor(private dialog: MatDialog) {}
+    
+    openModal = () => {
+      const dialogRef = this.dialog.open(MotivosPerdasFormComponent, {
+        width: '600px'
+      });
+    
+      dialogRef.afterClosed().subscribe(result => {
+        if (result) {
+          console.log('Campo adicionado:', result);
+        }
+      });
+    }
 }

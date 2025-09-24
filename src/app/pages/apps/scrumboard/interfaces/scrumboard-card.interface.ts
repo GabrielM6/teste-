@@ -24,5 +24,6 @@ export interface ScrumboardCard {
   dataCadastro?: string;
   ultmContato?: string;
   idCol?: number;
+  cor?: string
 
 }

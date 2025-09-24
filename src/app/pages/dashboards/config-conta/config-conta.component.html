@@ -1,3 +1,6 @@
+<div *ngIf="loading" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+  <div class="w-10 h-10 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
+</div>
 <vex-status-instance></vex-status-instance>
 <div class="card p-6 relative hover:shadow-lg transition duration-200 ease-out-swift flex flex-col container grid grid-cols-2 gap-2 mb-2">
   <div class="grid grid-cols-1 gap-2">
@@ -6,22 +9,51 @@
   </div>
 </div>
 
-<div [formGroup]="loginForm" class="p-6 gap-8 card container flex">
-    <mat-form-field class="flex-1">
-      <mat-label>E-Mail</mat-label>
-        <input formControlName="email" matInput required />
+<div class="p-6 card container bg-white rounded-lg shadow flex flex-col md:flex-row gap-6">
+  <!-- COLUNA DA FOTO -->
+
+  <!-- COLUNA DO FORMULÁRIO (2 colunas) -->
+  <form [formGroup]="form" (ngSubmit)="save()" class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4">
+    <!-- Nome -->
+    <mat-form-field class="w-full" appearance="outline">
+      <mat-label>ID da conta</mat-label>
+      <input matInput formControlName="id"/>
     </mat-form-field>
-    <mat-form-field class="flex-1">
-      <mat-label>Password</mat-label>
-      <input [type]="inputType" formControlName="password" matInput required />
-      <button
-        (click)="toggleVisibility()"
-        mat-icon-button
-        matIconSuffix
-        matTooltip="Toggle Visibility"
-        type="button">
-        <mat-icon *ngIf="visible" svgIcon="mat:visibility"></mat-icon>
-        <mat-icon *ngIf="!visible" svgIcon="mat:visibility_off"></mat-icon>
+
+    <!-- Data de nascimento -->
+    <mat-form-field class="w-full" appearance="outline">
+      <mat-label>Nome da conta</mat-label>
+      <input matInput formControlName="name" />
+    </mat-form-field>
+
+
+    <mat-form-field class="w-full" appearance="outline">
+      <mat-label>Nome fantasia *</mat-label>
+      <input matInput formControlName="trading_name" />
+    </mat-form-field>
+
+    <mat-form-field class="w-full" appearance="outline">
+      <mat-label>Razão social *</mat-label>
+      <input matInput formControlName="company_name" />
+    </mat-form-field>
+
+    <mat-form-field class="w-full" appearance="outline">
+      <mat-label>CNPJ *</mat-label>
+      <input matInput formControlName="cnpj" />
+    </mat-form-field>
+
+    <mat-form-field class="w-full" appearance="outline">
+      <mat-label>Endereço*</mat-label>
+      <input matInput formControlName="address_line" />
+    </mat-form-field>
+
+
+    <!-- Botões -->
+    <div class="md:col-span-2 flex justify-end gap-3 mt-2">
+      <button type="submit" [disabled]="form.invalid" class="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700">
+        Salvar
       </button>
-</mat-form-field>
+    </div>
+  </form>
 </div>
+

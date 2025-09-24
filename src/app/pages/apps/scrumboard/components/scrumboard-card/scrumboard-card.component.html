@@ -1,4 +1,5 @@
-<div class="bg-white rounded-lg shadow-md p-2 w-full relative mb-4">
+<div class="rounded-lg shadow-md p-2 w-full relative mb-4"
+      [ngStyle]="{'background-color': cor || '#ffffff'}">
   <!-- Header -->
   <div class="flex items-center justify-between mb-3">
     <h3 class="text-sm font-semibold text-gray-800 truncate w-48">{{ title }}</h3>
@@ -13,15 +14,15 @@
         <img
           [src]="avatarUrl"
           alt="Responsável"
-          class="w-9 h-9 rounded-full object-cover ring-2 ring-white
+          class="w-5 h-5 rounded-full object-cover ring-2 ring-white
                  transition-transform duration-1000 ease-out
                  group-hover:-translate-x-2" />
 
         <span
-          class="text-[14px]
-                 max-w-0 opacity-0 overflow-hidden whitespace-nowrap truncate
-                 transition-all duration-1000 ease-out
-                 group-hover:max-w-[180px] group-hover:opacity-100">
+          class="block text-[10px] 
+         w-0 opacity-0 overflow-hidden whitespace-nowrap
+         transition-all duration-700 ease-out
+         group-hover:w-[100px] group-hover:opacity-100 group-hover:truncate">
           {{ responsavel }}
         </span>
       </div>

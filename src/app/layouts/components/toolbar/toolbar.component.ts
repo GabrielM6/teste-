@@ -46,6 +46,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
     AsyncPipe
   ]
 })
+
+
 export class ToolbarComponent implements OnInit {
   @HostBinding('class.shadow-b')
   showShadow: boolean = false;

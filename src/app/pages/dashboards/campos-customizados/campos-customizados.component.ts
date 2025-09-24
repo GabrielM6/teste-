@@ -6,6 +6,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { HeaderComponent } from '../components/header/header.component';
+import { MatDialog } from '@angular/material/dialog';
+import { CamposFormComponent } from '../components/campos-form/campos-form.component';
 
 export type CampoTipo =
   | 'Texto'
@@ -89,6 +91,20 @@ export class CamposCustomizadosComponent {
     const total = this.filtrados().length;
     const end = Math.min(total, this.pageSize());
     return `Exibindo 1-${end} de ${total} resultados.`;
+  }
+
+  constructor(private dialog: MatDialog) {}
+
+  openModal() {
+    const dialogRef = this.dialog.open(CamposFormComponent, {
+      width: '600px'
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Campo adicionado:', result);
+      }
+    });
   }
 
 }

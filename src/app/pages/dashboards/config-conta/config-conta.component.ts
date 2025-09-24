@@ -8,11 +8,13 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { RouterLink, RouterModule } from '@angular/router';
-import { QrComponent } from 'src/app/layouts/components/qr/qr.component';
-import { FunilFormComponent } from '../components/funil-form/funil-form.component';
+import { RouterModule } from '@angular/router';
+import { MatSelectModule } from '@angular/material/select';
+import { ContaService } from 'src/app/services/conta.service';
+import { finalize } from 'rxjs/operators';
+
 
 
 @Component({
@@ -27,31 +29,63 @@ import { FunilFormComponent } from '../components/funil-form/funil-form.componen
     MatTooltipModule,
     MatIconModule,
     MatCheckboxModule,
-    MatSnackBarModule, StatusInstanceComponent, RouterModule],
+    StatusInstanceComponent, RouterModule, MatSelectModule],
   templateUrl: './config-conta.component.html',
   styleUrl: './config-conta.component.scss'
 })
 export class ConfigContaComponent {
-
-  inputType = 'password'
-    visible = false
-    loginForm: FormGroup
+  form!: FormGroup;
+  loading = false
   
-    constructor(private fb: FormBuilder, private dialog: MatDialog) {
-      this.loginForm = this.fb.group({
-        email: ['', [Validators.required, Validators.email]],
-        password: ['', Validators.required],
+  constructor(private fb: FormBuilder, private account: ContaService, private snackBar: MatSnackBar) {}
+  
+  ngOnInit() {
+    this.loading = true
+    this.form = this.fb.group({
+      id: [{ value: '', disabled: true }],
+      name: [''],
+      trading_name: [''], 
+      company_name: [''],
+      cnpj: [''],
+      address_line: [''],
+    });
+  
+    this.account.getAccount().subscribe((acc: any) => {
+  
+      this.form.patchValue({
+        id:                 acc.id ?? '',
+        name:               acc.name ?? '',
+        trading_name:       acc.trading_name ?? '',
+        company_name:       acc.company_name ?? '',
+        cnpj:               acc.cnpj ?? '',
+        address_line:       acc.address_line ?? '',
       });
-    }
+      this.loading = false
+    });
+      
+  }
+  
+  private toast(msg: string) {
+    this.snackBar.open(msg, 'OK', {
+      duration: 4000,
+      verticalPosition: 'top',
+      horizontalPosition: 'end',
+    });
+  }
+  
+  save() {
+    this.loading = true;
 
-  toggleVisibility() {
-    if (this.visible) {
-      this.inputType = 'password';
-      this.visible = false;
-    } else {
-      this.inputType = 'text';
-      this.visible = true;
-    }
+    const dto = this.form.getRawValue();
+    delete (dto as any).id;
+
+    this.account.updateAccount(dto)
+      .pipe(finalize(() => (this.loading = false)))
+      .subscribe({
+        next: () => this.toast('Conta atualizada com sucesso!'),
+        error: () => this.toast('Erro ao atualizar conta.'),
+    });
+      
   }
 
 }

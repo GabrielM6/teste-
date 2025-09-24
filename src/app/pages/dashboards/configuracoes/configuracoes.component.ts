@@ -22,12 +22,11 @@ import { FunilFormComponent } from '../components/funil-form/funil-form.componen
     ReactiveFormsModule,
     MatFormFieldModule,
     MatInputModule,
-    NgIf,
     MatButtonModule,
     MatTooltipModule,
     MatIconModule,
     MatCheckboxModule,
-    MatSnackBarModule, QrComponent, StatusInstanceComponent, RouterModule],
+    MatSnackBarModule, StatusInstanceComponent, RouterModule],
   templateUrl: './configuracoes.component.html',
   styleUrl: './configuracoes.component.scss'
 })
@@ -55,15 +54,17 @@ export class ConfiguracoesComponent {
   }
 
   abrirModal() {
-  const dialogRef = this.dialog.open(FunilFormComponent, {
-    width: '600px'
-  });
+    const dialogRef = this.dialog.open(FunilFormComponent, {
+      width: '600px'
+    });
 
-  dialogRef.afterClosed().subscribe(result => {
-    if (result) {
-      console.log('Form salvo:', result);
-    }
-  });
-}
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Form salvo:', result);
+      }
+    });
+  }
+
+  
 
 }

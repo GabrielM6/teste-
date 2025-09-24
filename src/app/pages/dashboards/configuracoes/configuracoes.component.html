@@ -6,19 +6,20 @@
   </div>
 </div>
 
-<div class="p-6 gap-8 card container flex">
-  <div class="flex flex-col">
+<div class="p-6 gap-8 card container flex justify-start">
+  <div class="flex flex-col coluna">
     <span class="text-[20px]">Conta</span>
-    <button mat-button color="primary" routerLink="/config/conta"><mat-icon svgIcon="mat:sort"></mat-icon>Configurações da conta</button>
+    <button mat-button color="primary" routerLink="/config/usuario" class="botao"><mat-icon svgIcon="mat:account_circle"></mat-icon>Configurações do usuário</button>
+    <button mat-button color="primary" routerLink="/config/conta" class="botao"><mat-icon svgIcon="mat:account_box"></mat-icon>Configurações da conta</button>
   </div>
-  <div class="flex flex-col itens-left">
+  <div class="flex flex-col itens-left coluna">
     <span class="text-[20px]">Instância</span>
-    <button mat-button color="primary" routerLink="/config/instancia"><mat-icon svgIcon="mat:sort"></mat-icon>Configurações das instancias</button>
+    <button mat-button color="primary" routerLink="/config/instancia" class="botao"><mat-icon svgIcon="mat:cached"></mat-icon>Configurações das instancias</button>
   </div>
-  <div class="flex flex-col">
+  <div class="flex flex-col coluna">
     <span class="text-[20px]">CRM</span>
-    <button mat-button color="primary" routerLink="/funil"><mat-icon svgIcon="mat:sort"></mat-icon>Funis e etapas de funil</button>
-    <button mat-button color="primary" routerLink="/motivos-perda"><mat-icon svgIcon="mat:delete"></mat-icon>Motivos de perda</button>
-    <button mat-button color="primary" routerLink="/campos-customizados"><mat-icon svgIcon="mat:format_list_bulleted"></mat-icon>Campos customizaveis</button>
+    <button mat-button color="primary" routerLink="/funil" class="botao"><mat-icon svgIcon="mat:sort"></mat-icon>Funis e etapas de funil</button>
+    <button mat-button color="primary" routerLink="/motivos-perda" class="botao"><mat-icon svgIcon="mat:delete"></mat-icon>Motivos de perda</button>
+    <button mat-button color="primary" routerLink="/campos-customizados" class="botao"><mat-icon svgIcon="mat:format_list_bulleted"></mat-icon>Campos customizaveis</button>
   </div>
 </div>

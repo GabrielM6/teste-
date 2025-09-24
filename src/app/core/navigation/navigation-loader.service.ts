@@ -50,7 +50,7 @@ export class NavigationLoaderService {
           },
           {
             type: 'link',
-            label: 'Scrumboard',
+            label: 'CRM',
             route: 'scrumboard',
             icon: 'mat:assessment',
           },

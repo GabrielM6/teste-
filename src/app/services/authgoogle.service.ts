@@ -30,12 +30,32 @@ export class AuthService {
     localStorage.removeItem('user_email');
     this.profile.set(null);
       this.router.navigate(['/login']);
-
   }
-
-  isLoggedIn(): boolean {
-    return !!this.getAccessToken();
+  private decodeJwt<T = any>(token: string): T | null {
+  try {
+    const payload = token.split('.')[1];
+    const json = atob(payload.replace(/-/g, '+').replace(/_/g, '/'));
+    return JSON.parse(json);
+  } catch {
+    return null;
   }
+}
+
+private getTokenExp(token: string): number | null {
+  const payload = this.decodeJwt<{ exp?: number }>(token);
+  return payload?.exp ?? null;
+}
+
+isLoggedIn(): boolean {
+  const token = this.getAccessToken();
+  if (!token) return false;
+  const exp = this.getTokenExp(token);
+  // se não tiver exp, considere inválido
+  if (!exp) return false;
+  const now = Math.floor(Date.now() / 1000);
+  return now < exp;
+}
+
 
   setProfile(profile: any) {
     localStorage.setItem('userProfile', JSON.stringify(profile));
@@ -66,6 +86,7 @@ export class AuthService {
       localStorage.setItem('access_token', response.access);
       localStorage.setItem('refresh_token', response.refresh);
       localStorage.setItem('user_email', response.email);
+      console.log(response.access, response.refresh, response.email)
 
  
       this.router.navigate(['/dashboard']);

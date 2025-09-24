@@ -21,6 +21,6 @@ export class SidenavUserMenuComponent implements OnInit {
     setTimeout(() => this.popoverRef.close(), 250);
   }
   logout(){
-    this.auth.logout
+    this.auth.logout()
   }
 }
