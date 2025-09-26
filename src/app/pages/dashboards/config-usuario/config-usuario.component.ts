@@ -14,6 +14,8 @@ import { RouterModule } from '@angular/router';
 import { MatSelectModule } from '@angular/material/select';
 import { UsuariosService, User } from 'src/app/services/usuarios.service';
 import { finalize } from 'rxjs/operators';
+import { ActivatedRoute } from '@angular/router';
+import { CreateUserFormComponent } from '../components/create-user-form/create-user-form.component';
 
 @Component({
   selector: 'vex-config-usuario',
@@ -34,17 +36,26 @@ import { finalize } from 'rxjs/operators';
 export class ConfigUsuarioComponent {
   form!: FormGroup;
   avatarFile?: File;
-  avatarPreview: string | null = null;   
+  avatarPreview: string | null = null;
   meAvatarUrl: string | null = null;
-  loading = false
+  loading = false;
 
-  constructor(private fb: FormBuilder, private profile: UsuariosService, private snackBar: MatSnackBar) {}
+  // se estiver editando outro usuário, esse id vem da rota
+  private editingUserId: number | null = null;
+
+  constructor(
+    private fb: FormBuilder,
+    private profile: UsuariosService,
+    private snackBar: MatSnackBar,
+    private route: ActivatedRoute
+  ) {}
 
   ngOnInit() {
-    this.loading = true
+    this.loading = true;
+
     this.form = this.fb.group({
       name: [''],
-      email: [{ value: ''}], 
+      email: [{ value: '' }],
       phone: [''],
       cellphone: [''],
       cpf: [''],
@@ -52,8 +63,15 @@ export class ConfigUsuarioComponent {
       ddi: ['+55'],
     });
 
-    this.profile.getMe().subscribe((me: any) => {
+    // pega :id da rota (se houver)
+    const idParam = this.route.snapshot.paramMap.get('id');
+    this.editingUserId = idParam ? Number(idParam) : null;
 
+    const obs = this.editingUserId
+      ? this.profile.getUsuario(this.editingUserId)
+      : this.profile.getMe();
+
+    obs.subscribe((me: any) => {
       this.form.patchValue({
         name:        me.name ?? me.nome ?? '',
         email:       me.email ?? '',
@@ -63,44 +81,52 @@ export class ConfigUsuarioComponent {
         birth_date:  me.birth_date ?? me.dataNascimento ?? '',
         ddi:         me.ddi ?? '+55',
       });
-      this.loading = false
-
-      this.meAvatarUrl = me.avatar ?? null; 
+      this.meAvatarUrl = me.avatar ?? me.avatar_url ?? null;
+      this.loading = false;
     });
-    
   }
 
   private toast(msg: string) {
-  this.snackBar.open(msg, 'OK', {
-    duration: 4000,
-    verticalPosition: 'top',
-    horizontalPosition: 'end',
-  });
-}
+    this.snackBar.open(msg, 'OK', {
+      duration: 4000,
+      verticalPosition: 'top',
+      horizontalPosition: 'end',
+    });
+  }
 
   save() {
-    this.loading = true
+    this.loading = true;
 
-    let req$
-
-    console.log(this.meAvatarUrl)
+    const dto = this.form.getRawValue();
+    /*
+    // com arquivo
     if (this.avatarFile) {
       const fd = new FormData();
-      Object.entries(this.form.getRawValue()).forEach(([k, v]) => {
+      Object.entries(dto).forEach(([k, v]) => {
         if (v !== null && v !== undefined && v !== '') fd.append(k, String(v));
       });
       fd.append('avatar', this.avatarFile);
-      req$ = this.profile.updateMeWithFile(fd)
-    } else {
-      const dto = this.form.getRawValue();
-      req$ = this.profile.updateMe(dto)
-    }
+
+      const req$ = this.editingUserId
+        ? this.profile.updateUsuarioWithFile(this.editingUserId, fd) // método logo abaixo
+        : this.profile.updateMeWithFile(fd);
+
+      req$.pipe(finalize(() => (this.loading = false))).subscribe({
+        next: () => this.toast('Usuário atualizado com sucesso!'),
+        error: () => this.toast('Erro ao atualizar usuário.'),
+      });
+      return;
+    }*/
+
+    // sem arquivo
+    const req$ = this.editingUserId
+      ? this.profile.updateUsuario(this.editingUserId, dto)
+      : this.profile.updateMe(dto);
 
     req$.pipe(finalize(() => (this.loading = false))).subscribe({
-    next: () => this.toast('Usuário atualizado com sucesso!'),
-    error: () => this.toast('Erro ao atualizar usuário.'),
-  });
-    
+      next: () => this.toast('Usuário atualizado com sucesso!'),
+      error: () => this.toast('Erro ao atualizar usuário.'),
+    });
   }
 
   onAvatar(ev: Event) {
@@ -110,4 +136,5 @@ export class ConfigUsuarioComponent {
       this.avatarPreview = URL.createObjectURL(this.avatarFile);
     }
   }
+
 }

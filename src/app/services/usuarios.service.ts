@@ -18,21 +18,45 @@ export interface User {
 })
 export class UsuariosService {
 
-  private url = 'http://localhost:8000/api/me/';
+  private url = 'http://localhost:8000/api';
 
   constructor(private http: HttpClient) {}
 
+  getUsuario(id: number): Observable<User> {
+    return this.http.get<User>(`${this.url}/usuarios/?id=${id}`);
+  }
 
+  updateUsuario(id: number, data: any): Observable<User>{
+    return this.http.patch<User>(`${this.url}/usuarios/`, { id, ...data });
+  }
+
+  deleteUsuario(id: number): Observable<any> {
+    return this.http.request('DELETE', `${this.url}/usuarios/`, { body: { id } });
+  }
+
+  getUsuarios(): Observable<User[]> {
+    return this.http.get<User[]>(`${this.url}/usuarios/`);
+  }
+
+
+  create(data: any): Observable<User>{
+    return this.http.post<User>(`${this.url}/usuarios/`, data)
+  }
 
   getMe(): Observable<User> {
-    return this.http.get<User>(this.url);
+    return this.http.get<User>(`${this.url}/me`);
   }
 
   updateMe(dto: Partial<User>): Observable<User> {
-    return this.http.patch<User>(this.url, dto);
+    return this.http.patch<User>(`${this.url}/me`, dto);
   }
 
   updateMeWithFile(formData: FormData): Observable<User> {
-    return this.http.patch<User>(this.url, formData);
+    return this.http.patch<User>(`${this.url}/me`, formData);
   }
+
+  updateUsuarioWithFile(id: number, fd: FormData): Observable<User> {
+  fd.append('id', String(id));
+  return this.http.patch<User>(`${this.url}/usuarios`, fd);
+}
 }

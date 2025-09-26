@@ -49,6 +49,8 @@ import { AuthService } from 'src/app/services/authgoogle.service';
 import { HeaderComponent } from '../../dashboards/components/header/header.component';
 import { RouterLink } from '@angular/router';
 import { CriarOportunidadeComponent } from './components/criar-oportunidade/criar-oportunidade.component';
+import { DealService } from 'src/app/services/deal.service';
+import { DealFormComponent } from '../../dashboards/components/deal-form/deal-form.component';
 
 @Component({
   selector: 'vex-scrumboard',
@@ -68,17 +70,22 @@ import { CriarOportunidadeComponent } from './components/criar-oportunidade/cria
     MatFormFieldModule,
     MatInputModule,
     ReactiveFormsModule,
-    AsyncPipe, FormsModule, MatSelectModule, ScrumboardCardComponent,HeaderComponent, RouterLink
+    AsyncPipe, FormsModule, MatSelectModule, ScrumboardCardComponent,HeaderComponent, RouterLink, DealFormComponent
   ]
 })
 export class ScrumboardComponent implements OnInit {
+
+  showDealModal = false;
+  editingId?: number;
+  deals: any[] = [];
+  stages: any[] = []
 
   static nextId = 100;
 
   searchText: string = '';
 
-  pipelines = ['Prospecção - Consórcio', 'Vendas - Imóveis'];
-  selectedPipeline = this.pipelines[0];
+  pipelines: Array<{ id:number; name:string }> = [];
+  selectedPipelineId: number | null = null;
 
   users = [
     { name: 'Gabriel', role: 'Referência', image: 'assets/user.jpg' },
@@ -121,12 +128,15 @@ export class ScrumboardComponent implements OnInit {
     private popover: VexPopoverService,
     private readonly configService: VexConfigService,
     private auth: AuthService,
+    private api: DealService,
   ) {}
 
   profile: any
 
   ngOnInit() {
        this.profile = this.auth.getLoggedProfile()
+       this.reload();
+       this.getpipelinesList();
   }
 
   open(board: Scrumboard, list: ScrumboardList, card: ScrumboardCard) {
@@ -278,5 +288,76 @@ export class ScrumboardComponent implements OnInit {
       width: '800px',
       disableClose: true
     });
+
   }
+
+  openCreate = () => {
+    this.editingId = undefined;
+    this.showDealModal = true;
+  }
+
+  openEdit(dealId: number) {
+    this.editingId = dealId;
+    this.showDealModal = true;
+  }
+
+  onSaved(deal: any) {
+    this.reload();
+  }
+
+  reload() {
+    this.api.listDeals().subscribe(res => {
+      this.deals = res.results ?? res;
+    });
+  }
+
+  getDealsList(){
+    this.api.listDeals().subscribe(res => {
+      const deals = res.results ?? res; 
+      this.deals = deals;
+    });
+  }
+
+  getpipelinesList() {
+  this.api.listPipelines().subscribe(res => {
+    this.pipelines = res.results ?? res;
+
+    if (this.pipelines.length) {
+      this.selectedPipelineId = this.pipelines[0].id;
+      this.getStages(this.selectedPipelineId);
+      this.loadDeals(this.selectedPipelineId); 
+    }
+  });
+}
+
+onPipelineChange(id: number | null) {
+  if (id == null) {
+    this.stages = [];
+    return;
+  }
+  this.getStages(id);
+  this.loadDeals(id); 
+}
+
+getStages(pipelineId: number) {
+  this.api.listStages(pipelineId).subscribe(res => {
+    this.stages = res.results ?? res;
+    console.log(this.stages);
+  });
+}
+
+loadDeals(pipelineId?: number) {
+  const params = pipelineId ? { pipeline_id: pipelineId } : undefined;
+  this.api.listDeals(params).subscribe(res => {
+    this.deals = res.results ?? res;
+  });
+}
+
+getStageDeals(stageId: number) {
+  return this.deals.filter(d => d.stage === stageId);
+}
+
+getConnectedStageIds() {
+  return this.stages.map(s => String(s.id));
+}
 }

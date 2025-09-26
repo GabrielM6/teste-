@@ -3,50 +3,60 @@
 
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
     <div
-      *ngFor="let funnel of funnels"
+      *ngFor="let pipeline of pipelines"
       class="bg-white rounded shadow p-4 flex flex-col"
     >
-      <!-- Cabeçalho do funil -->
       <div class="flex justify-between items-center mb-2">
-        <h2 class="font-medium text-lg">{{ funnel.name }}</h2>
+        <h2 class="font-medium text-lg">{{ pipeline.name }}</h2>
         <div class="flex gap-2">
           <button class="text-green-600 hover:text-green-800">
             <mat-icon svgIcon="mat:file_copy"></mat-icon>
           </button>
-          <button class="text-blue-600 hover:text-blue-800">
+          <button class="text-blue-600 hover:text-blue-800" (click)="editarPipeline(pipeline)">
             <mat-icon svgIcon="mat:edit"></mat-icon>
           </button>
-          <button class="text-red-600 hover:text-red-800">
+          <button class="text-red-600 hover:text-red-800" (click)="excluirPipeline(pipeline.id)">
             <mat-icon svgIcon="mat:delete"></mat-icon>
           </button>
         </div>
       </div>
 
-      <!-- Campo para nova etapa -->
       <div class="flex mb-3">
         <input
           type="text"
           placeholder="Nova etapa"
-          class="flex-1 border rounded-l px-2 py-1 text-sm"
+          class="flex-1 border rounded-l px-2 py-1 text-sm" [(ngModel)]="pipeline.newStageName" 
         />
-        <button class="bg-primary-600 text-white px-3 rounded-r flex items-center justify-center">
+        <button class="bg-primary-600 text-white px-3 rounded-r flex items-center justify-center" (click)="addStage(pipeline)">
           <mat-icon svgIcon="mat:add"></mat-icon>
         </button>
       </div>
 
-      <!-- Lista de etapas -->
-      <div class="flex-1 overflow-y-auto space-y-2">
-        <div
-          *ngFor="let stage of funnel.stages"
-          class="bg-gray-100 rounded p-2 flex justify-between items-center text-sm"
-        >
-          <span>{{ stage.name }}</span>
-          <div class="flex gap-2">
-            <button class="text-blue-500 hover:text-blue-700">
-              <i class="fas fa-edit"></i>
-            </button>
-            <button class="text-red-500 hover:text-red-700">
-              <i class="fas fa-trash"></i>
+       Lista de etapas 
+      <div cdkDropList [cdkDropListData]="pipeline.stages"
+           (cdkDropListDropped)="drop($event, pipeline)"
+           class="flex-1 overflow-y-auto space-y-2 min-h-[20px]" cdkDragHandle>
+        <div *ngFor="let stage of pipeline.stages"
+          cdkDrag
+          class="bg-gray-100 rounded p-2 flex justify-between items-center text-sm">
+
+          <ng-template cdkDragPreview>
+            <div class="bg-gray-100 rounded p-2 shadow"
+                style="opacity:.6; border-radius:8px;">
+              {{ stage.position }}. {{ stage.name }}
+            </div>
+          </ng-template>
+
+          <ng-template cdkDragPlaceholder>
+            <div class="rounded border-2 border-dashed"
+            style="opacity:.35; height:40px;"></div>
+          </ng-template>
+
+          <span class="truncate">{{ stage.position }}. {{ stage.name }}</span>
+          <div>
+            <button (click)="removeStage(pipeline, stage)"><mat-icon svgIcon="mat:delete"></mat-icon></button>
+            <button class="text-blue-600 hover:text-blue-800" (click)="editarStage(stage)">
+              <mat-icon svgIcon="mat:edit"></mat-icon>
             </button>
           </div>
         </div>

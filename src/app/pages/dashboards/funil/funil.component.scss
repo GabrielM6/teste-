@@ -1,0 +1,20 @@
+.cdk-drag-preview {
+  opacity: .6;            /* deixe mais/menos transparente aqui */
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.2);
+  z-index: 1100;          /* se precisar ficar por cima de tudo */
+}
+
+/* Espaço reservado onde o item vai cair */
+.cdk-drag-placeholder {
+  opacity: .35;           /* transparência do placeholder */
+  border: 2px dashed rgba(99,102,241,.45);
+  border-radius: 8px;
+  background: rgba(99,102,241,.06);
+}
+
+/* Suaviza animações */
+.cdk-drag-animating { transition: transform .2s ease; }
+.cdk-drop-list-dragging .cdk-drag:not(.cdk-drag-placeholder) {
+  transition: transform .2s ease;
+}

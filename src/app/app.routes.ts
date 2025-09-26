@@ -72,7 +72,19 @@ export const appRoutes: VexRoutes = [
         canActivate: [AuthGuard]
       },
       {
-        path: 'config/usuario',
+        path: 'config/usuario', // editar "me"
+        loadComponent: () => import('./pages/dashboards/config-usuario/config-usuario.component')
+          .then(m => m.ConfigUsuarioComponent),
+        canActivate: [AuthGuard]
+      },
+      {
+        path: 'config/usuarios', // lista
+        loadComponent: () => import('./pages/dashboards/usuarios/usuarios.component')
+          .then(m => m.UsuariosComponent),
+        canActivate: [AuthGuard]
+      },
+      {
+        path: 'config/usuarios/:id/editar', // editar outro usuário
         loadComponent: () => import('./pages/dashboards/config-usuario/config-usuario.component')
           .then(m => m.ConfigUsuarioComponent),
         canActivate: [AuthGuard]

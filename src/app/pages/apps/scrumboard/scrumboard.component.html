@@ -11,9 +11,9 @@
               [&_.mat-mdc-select-trigger]:h-12
               [&_.mat-mdc-select-trigger]:flex
               [&_.mat-mdc-select-trigger]:items-center">
-        <mat-select placeholder="Prospecção - Consórcio" [(value)]="selectedPipeline">
-          <mat-option *ngFor="let pipeline of pipelines" [value]="pipeline">
-            {{ pipeline }}
+        <mat-select placeholder="Selecione..." [(ngModel)]="selectedPipelineId" (selectionChange)="onPipelineChange($event.value)">
+          <mat-option *ngFor="let pipeline of pipelines" [value]="pipeline.id">
+            {{ pipeline.name }}
           </mat-option>
         </mat-select>
       </mat-form-field>
@@ -35,10 +35,10 @@
       </mat-form-field>
     </vex-header>
   
-  
-    <div class="card mt-2 p-3">
+    <!--<div class="card mt-2 p-3">
       <span class="font-bold" >{{selectedPipeline}}</span> <span class="text-[11px] ml-[10px]">{{board.children.length}} oportunidades | Total de P&S: R$ 340.000.000,00 | Total de MMR: R$ 0,00</span>
-    </div>
+    </div>-->
+    
   </div>
   <div
     @stagger
@@ -47,13 +47,13 @@
 
     <div class="p-6 overflow-x-auto flex-1 min-h-0 flex items-start gap-4">
       <div
-      *ngFor="let list of board.children; trackBy: trackById"
+      *ngFor="let stage of stages; trackBy: trackById"
       @fadeInUp
       class="rounded bg-app-bar dark:bg-base dark:border overflow-hidden h-full min-h-0 w-full max-w-2xs flex-none flex flex-col">
 
       <div class="p-4 cursor-pointer flex-none">
         <h2 class="subheading-2 font-medium m-0 select-none flex-none">
-          {{ list.label }}
+          {{ stage.name }}
         </h2>
       </div>
 
@@ -61,28 +61,28 @@
         <div
           (cdkDropListDropped)="drop($event)"
           [cdkDropListConnectedTo]="getConnectedList(board)"
-          [cdkDropListData]="list.children"
+          [cdkDropListData]="stage.children"
           cdkDropList
           class="flex-auto min-h-[300px] px-2 pb-4"
-          id="{{ list.id }}">
+          id="{{ stage.id }}">
 
           <div class="p-1 space-y-6">
             <vex-scrumboard-card
               class="cursor-pointer"
               routerLink="/oportunidade"
-              [queryParams]="{ id: card.id }"
-              *ngFor="let card of list.children; trackBy: trackById"
-              [cdkDragData]="card"
+              [queryParams]="{ id: d.id }"
+              *ngFor="let d of getStageDeals(stage.id); trackBy: trackById"
+              [cdkDragData]="d"
               cdkDrag
-              [title]="card.title"
-              [origem]="card.origem ?? ''"
-              [responsavel]="card.responsavel ?? ''"
-              [telefone]="card.telefone ?? ''"
-              [valor]="card.valor ?? ''"
-              [dataCriacao]="card.dataCadastro ?? ''"
-              [ultimaAtualizacao]="card.ultmContato ?? ''"
+              [title]="d.title"
+              origem="ale"
+              [responsavel]="d.owner_name ?? ''"
+              [telefone]=" d.primary_phone || d.person?.phones?.[0]?.phone || '—'"
+              [valor]="d.amount ?? ''"
+              [dataCriacao]="d.created_at ?? ''"
+              [ultimaAtualizacao]="d.last_contact_at ?? ''"
               avatarUrl="https://i.pravatar.cc/100"
-              [cor]="card.cor"
+              cor="#fffec2"
             />
           </div>
         </div>
@@ -105,4 +105,3 @@
         </ng-template>
       </div>-->
 </div>
-
