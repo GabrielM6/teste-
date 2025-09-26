@@ -47,10 +47,16 @@ export class NavigationLoaderService {
             route: '/config',
             icon: 'mat:settings',
             routerLinkActiveOptions: { exact: true }
-          }])
+          },
+          {
+            type: 'link',
+            label: 'CRM',
+            route: 'scrumboard',
+            icon: 'mat:assessment',
+          },
+        ])
         }
       }
-    
       /*{
         type: 'subheading',
         label: 'Apps',

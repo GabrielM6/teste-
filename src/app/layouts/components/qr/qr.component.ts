@@ -1,10 +1,10 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, EventEmitter, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { EMPTY, Subject, timer } from 'rxjs';
 import { switchMap, takeUntil, filter, catchError } from 'rxjs/operators';
-import { EvolutionService, Instancia, State, StatusRaw } from 'src/app/services/evo.service';
+import { EvolutionService, Instancia, StatusSummary, InstanceStatus } from 'src/app/services/evo.service';
 import { MatButtonModule } from '@angular/material/button';
 
 @Component({
@@ -14,12 +14,16 @@ import { MatButtonModule } from '@angular/material/button';
   templateUrl: './qr.component.html',
 })
 export class QrComponent implements OnInit, OnDestroy {
+  @Output() loadingChange = new EventEmitter<boolean>();
   statusReady = false
   form: FormGroup;
   instancias: Instancia[] = [];
   qrUrl?: SafeUrl;
-  status: 'idle'|'waiting'|'open'|'close' = 'idle';
-  clientId: string = '58986005-5629-4b8e-a038-869d5b31b4bd';
+  status!: 'idle'|'waiting'|'open'|'close';
+  clientId: string = '';
+  statusList: InstanceStatus[] = [];
+  summary?: StatusSummary;
+  statusAllError = '';
 
   // subjects de controle
   private destroy$ = new Subject<void>();
@@ -35,10 +39,11 @@ export class QrComponent implements OnInit, OnDestroy {
       instancia: ['', [Validators.required]],
     });
   }
+  private loading = false
 
-  ngOnInit() {
-    this.carregarInstancias();
-  }
+ ngOnInit() {
+  this.carregarInstancias();
+}
 
   ngOnDestroy() {
     this.destroy$.next(); this.destroy$.complete();
@@ -47,19 +52,24 @@ export class QrComponent implements OnInit, OnDestroy {
   }
 
   carregarInstancias() {
-    this.qrService.listarInstancias(this.clientId).subscribe({
-      next: ({ instancias }) => {
-        this.instancias = instancias;
-        if (instancias.length) {
-          const nome = instancias[0].nome;
-          this.form.get('instancia')!.setValue(nome);
+  this.loading = true;
+  this.loadingChange.emit(this.loading);
+  this.qrService.listarInstancias().subscribe({
+    next: ({ instancias }) => {
+      this.instancias = instancias;
+      if (instancias.length) {
+        const nome = instancias[0].nome;
+        this.form.get('instancia')!.setValue(nome);
 
-          this.startStatusPolling(this.clientId, nome);
-        }
-      },
-      error: (err) => console.error('Falha ao listar instâncias', err),
-    });
-  }
+        this.startStatusPolling(this.clientId, nome);
+
+        this.statusReady = true;       // ✅ libera botão
+
+      }
+    },
+    error: (err) => console.error('Falha ao listar instâncias', err),
+  });
+}
 
   conectar() {
     if (this.form.invalid) return;
@@ -84,36 +94,50 @@ export class QrComponent implements OnInit, OnDestroy {
   }
 
   private startStatusPolling(clienteId: string, nome: string) {
-    if (!clienteId || !nome) return;
+  this.statusStop$.next(); // sinaliza parada
 
-
-    this.statusStop$.next();
-
+  setTimeout(() => { 
     timer(0, 5000).pipe(
       takeUntil(this.destroy$),
       takeUntil(this.statusStop$),
-      switchMap(() => this.qrService.status(clienteId, nome).pipe(
-        catchError(err => { console.error('Falha status', err); return EMPTY; })
+      switchMap(() => this.qrService.status(nome).pipe(
+        catchError(err => { 
+          console.error('Falha status', err); 
+          return EMPTY; 
+        })
       ))
-    ).subscribe((r: StatusRaw) => {
-      if (!this.statusReady) this.statusReady = true;
-      const st: State =
-        (r?.instance?.state as State) ??
-        (r?.state as State) ??
-        (r?.status === 'connected' || r?.connected === true ? 'open' : 'close');
+    ).subscribe(res => {
+      if (!res) return;
 
-      if (st === 'open') {
-        this.status = 'open';
+      this.statusAllError = '';
+      this.summary = res.summary;
 
-        this.qrRefreshStop$.next();
-        this.qrUrl = undefined; 
-      } else {
-        if (this.status !== 'waiting' && this.status !== 'open') {
-          this.status = 'waiting'; 
+      // 🔹 Se results for array, usa direto. Se for objeto, embrulha em array.
+      this.statusList = Array.isArray(res.results) ? res.results : [res.results];
+
+      // 🔹 Pega status da instância atual
+      const atual = this.statusList.find(r => r.nome === nome) ?? this.statusList[0];
+
+      if (atual) {
+        const prox = atual.normalized as ('open'|'waiting'|'close');
+
+        if (this.status !== prox) {
+          this.status = prox;
+
+          if (prox === 'open') {
+            // parar refresh de QR e ocultar QR
+            this.qrRefreshStop$.next();
+            this.qrUrl = undefined;
+          }
         }
       }
+        this.loading = false;
+        this.loadingChange.emit(this.loading);
+
+      // console.log('status:', this.status, this.statusList);
     });
-  }
+  }, 50);
+}
 
   private startQrRefresh(clienteId: string, nome: string) {
     if (!clienteId || !nome) return;

@@ -62,7 +62,8 @@ export class SidenavComponent implements OnInit {
     private configService: VexConfigService,
     private readonly popoverService: VexPopoverService,
     private readonly dialog: MatDialog,
-    private auth: AuthService
+    private auth: AuthService,
+
   ) {}
 
   profileImage: string = 'https://img.freepik.com/psd-gratuitas/ilustracao-de-renderizacao-3d-isolada-do-icone-do-google_47987-9777.jpg'
@@ -73,6 +74,7 @@ export class SidenavComponent implements OnInit {
     console.log(this.auth.getLoggedProfile())
     this.profile = this.auth.getLoggedProfile();
     this.auth.loadUserProfile()
+    this.profileImage = this.profile.picture
   }
 
   collapseOpenSidenav() {
@@ -126,4 +128,5 @@ export class SidenavComponent implements OnInit {
       maxWidth: '600px'
     });
   }
+
 }

@@ -17,4 +17,13 @@ export interface ScrumboardCard {
   users?: ScrumboardUser[];
   labels?: ScrumboardLabel[];
   cover?: ScrumboardAttachment;
+  responsavel?: string;
+  origem?: string;
+  telefone?: string;
+  valor?: string;
+  dataCadastro?: string;
+  ultmContato?: string;
+  idCol?: number;
+  cor?: string
+
 }

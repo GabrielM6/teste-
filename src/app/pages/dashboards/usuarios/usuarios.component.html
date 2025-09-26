@@ -1,0 +1,51 @@
+<vex-header botao="Usuário" [func]="openAddUser"></vex-header>
+<div class="container p-6 space-y-4 card">
+  <div class="mb-4 text-sm text-gray-500">
+    Home / Ajustes e configurações / <span class="text-gray-700">Conta</span>
+  </div>
+  <h1 class="text-2xl font-semibold">Dados da conta</h1>
+  <p class="text-gray-600">Configure sua conta e gerencie usuários, equipes e grupos de equipe.</p>
+
+  <div class="flex items-center gap-6 border-b text-sm">
+    <button class="py-2 text-gray-600 hover:text-primary-600">Dados</button>
+    <button class="py-2 text-gray-600 hover:text-primary-600">Configurações</button>
+    <button class="py-2 border-b-2 border-primary-500 text-primary-600 font-medium">Usuários</button>
+    <button class="py-2 text-gray-600 hover:text-primary-600">Equipes</button>
+    <button class="py-2 text-gray-600 hover:text-primary-600">Grupos de equipes</button>
+    <button class="py-2 text-gray-600 hover:text-primary-600">Registros de log</button>
+    <button class="py-2 text-gray-600 hover:text-primary-600">CXM de Atendimento</button>
+  </div>
+
+  <div class="px-4 py-2 grid grid-cols-12 text-xs text-gray-500 border-b">
+  <div class="col-span-2">PERMISSÃO</div>
+  <div class="col-span-3">EQUIPE</div>
+  <div class="col-span-3">NOME</div>
+  <div class="col-span-2">E-MAIL</div>
+  <div class="col-span-1 text-right">ÚLTIMO LOGIN</div>  
+  <div class="col-span-1 text-right">AÇÕES</div>         
+</div>
+
+<div *ngFor="let u of users" class="px-4 py-3 grid grid-cols-12 items-center border-b">
+  <div class="col-span-2 text-sm">{{ u.permission || '—' }}</div>
+  <div class="col-span-3 text-sm truncate" [matTooltip]="u.team">{{ u.team || '—' }}</div>
+
+  <div class="col-span-3 flex items-center gap-2">
+    <img *ngIf="u.avatar || u.avatar_url"
+         [src]="u.avatar || u.avatar_url"
+         referrerpolicy="no-referrer"
+         class="w-7 h-7 rounded-full object-cover border" alt="avatar" />
+    <span class="text-sm truncate">{{ u.name }}</span>
+  </div>
+
+  <div class="col-span-2 text-sm truncate" [matTooltip]="u.email">{{ u.email }}</div>
+  <div class="col-span-1 text-right text-xs text-gray-600 whitespace-nowrap">
+    {{ u.last_login || '—' }}
+  </div>
+
+  <div class="col-span-1 flex justify-end gap-2">
+    <button mat-icon-button matTooltip="Editar" (click)="editUsers(u.id)">
+      <mat-icon svgIcon="mat:edit"></mat-icon>
+    </button>
+  </div>
+</div>
+</div>

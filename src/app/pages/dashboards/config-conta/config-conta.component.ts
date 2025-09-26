@@ -1,0 +1,91 @@
+import { Component } from '@angular/core';
+import { StatusInstanceComponent } from 'src/app/layouts/components/status-instance/status-instance.component';
+import { MatIconModule } from '@angular/material/icon';
+import { FormBuilder, Validators, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
+import { NgIf } from '@angular/common';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { RouterModule } from '@angular/router';
+import { MatSelectModule } from '@angular/material/select';
+import { ContaService } from 'src/app/services/conta.service';
+import { finalize } from 'rxjs/operators';
+
+
+
+@Component({
+  selector: 'vex-config-conta',
+  standalone: true,
+  imports: [FormsModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    NgIf,
+    MatButtonModule,
+    MatTooltipModule,
+    MatIconModule,
+    MatCheckboxModule,
+    StatusInstanceComponent, RouterModule, MatSelectModule],
+  templateUrl: './config-conta.component.html',
+  styleUrl: './config-conta.component.scss'
+})
+export class ConfigContaComponent {
+  form!: FormGroup;
+  loading = false
+  
+  constructor(private fb: FormBuilder, private account: ContaService, private snackBar: MatSnackBar) {}
+  
+  ngOnInit() {
+    this.loading = true
+    this.form = this.fb.group({
+      id: [{ value: '', disabled: true }],
+      name: [''],
+      trading_name: [''], 
+      company_name: [''],
+      cnpj: [''],
+      address_line: [''],
+    });
+  
+    this.account.getAccount().subscribe((acc: any) => {
+  
+      this.form.patchValue({
+        id:                 acc.id ?? '',
+        name:               acc.name ?? '',
+        trading_name:       acc.trading_name ?? '',
+        company_name:       acc.company_name ?? '',
+        cnpj:               acc.cnpj ?? '',
+        address_line:       acc.address_line ?? '',
+      });
+      this.loading = false
+    });
+      
+  }
+  
+  private toast(msg: string) {
+    this.snackBar.open(msg, 'OK', {
+      duration: 4000,
+      verticalPosition: 'top',
+      horizontalPosition: 'end',
+    });
+  }
+  
+  save() {
+    this.loading = true;
+
+    const dto = this.form.getRawValue();
+    delete (dto as any).id;
+
+    this.account.updateAccount(dto)
+      .pipe(finalize(() => (this.loading = false)))
+      .subscribe({
+        next: () => this.toast('Conta atualizada com sucesso!'),
+        error: () => this.toast('Erro ao atualizar conta.'),
+    });
+      
+  }
+
+}

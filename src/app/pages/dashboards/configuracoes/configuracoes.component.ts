@@ -8,11 +8,12 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterModule } from '@angular/router';
 import { FormBuilder, Validators } from '@angular/forms';
 import { QrComponent } from 'src/app/layouts/components/qr/qr.component';
 import { StatusInstanceComponent } from 'src/app/layouts/components/status-instance/status-instance.component';
-
+import { MatDialog } from '@angular/material/dialog';
+import { FunilFormComponent } from '../components/funil-form/funil-form.component';
 
 @Component({
   selector: 'vex-configuracoes',
@@ -21,13 +22,11 @@ import { StatusInstanceComponent } from 'src/app/layouts/components/status-insta
     ReactiveFormsModule,
     MatFormFieldModule,
     MatInputModule,
-    NgIf,
     MatButtonModule,
     MatTooltipModule,
     MatIconModule,
     MatCheckboxModule,
-    MatSnackBarModule, QrComponent, StatusInstanceComponent
-  ],
+    MatSnackBarModule, StatusInstanceComponent, RouterModule],
   templateUrl: './configuracoes.component.html',
   styleUrl: './configuracoes.component.scss'
 })
@@ -37,7 +36,7 @@ export class ConfiguracoesComponent {
   visible = false
   loginForm: FormGroup
 
-  constructor(private fb: FormBuilder) {
+  constructor(private fb: FormBuilder, private dialog: MatDialog) {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', Validators.required],
@@ -53,4 +52,19 @@ export class ConfiguracoesComponent {
       this.visible = true;
     }
   }
+
+  abrirModal() {
+    const dialogRef = this.dialog.open(FunilFormComponent, {
+      width: '600px'
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Form salvo:', result);
+      }
+    });
+  }
+
+  
+
 }

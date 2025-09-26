@@ -11,15 +11,17 @@
   </p>-->
 
   <ul class="mt-2 border rounded divide-y">
-    <li *ngFor="let r of statusList" class="flex items-center justify-between p-2">
+  <ng-container *ngFor="let r of statusList">
+    <li *ngIf="r.normalized !== 'open'" class="flex items-center justify-between p-2">
       <div class="flex items-center gap-2">
         <span class="font-medium">{{ r.nome }}</span>
         <span *ngIf="!r.ok" class="text-xs text-rose-600">(erro)</span>
       </div>
       <span class="px-2 py-0.5 rounded-full text-xs"
-      [ngClass]="badgeClass(r.normalized)">
+            [ngClass]="badgeClass(r.normalized)">
         {{ labels[r.normalized] || r.normalized }}
       </span>
     </li>
-  </ul>
+  </ng-container>
+</ul>
 </div>

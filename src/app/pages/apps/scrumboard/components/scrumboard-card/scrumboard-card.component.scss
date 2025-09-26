@@ -1,0 +1,5 @@
+.truncate {
+  white-space: nowrap;   /* evita quebra de linha */
+  overflow: hidden;      /* esconde o excesso */
+  text-overflow: ellipsis; /* adiciona "..." no final */
+}

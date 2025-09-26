@@ -161,11 +161,13 @@ export class DashboardAnalyticsComponent {
     this.dashboardService.fetch(effectiveFilter, 'leadsqualificados').subscribe({
       next: (data) => {
         this.leadsData = data;
+        this.loading = false
         console.log('Leads carregados:', data);
       },
       error: (error) => {
         console.error('Erro ao carregar leads:', error);
         this.error = 'Erro ao carregar leads';
+        this.loading = false
       }
     });
   }
@@ -176,6 +178,8 @@ export class DashboardAnalyticsComponent {
 
 
   loadLeadsQualificados(filter?: DateFilter) {
+
+    this.loading = true
     const effectiveFilter: DateFilter = filter ?? (
     this.selectedPreset === 'custom'
       ? {
@@ -360,9 +364,11 @@ export class DashboardAnalyticsComponent {
       this.previousLeadsPerdidos = data.previous_value;
       this.variacaoLeadsPerdidos = data.variacao
       console.log('current: ', this.currentLeadsPerdidos)
+      this.loading = false
     },
     error: (error) => {
       console.error('Erro ao carregar leads perdidos:', error);
+      this.loading = false
     }
   });
   }
