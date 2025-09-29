@@ -55,5 +55,8 @@ export class DealService {
     if (pipeline_id) params = params.set('pipeline_id', String(pipeline_id));
     return this.http.get(`${this.base}/stages/`, { params });
   }
+  moveDeal(id: number, stage_id: number) {
+    return this.http.patch(`${this.base}/deals/${id}/move/`, { stage_id });
+}
 }
 

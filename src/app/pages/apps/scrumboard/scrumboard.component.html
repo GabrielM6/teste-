@@ -1,6 +1,9 @@
+<div *ngIf="loading" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+  <div class="w-10 h-10 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
+</div>
 <div *ngIf="board$ | async as board" class="h-screen w-full overflow-hidden flex flex-col">
   <div class="flex-none">
-    <vex-header botao="Oportunidade" [func]="abrirModal">
+    <vex-header botao="Oportunidade" [func]="funcAbrir">
 
       <mat-form-field
         appearance="outline"
@@ -53,37 +56,40 @@
 
       <div class="p-4 cursor-pointer flex-none">
         <h2 class="subheading-2 font-medium m-0 select-none flex-none">
-          {{ stage.name }}
+          {{ stage.position }}. {{ stage.name }}
         </h2>
       </div>
 
       <vex-scrollbar class="flex-auto h-full">
         <div
-          (cdkDropListDropped)="drop($event)"
-          [cdkDropListConnectedTo]="getConnectedList(board)"
-          [cdkDropListData]="stage.children"
+          (cdkDropListDropped)="onDealDrop($event, stage)"
+          [id]="'stage-' + stage.id"
+          [cdkDropListConnectedTo]="getConnectedStageIds()"
+          [cdkDropListData]="stage.deals"
           cdkDropList
           class="flex-auto min-h-[300px] px-2 pb-4"
           id="{{ stage.id }}">
 
           <div class="p-1 space-y-6">
-            <vex-scrumboard-card
+            <div *ngFor="let d of stage.deals; trackBy: trackById"
+                 cdkDrag
+                 [cdkDragData]="d">
+              <vex-scrumboard-card
               class="cursor-pointer"
               routerLink="/oportunidade"
               [queryParams]="{ id: d.id }"
-              *ngFor="let d of getStageDeals(stage.id); trackBy: trackById"
-              [cdkDragData]="d"
-              cdkDrag
               [title]="d.title"
-              origem="ale"
+              origem="teste"
               [responsavel]="d.owner_name ?? ''"
               [telefone]=" d.primary_phone || d.person?.phones?.[0]?.phone || '—'"
               [valor]="d.amount ?? ''"
-              [dataCriacao]="d.created_at ?? ''"
-              [ultimaAtualizacao]="d.last_contact_at ?? ''"
-              avatarUrl="https://i.pravatar.cc/100"
+              [dataCriacao]="fmt(d.created_at)"
+              [ultimaAtualizacao]="fmt(d.last_contact_at)"
+              [avatarUrl]="d.owner_avatar"
               cor="#fffec2"
             />
+            </div>
+            
           </div>
         </div>
       </vex-scrollbar>

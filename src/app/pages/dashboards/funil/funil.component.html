@@ -1,3 +1,6 @@
+<div *ngIf="loading" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+  <div class="w-10 h-10 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
+</div>
   <vex-header botao="Funil" [func]="openModal"></vex-header>
 <div class="p-6">
 
@@ -43,7 +46,7 @@
           <ng-template cdkDragPreview>
             <div class="bg-gray-100 rounded p-2 shadow"
                 style="opacity:.6; border-radius:8px;">
-              {{ stage.position }}. {{ stage.name }}
+              {{ stage.name }}
             </div>
           </ng-template>
 
@@ -52,7 +55,7 @@
             style="opacity:.35; height:40px;"></div>
           </ng-template>
 
-          <span class="truncate">{{ stage.position }}. {{ stage.name }}</span>
+          <span class="truncate"> {{ stage.name }}</span>
           <div>
             <button (click)="removeStage(pipeline, stage)"><mat-icon svgIcon="mat:delete"></mat-icon></button>
             <button class="text-blue-600 hover:text-blue-800" (click)="editarStage(stage)">
