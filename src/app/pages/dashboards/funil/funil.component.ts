@@ -24,7 +24,10 @@ interface PipelineVM {
   imports: [CommonModule, MatIconModule, HeaderComponent, MatDialogModule, FormsModule, DragDropModule],
   templateUrl: './funil.component.html'
 })
-export class FunilComponent {              
+export class FunilComponent {   
+  
+  loading = false;
+  
 
   constructor(private dialog: MatDialog, private pipelineService: PipelineService, private stageService: StageService) {}
   
@@ -36,6 +39,7 @@ export class FunilComponent {
       dialogRef.afterClosed().subscribe(result => {
         if (result) {
           this.loadPipelines()
+          
           console.log('Campo adicionado:', result);
         }
       });
@@ -49,6 +53,7 @@ export class FunilComponent {
   }
 
   loadPipelines(): void {
+    this.loading = true
   this.pipelineService.getPipelines(false).subscribe({
     next: (data) => {
       this.pipelines = (data || []).map((p: any) => ({
@@ -56,11 +61,13 @@ export class FunilComponent {
         name: p.name,
         stages: [],
         newStageName: ''
-      }));
+      }),
+    );
 
       this.pipelines.forEach((p) => {
         this.stageService.getByPipeline(p.id).subscribe({
-          next: (st) => { p.stages = st ?? []; },
+          next: (st) => { p.stages = st ?? []; this.loading = false},
+          
           error: (err) => console.error('Erro ao carregar stages do pipeline', p.id, err)
         });
       });
@@ -92,7 +99,7 @@ export class FunilComponent {
     }
   }
 
-  carregarPipelines() {
+  carregarPipelines() {    
     this.pipelineService.getPipelines().subscribe((data: any[]) => {
       this.pipelines = data;
     });

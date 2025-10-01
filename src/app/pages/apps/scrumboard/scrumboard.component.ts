@@ -42,7 +42,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { VexSecondaryToolbarComponent } from '@vex/components/vex-secondary-toolbar/vex-secondary-toolbar.component';
-import { AsyncPipe, NgClass, NgFor, NgIf } from '@angular/common';
+import { AsyncPipe, DatePipe, NgClass, NgFor, NgIf } from '@angular/common';
 import { MatSelectModule } from '@angular/material/select';
 import { ScrumboardCardComponent } from './components/scrumboard-card/scrumboard-card.component';
 import { AuthService } from 'src/app/services/authgoogle.service';
@@ -70,15 +70,26 @@ import { DealFormComponent } from '../../dashboards/components/deal-form/deal-fo
     MatFormFieldModule,
     MatInputModule,
     ReactiveFormsModule,
-    AsyncPipe, FormsModule, MatSelectModule, ScrumboardCardComponent,HeaderComponent, RouterLink, DealFormComponent
-  ]
+    AsyncPipe, FormsModule, MatSelectModule, ScrumboardCardComponent,HeaderComponent, RouterLink,
+  ],
+  providers: [DatePipe]
 })
 export class ScrumboardComponent implements OnInit {
 
   showDealModal = false;
   editingId?: number;
   deals: any[] = [];
-  stages: any[] = []
+  stages: Array<{ id:number; name:string; position:number; deals:any[] }> = [];
+
+  private buildColumns() {
+  // zera colunas
+  this.stages.forEach(s => (s as any).deals = []);
+  // distribui
+  for (const d of this.deals) {
+    const col = this.stages.find(s => s.id === d.stage);
+    if (col) (col as any).deals.push(d);
+  }
+}
 
   static nextId = 100;
 
@@ -129,8 +140,13 @@ export class ScrumboardComponent implements OnInit {
     private readonly configService: VexConfigService,
     private auth: AuthService,
     private api: DealService,
+    private date: DatePipe
   ) {}
 
+    fmt(x?: string | Date) {
+    return x ? this.date.transform(x, 'dd/MM/yyyy HH:mm') ?? '—' : '—';
+  }
+  loading = false
   profile: any
 
   ngOnInit() {
@@ -152,6 +168,7 @@ export class ScrumboardComponent implements OnInit {
       .beforeClosed()
       .pipe(filter<ScrumboardCard>(Boolean))
       .subscribe((value) => {
+        this.loading = false
         const index = list.children.findIndex((child) => child.id === card.id);
         if (index > -1) {
           list.children[index] = value;
@@ -283,10 +300,13 @@ export class ScrumboardComponent implements OnInit {
   toggleStar(board: Scrumboard) {
     board.starred = !board.starred;
   }
-  abrirModal = () => {
+  abrirModal(pipelineId: number | null) {
+    const id = pipelineId ?? this.pipelines[0]?.id;
+    if(id == null) return
     this.dialog.open(CriarOportunidadeComponent, {
       width: '800px',
-      disableClose: true
+      disableClose: true,
+      data: {pipelineId}
     });
 
   }
@@ -319,30 +339,33 @@ export class ScrumboardComponent implements OnInit {
   }
 
   getpipelinesList() {
-  this.api.listPipelines().subscribe(res => {
-    this.pipelines = res.results ?? res;
+    this.loading = true
+    this.api.listPipelines().subscribe(res => {
+      this.pipelines = res.results ?? res;
 
     if (this.pipelines.length) {
       this.selectedPipelineId = this.pipelines[0].id;
-      this.getStages(this.selectedPipelineId);
-      this.loadDeals(this.selectedPipelineId); 
+      this.onPipelineChange(this.selectedPipelineId); 
     }
+    
   });
 }
 
 onPipelineChange(id: number | null) {
+  this.loading = true
   if (id == null) {
     this.stages = [];
     return;
   }
   this.getStages(id);
-  this.loadDeals(id); 
+  this.loadDeals(id);
 }
 
 getStages(pipelineId: number) {
   this.api.listStages(pipelineId).subscribe(res => {
-    this.stages = res.results ?? res;
-    console.log(this.stages);
+    this.stages = (res.results ?? res).map((s: any) => ({ ...s, deals: [] }));
+    this.buildColumns()
+    this.loading = false
   });
 }
 
@@ -350,6 +373,49 @@ loadDeals(pipelineId?: number) {
   const params = pipelineId ? { pipeline_id: pipelineId } : undefined;
   this.api.listDeals(params).subscribe(res => {
     this.deals = res.results ?? res;
+    this.buildColumns();
+  });
+}
+
+onDealDrop(event: CdkDragDrop<any[]>, stage: { id:number; deals:any[] }) {
+  if (event.previousContainer === event.container) {
+    // reordenação dentro da mesma coluna (se quiser persistir uma "ordem", precisaria ter campo position na Deal)
+    moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
+    return;
+  }
+
+  // move visualmente
+  transferArrayItem(
+    event.previousContainer.data,
+    event.container.data,
+    event.previousIndex,
+    event.currentIndex
+  );
+
+  // deal recém-movida
+  const moved: any = event.container.data[event.currentIndex];
+  const oldStageId = moved.stage;
+  const newStageId = stage.id;
+
+  // otimista: atualiza localmente o stage
+  moved.stage = newStageId;
+
+  // chama backend para confirmar
+  this.api.moveDeal(moved.id, newStageId).subscribe({
+    next: updated => {
+      // se quiser atualizar outros campos retornados (ex.: pipeline), faça:
+      Object.assign(moved, updated);
+    },
+    error: () => {
+      // rollback visual se falhar
+      moved.stage = oldStageId;
+      transferArrayItem(
+        event.container.data,
+        event.previousContainer.data,
+        event.currentIndex,
+        event.previousIndex
+      );
+    }
   });
 }
 
@@ -358,6 +424,8 @@ getStageDeals(stageId: number) {
 }
 
 getConnectedStageIds() {
-  return this.stages.map(s => String(s.id));
+  return this.stages.map(s => 'stage-' + s.id);
 }
+
+funcAbrir = () => this.abrirModal(this.selectedPipelineId ?? null);
 }

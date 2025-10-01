@@ -49,14 +49,14 @@ export class StatusInstanceComponent implements OnInit, OnDestroy {
   }
 
   labels: Record<string, string> = {
-  open: 'Conectado',
-  waiting: 'Aguardando conexão',
+  open: 'Conectado no whatsapp',
+  waiting: 'Aguardando conexão no whatsapp',
   close: 'close',
 };
 
 badgeClass(s: string): string {
-  if (s === 'open' || s === 'Conectado')    return 'bg-emerald-100 text-emerald-700 ring-1 ring-emerald-200';
-  if (s === 'waiting' || s === 'Aguardando conexão') return 'bg-amber-100 text-amber-700 ring-1 ring-amber-200';
+  if (s === 'open' || s === 'Conectado no whatsapp')    return 'bg-emerald-100 text-emerald-700 ring-1 ring-emerald-200';
+  if (s === 'waiting' || s === 'Aguardando conexão no whatsapp') return 'bg-amber-100 text-amber-700 ring-1 ring-amber-200';
   return 'bg-rose-100 text-rose-700 ring-1 ring-rose-200';
 }
 }

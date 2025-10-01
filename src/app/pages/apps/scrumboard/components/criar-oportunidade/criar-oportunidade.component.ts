@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
@@ -9,6 +9,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule } from '@angular/material/dialog';
 import { DealService } from 'src/app/services/deal.service';
 import { finalize } from 'rxjs';
+import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 @Component({
   selector: 'vex-criar-oportunidade',
@@ -32,12 +33,15 @@ export class CriarOportunidadeComponent {
     loading = false;
     editingId?: number
   
-    constructor(private fb: FormBuilder, private api: DealService, private dialogRef: MatDialogRef<CriarOportunidadeComponent>) {}
+    constructor(private fb: FormBuilder, private api: DealService, private dialogRef: MatDialogRef<CriarOportunidadeComponent>,
+       @Inject(MAT_DIALOG_DATA) public data: { pipelineId?: number }) {}
   
     ngOnInit(): void {
+      this.loading = true
+
       this.form = this.fb.group({
         title: ['', Validators.required],
-        pipeline_id: [null, Validators.required],
+        pipeline_id: [this.data?.pipelineId ?? null, Validators.required],
         stage_id: [null, Validators.required],
         owner_id: [null, Validators.required],
         person_name: ['', Validators.required],
@@ -46,6 +50,8 @@ export class CriarOportunidadeComponent {
         email: [''],
       }
     );
+
+
   
       // Carregar selects
       this.api.listUsers().subscribe(v => this.users = v);
@@ -54,7 +60,16 @@ export class CriarOportunidadeComponent {
       // Reagir à mudança do funil sem usar (change) no template
       this.form.get('pipeline_id')!.valueChanges.subscribe((id: number | null) => {
         this.onPipelineChange(id ?? 0);
+
       });
+
+      if (this.data?.pipelineId) {
+        this.form.get('pipeline_id')!.setValue(this.data.pipelineId, { emitEvent: true });
+
+      }
+
+      this.loading = false; 
+
   
       // Se for edição, carregue e faça patch (exemplo)
       if (this.editingId) {
@@ -71,6 +86,7 @@ export class CriarOportunidadeComponent {
           });
         });
       }
+      
     }
   
     // Carrega as etapas do funil
