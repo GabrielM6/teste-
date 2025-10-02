@@ -4,6 +4,7 @@
   height: 100%;
   @apply transition-all duration-400 ease-out-swift;
   width: var(--vex-sidenav-width);
+  overflow-x: hidden;
 
   &.collapsed {
     width: var(--vex-sidenav-collapsed-width);

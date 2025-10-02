@@ -1,14 +1,26 @@
-<div class="card overflow-hidden w-full flex flex-col">
+<div class="overflow-hidden w-full flex flex-col">
   <div class="border-b py-2 px-6 flex justfy-center mt-3">
     <div class="filters grid sm:grid-cols-2 gap-2 below-sm:grid-cols-1">
-      <mat-form-field appearance="outline">
-        <mat-label>Filtro por Nome</mat-label>
-        <input matInput (keyup)="applyFilter('nome', $any($event.target).value)" placeholder="Digite o nome">
+      <mat-form-field appearance="outline" class="
+      [&_.mat-mdc-text-field-wrapper]:!bg-primary-950
+      [&_input.mat-mdc-input-element]:!text-primary-100
+      [&_input.mat-mdc-input-element::placeholder]:!text-primary-50
+      [&_.mdc-notched-outline__leading]:!border-primary-700
+      [&_.mdc-notched-outline__notch]:!border-primary-700
+      [&_.mdc-notched-outline__trailing]:!border-primary-700">
+        <mat-label class="text-primary-50">Filtro por Nome</mat-label>
+        <input matInput (keyup)="applyFilter('nome', $any($event.target).value)" >
       </mat-form-field>
 
-      <mat-form-field appearance="outline">
-        <mat-label>Filtro por Telefone</mat-label>
-        <input matInput (keyup)="applyFilter('telefone', $any($event.target).value)" placeholder="Digite o telefone">
+      <mat-form-field appearance="outline" class="
+      [&_.mat-mdc-text-field-wrapper]:!bg-primary-950
+      [&_input.mat-mdc-input-element]:!text-primary-100
+      [&_input.mat-mdc-input-element::placeholder]:!text-primary-50
+      [&_.mdc-notched-outline__leading]:!border-primary-700
+      [&_.mdc-notched-outline__notch]:!border-primary-700
+      [&_.mdc-notched-outline__trailing]:!border-primary-700">
+        <mat-label class="text-primary-50">Filtro por Telefone</mat-label>
+        <input matInput (keyup)="applyFilter('telefone', $any($event.target).value)" class="bg-primary-950 text-primary-50">
       </mat-form-field>
     </div>
   </div>
@@ -23,7 +35,7 @@
         <ng-container
           *ngIf="column.type === 'text'"
           [matColumnDef]="column.property">
-          <th *matHeaderCellDef mat-header-cell mat-sort-header class="text-primary-600">
+          <th *matHeaderCellDef mat-header-cell mat-sort-header class="text-primary-100">
             {{ column.label }}
           </th>
           <td *matCellDef="let row" [ngClass]="column.cssClasses" mat-cell>

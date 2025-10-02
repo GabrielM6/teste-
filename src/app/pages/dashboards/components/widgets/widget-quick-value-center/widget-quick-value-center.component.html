@@ -1,73 +1,66 @@
 <div
   (mouseenter)="showButton = true"
   (mouseleave)="showButton = false"
-  class="card p-6 relative hover:shadow-lg transition duration-200 ease-out-swift flex flex-col items-center">
+  class="card p-1 relative transition duration-200 ease-out-swift flex flex-col items-center
+         border border-primary-700 hover:border-primary-300 hover:shadow-lg rounded-lg">
+
+  <!-- Ícone (fallback para primary se não vier iconClass) -->
   <div
     [ngClass]="iconClass"
-    class="rounded-full w-12 h-12 flex items-center justify-center">
-    <mat-icon [svgIcon]="icon"></mat-icon>
+    class="w-full h-9 flex mt-1 items-center rounded-full">
+    <mat-icon [svgIcon]="icon" class="ml-2"></mat-icon>
+    <h3 class="subheading-2 font-medium m-0 text-primary-100 ml-1">{{ label }}</h3>
+
   </div>
 
-  <h2 class="display-2 font-bold mt-4 mb-2">{{ value }}</h2>
-  <h3 class="subheading-2 font-medium text-secondary m-0">{{ label }}</h3>
+  <!-- Valor (número) -->
+  <h2 class="display-2 font-bold mt-4 mb-2 text-primary-100">{{ value }}</h2>
 
+  <!-- Variação: accent quando >0, warn quando <0, primary quando =0 -->
   <h4
-    [class.text-green-600]="change > 0"
-    [class.text-red-600]="change <= 0"
-    class="subheading-1 font-medium mt-4 mb-0 flex items-center">
-    <mat-icon
-      *ngIf="change > 0"
-      class="icon-sm"
-      svgIcon="mat:arrow_drop_up"></mat-icon>
-    <mat-icon
-      *ngIf="change <= 0"
-      class="icon-sm"
-      svgIcon="mat:arrow_drop_down"></mat-icon>
+    [ngClass]="{
+      'text-accent-700': change > 0,
+      'text-red-600'  : change < 0,
+      'text-primary-500': change === 0
+    }"
+    class="subheading-1 font-medium mt-2 mb-0 flex items-center gap-0.5">
+    <mat-icon *ngIf="change > 0" class="icon-sm" svgIcon="mat:arrow_drop_up"></mat-icon>
+    <mat-icon *ngIf="change < 0 || change === 0" class="icon-sm" svgIcon="mat:arrow_drop_down"></mat-icon>
     <span>{{ change }}{{ unit === 'percent' ? '%' : ' min' }}</span>
   </h4>
 
+  <!-- Ajuda -->
   <button
     *ngIf="helpText"
     [matTooltip]="helpText"
-    class="absolute top-0 left-0 mt-2 ml-2 text-hint"
+    class="absolute top-0 left-0 mt-2 ml-2 text-primary-500"
     mat-icon-button
     matTooltipPosition="after"
     type="button">
     <mat-icon class="icon-sm" svgIcon="mat:help"></mat-icon>
   </button>
 
-  <div *ngIf="showButton" class="absolute -top-3 -right-3 bg-foreground shadow-xl">
-    
-  </div>
-
-  <!--<vex-tooltip *ngIf="showButton"
-  @tooltipAnim
-    value={{value}}
-    oldValue={{oldValue}}
-    change={{change}}
-    tooltip={{tooltip}}
-    posicao={{posicao}}
-    class="absolute left-1/2 -translate-x-1/2 mt-2 w-72 p-4 rounded bg-white border border-gray-300 shadow-lg text-sm text-gray-700
-                z-[999] tooltip" >
-    
-  </vex-tooltip>-->
-
-  <div class="p-2 absolute left-1/2 -translate-x-1/2 mt-2 w-72 p-4 rounded bg-white border border-gray-300 shadow-lg text-sm text-gray-700
-                z-[999] tooltip" *ngIf="showButton" [ngClass]="{'bottom-full': posicao === 'cima','top-full': posicao === 'baixo'}">
-    <strong>Detalhes do período</strong><br>
-    <span>Valor atual:</span> {{value}}<br />
-    <span>Valor anterior:</span> {{oldValue}}<br />
-    <span>Variação:</span> {{change}}{{ unit === 'percent' ? '%' : ' min' }}<br />
-    <span>{{tooltip}}</span>
+  <!-- Tooltip custom (usa a paleta) -->
+  <div
+    *ngIf="showButton"
+    class="p-2 absolute left-1/2 -translate-x-1/2 mt-2 w-72 rounded z-[999] tooltip
+           bg-primary-850 border border-primary-200 shadow-[0_6px_20px_rgba(157,78,221,0.15)]
+           text-primary-800 text-sm"
+    [ngClass]="{ 'bottom-full': posicao === 'cima', 'top-full': posicao === 'baixo' }">
+    <strong class="text-primary-100">Detalhes do período</strong><br>
+    <span class="text-primary-50">Valor atual: {{ value }}</span> <br />
+    <span class="text-primary-50">Valor anterior: {{ oldValue }}</span><br />
+    <span class="text-primary-50">Variação: {{ change }}{{ unit === 'percent' ? '%' : ' min' }}</span> <br />
+    <span class="text-primary-50">{{ tooltip }}</span>
   </div>
 
   <button
     (click)="openSheet()"
     *ngIf="showButton"
     @scaleInOut
-    class="absolute -top-3 -right-3 bg-foreground shadow-xl"
-    color="primary"
-    mat-icon-button
+    class="absolute -top-3 -right-3"
+    color="accent"
+    mat-fab
     type="button">
     <mat-icon svgIcon="mat:share"></mat-icon>
   </button>

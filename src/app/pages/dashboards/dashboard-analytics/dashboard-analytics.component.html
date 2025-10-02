@@ -1,55 +1,55 @@
 <div *ngIf="loading" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
-  <div class="w-10 h-10 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
+  <div class="w-10 h-10 border-4 border-accent-500 border-t-transparent rounded-full animate-spin"></div>
 </div>
 
 
 <vex-status-instance></vex-status-instance>
 
-<div class="card p-6 relative hover:shadow-lg transition duration-200 ease-out-swift flex flex-col container grid grid-cols-2 gap-2">
+<div class="card p-6 relative hover:shadow-lg transition duration-200 ease-out-swift flex flex-col container grid grid-cols-2 gap-2 hover:border-primary-200 border border-transparent">
   <div class="grid grid-cols-1 gap-2">
-    <span class="text-[30px]">Analytics</span>
-    <span>Dashboard analítico com métricas de performance da IA</span>
+    <span class="text-[30px] text-primary-500">Analytics</span>
+    <span class="text-primary-50">Dashboard analítico com métricas de performance da IA</span>
   </div>
-  <div class="justify-self-end self-start grid grid-cols-1 gap-2">
-    <button color="primary" mat-flat-button (click)="reloadData()">Atualizar</button>
-    <label>
+  <div class="justify-self-end self-start grid grid-cols-1 gap-2 ">
+    <button color="accent" mat-flat-button (click)="reloadData()">Atualizar</button>
+    <label  class="text-primary-50">
       <input type="checkbox" [(ngModel)]="autoRefresh" (ngModelChange)="toggleAutoRefresh()">
       Auto-refresh(60s)
     </label>
   </div>
 </div>
 
-<div class="flex items-center gap-3 mb-4 p-6 relative flex container">
-  <label class="text-sm text-gray-600">Período:</label>
+<div class="flex items-center gap-3 mb-1 p-6 relative flex container">
+  <label class="text-sm text-sm text-primary-500">Período:</label>
   <select
-    class="border rounded px-2 py-1"
+    class="border rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-accent-300"
     [(ngModel)]="selectedPreset"
     (ngModelChange)="onPresetChange($event)">
     <option *ngFor="let p of presets" [ngValue]="p.value">{{ p.label }}</option>
   </select>
 
   <div *ngIf="selectedPreset === 'custom'" class="flex items-center gap-2">
-    <label class="text-sm text-gray-600">De:</label>
-    <input type="date" class="border rounded px-2 py-1" [(ngModel)]="customFrom" />
+    <label class="text-sm text-primary-50">De:</label>
+    <input type="date" class="border rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-primary-300" [(ngModel)]="customFrom" />
 
-    <label class="text-sm text-gray-600">Até:</label>
-    <input type="date" class="border rounded px-2 py-1" [(ngModel)]="customTo" />
+    <label class="text-sm text-primary-50">Até:</label>
+    <input type="date" class="border rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-primary-300" [(ngModel)]="customTo" />
 
-    <button class="ml-2" mat-raised-button color="primary" (click)="applyCustomRange()">
+    <button class="ml-2" mat-raised-button color="accent" (click)="applyCustomRange()">
       Aplicar
     </button>
   </div>
 </div>
 
 
-<span class="container p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-[23px] text-primary-600">Volume</span>
+<span class="container p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-[23px] text-primary-100">Volume</span>
 
-<div class="container p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+<div class="container p-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
 
   <vex-widget-quick-value-center
     [change]= "variacaoLeadsQualificados"
     icon="mat:person_add"
-    iconClass="text-primary-600 bg-primary-600/10"
+    iconClass="text-primary-600"
     label="Leads Qualificados"
     unit="percent"
     [oldValue]="previousLeadsQualificados"
@@ -60,7 +60,7 @@
   <vex-widget-quick-value-center
     [change]="variacaoConversasIniciadas"
     icon="mat:chat"
-    iconClass="text-primary-600 bg-primary-600/10"
+    iconClass="text-primary-600"
     label="Conversas iniciadas"
     unit="percent"
     [oldValue]="previousConversasIniciadas"
@@ -71,7 +71,7 @@
   <vex-widget-quick-value-center
     [change]="variacaoReunioesAgendadas"
     icon="mat:calendar_month"
-    iconClass="text-primary-600 bg-primary-600/10"
+    iconClass="text-primary-600"
     label="Reuniôes Agendadas"
     unit="percent"
     [oldValue]="previousReunioesAgendadas"
@@ -80,15 +80,15 @@
     [value]="currentReunioesAgendadas">
   </vex-widget-quick-value-center>
   </div>
-  <span class="container p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-[23px] text-primary-600">Conversão</span>
+  <span class="container p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-[23px] text-primary-100">Conversão</span>
 
-  <div class="container p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+  <div class="container p-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
 
 
   <vex-widget-quick-value-center
       [change]="currentAgendamentoPorLead"
       icon="mat:radar"
-      iconClass="text-primary-600 bg-primary-600/10"
+      iconClass="text-accent-600"
       label="% de Agendamento por Lead"
       unit="percent"
       [oldValue]="previousAgendamentoPorLead"
@@ -99,7 +99,7 @@
     <vex-widget-quick-value-center
       [change]="variacaoShowRate"
       icon="mat:percent"
-      iconClass="text-primary-600 bg-primary-600/10"
+      iconClass="text-accent-600"
       label="% Show Rate"
       unit="percent"
       [oldValue]="previousShowRate"
@@ -108,26 +108,27 @@
       [value]="currentShowRate">
     </vex-widget-quick-value-center>
     <vex-widget-quick-value-center
-      [change]="metricsData?.percentualConversaoFinal?.change ?? null"
+      [change]="metricsData?.percentualConversaoFinal?.change ?? '0'"
       icon="mat:group"
-      iconClass="text-primary-600 bg-primary-600/10"
+      iconClass="text-accent-600"
       label="% de Conversão Final"
       unit="percent"
-      [oldValue]="metricsData?.percentualConversaoFinal?.previous ?? null"
+      [oldValue]="metricsData?.percentualConversaoFinal?.previous ?? '0'"
       tooltip="Clientes fechados divididos por leads"
       posicao="baixo"
-      [value]="metricsData?.percentualConversaoFinal?.current ?? null">
+      [value]="metricsData?.percentualConversaoFinal?.current ?? '0'">
     </vex-widget-quick-value-center>
     
   </div>
-  <span class="container p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-[23px] text-primary-600">Velocidade e qualidade</span>
 
-<div class="container p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+  <span class="container p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-[23px] text-primary-100">Velocidade e qualidade</span>
+
+<div class="container p-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
 
     <vex-widget-quick-value-center
     [change]="variacaoTempoMedopResposta"
     icon="mat:access_time"
-    iconClass="text-primary-600 bg-primary-600/10"
+    iconClass="text-primary-600"
     label="Tempo médio de resposta (minutos)"
     unit="minutos"
     [oldValue]="previousTempoMedioResposta"
@@ -137,7 +138,7 @@
     <vex-widget-quick-value-center
     [change]="metricsData?.tempoMedioFechamento?.change ?? '-'"
     icon="mat:timer"
-    iconClass="text-primary-600 bg-primary-600/10"
+    iconClass="text-primary-600"
     label="Tempo Médio de Fechamento (dias)"
     unit="minutos"
     [oldValue]="metricsData?.tempoMedioFechamento?.previous ?? '-'"
@@ -147,7 +148,7 @@
     <vex-widget-quick-value-center
     [change]="variacaoLeadsPerdidos"
     icon="mat:trending_down"
-    iconClass="text-primary-600 bg-primary-600/10"
+    iconClass="text-red-600"
     label="Taxa de Leads Perdidos (%)"
     unit="percent"
     [oldValue]="previousLeadsPerdidos"

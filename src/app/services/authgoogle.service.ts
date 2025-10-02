@@ -2,6 +2,9 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
+import { environment } from 'src/enviroments/enviroment';
+
+const apiBaseUrl = environment.apiUrl
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -18,7 +21,7 @@ export class AuthService {
   refreshAccessToken(): Observable<{ access: string }> {
     const refresh = this.getRefreshToken();
     return this.http.post<{ access: string }>(
-      'http://localhost:8000/api/token/refresh/',
+      `${apiBaseUrl}/token/refresh/`,
       { refresh }
     );
   }
@@ -75,8 +78,8 @@ isLoggedIn(): boolean {
   }
 
   loginWithGoogle() {
-    window.location.href = 'http://localhost:8000/api/auth/google/login/';
-   // return this.http.get('http://localhost:8000/api/auth/google/login/')
+    window.location.href = `${apiBaseUrl}/auth/google/login/`;
+   // return this.http.get(/auth/google/login/)
 
   }
 

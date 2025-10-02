@@ -10,6 +10,8 @@ import { AuthService } from 'src/app/services/authgoogle.service';
 })
 export class UserMenuComponent {
 
+  user: any
+
   constructor(
     private auth: AuthService
   ) {}
@@ -17,6 +19,7 @@ export class UserMenuComponent {
   profile: any
   
   ngOninit(){
+    this.user = this.auth.getLoggedProfile()
     
   }
   users = [

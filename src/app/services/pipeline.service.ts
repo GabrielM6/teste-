@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from 'src/enviroments/enviroment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PipelineService {
-  private apiUrl = 'http://localhost:8000/api/pipelines/';
+  private apiUrl = `${environment.apiUrl}/pipelines/`;
 
   constructor(private http: HttpClient) {}
 

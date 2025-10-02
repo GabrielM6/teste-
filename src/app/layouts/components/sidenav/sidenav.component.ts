@@ -34,7 +34,7 @@ import { AuthService } from 'src/app/services/authgoogle.service';
   ]
 })
 export class SidenavComponent implements OnInit {
-  @Input() collapsed: boolean = false;
+  @Input() collapsed: boolean = true;
   collapsedOpen$ = this.layoutService.sidenavCollapsedOpen$;
   title$ = this.configService.config$.pipe(
     map((config) => config.sidenav.title)
@@ -72,6 +72,7 @@ export class SidenavComponent implements OnInit {
 
   ngOnInit(): void {
     console.log(this.auth.getLoggedProfile())
+    this.layoutService.collapseSidenav()
     this.profile = this.auth.getLoggedProfile();
     this.auth.loadUserProfile()
     this.profileImage = this.profile.picture

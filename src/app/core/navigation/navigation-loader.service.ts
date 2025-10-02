@@ -29,25 +29,19 @@ export class NavigationLoaderService {
           },
           {
             type: 'link',
-            label: 'Conversas',
-            route: '/',
-            icon: 'mat:chat',
-            routerLinkActiveOptions: { exact: true }
-          },
-          {
-            type: 'link',
             label: 'Leads',
             route: '/leads',
             icon: 'mat:person_outline',
             routerLinkActiveOptions: { exact: true }
           },
+          /*
           {
             type: 'link',
             label: 'Configurações',
             route: '/config',
             icon: 'mat:settings',
             routerLinkActiveOptions: { exact: true }
-          },
+          },*/
           {
             type: 'link',
             label: 'CRM',

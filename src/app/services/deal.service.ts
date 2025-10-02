@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from 'src/enviroments/enviroment';
 
 export interface NestedEmail { id?: number; email: string; label?: string; is_primary?: boolean; }
 export interface NestedPhone { id?: number; phone: string; label?: string; is_primary?: boolean; is_whatsapp?: boolean; }
@@ -31,7 +32,7 @@ export interface DealPayload {
 
 @Injectable({ providedIn: 'root' })
 export class DealService {
-  private base = 'http://localhost:8000/api';
+  private base = environment.apiUrl;
 
   constructor(private http: HttpClient) {}
 

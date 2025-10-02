@@ -13,50 +13,70 @@ export const themes: VexThemes = {
       primary: {
         defaults: {
           lighter: '100',
-          default: '600',
-          darker: '700'
+          default: '500',
+          darker: '900'
         },
         palette: {
-          ...colors.indigo
+          50:  '#c9acd2', // cinza claro
+          100: '#ebc8fe',
+          200: '#e6bbff',
+          300: '#e0aafe',
+          400: '#c67dff',
+          500: '#9d2bee', // roxo principal
+          600: '#7b2bbe',
+          700: '#5a199b',
+          800: '#3c0a6d',
+          850: '#240c45',
+          900: '#240046',
+          950: '#100821',
         }
       },
-      'on-primary': {
-        palette: {
-          '50': colors.black,
-          '100': colors.black,
-          '200': colors.black,
-          '300': colors.black,
-          '400': colors.black,
-          '500': colors.white,
-          '600': colors.white,
-          '700': colors.white,
-          '800': colors.white,
-          '900': colors.white
-        }
-      },
-      accent: {
+      'accent': {
         defaults: {
           lighter: '100',
           default: '500',
           darker: '700'
         },
         palette: {
-          ...colors.amber
+          '50':  '#f4f4f4',
+          '100': '#ffedd5',
+          '200': '#fed7aa',
+          '300': '#fdba74',
+          '400': '#fb923c',
+          '500': '#ff4e00', // seu laranja
+          '600': '#ea580c',
+          '700': '#c2410c',
+          '800': '#9a3412',
+          '900': '#7c2d12'
+        }
+      },
+      'on-primary': {
+        palette: {
+          50: colors.white,
+          100: colors.white,
+          200: colors.white,
+          300: colors.white,
+          400: colors.white,
+          500: colors.white,
+          600: colors.white,
+          700: colors.white,
+          800: colors.white,
+          900: colors.white
         }
       },
       'on-accent': {
         palette: {
-          '50': colors.black,
-          '100': colors.black,
-          '200': colors.black,
-          '300': colors.black,
-          '400': colors.black,
-          '500': colors.white,
-          '600': colors.white,
-          '700': colors.white,
-          '800': colors.white,
-          '900': colors.white
-        }
+        '50': '#000000',
+        '100': '#000000',
+        '200': '#000000',
+        '300': '#000000',
+        '400': '#000000',
+        '500': '#ffffff',
+        '600': '#ffffff',
+        '700': '#ffffff',
+        '800': '#ffffff',
+        '900': '#ffffff'
+      }
       },
       warn: {
         defaults: {
@@ -104,21 +124,21 @@ export const themes: VexThemes = {
             'slider-off-active': colors.gray['500']
           },
           background: {
-            'status-bar': colors.gray['300'],
-            'app-bar': colors.gray['200'],
-            background: colors.gray['100'],
-            hover: chroma(colors.gray['900']).alpha(0.04).css(),
-            card: colors.white,
-            dialog: colors.white,
-            'disabled-button': colors.gray['200'],
-            'raised-button': colors.white,
-            'focused-button': colors.gray['200'],
-            'selected-button': colors.gray['300'],
-            'selected-disabled-button': colors.gray['400'],
-            'disabled-button-toggle': colors.gray['200'],
-            'unselected-chip': colors.gray['300'],
-            'disabled-list-option': colors.gray['200'],
-            tooltip: colors.gray['800']
+            'status-bar': '#f4f4f4',
+            'app-bar': '#ffffff',
+            background: '#100821',            // <— neutro da sua paleta
+            hover: chroma('#240046').alpha(0.04).css(), // roxo 900 bem suave
+            card: '#240c45',
+            dialog: '#ffffff',
+            'disabled-button': '#f4f4f4',
+            'raised-button': '#ffffff',
+            'focused-button': '#f4f4f4',
+            'selected-button': '#ebc8fe',     // primary-100
+            'selected-disabled-button': '#e6bbff', // primary-200
+            'disabled-button-toggle': '#f4f4f4',
+            'unselected-chip': '#ebc8fe',     // primary-100
+            'disabled-list-option': '#f4f4f4',
+            tooltip: '#1f2937'
           }
         },
         dark: {

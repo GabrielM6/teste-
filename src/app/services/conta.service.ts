@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from 'src/enviroments/enviroment';
 
 export interface Account {
   id: number;
@@ -15,18 +16,18 @@ export interface Account {
   providedIn: 'root'
 })
 export class ContaService {
-  private url = 'http://localhost:8000/api/account/';
+  private url = environment.apiUrl;
 
   constructor(private http: HttpClient) {}
 
 
 
   getAccount(): Observable<Account> {
-    return this.http.get<Account>(this.url);
+    return this.http.get<Account>(`${this.url}/account/`);
   }
 
   updateAccount(dto: Partial<Account>): Observable<Account> {
-    return this.http.patch<Account>(this.url, dto);
+    return this.http.patch<Account>(`${this.url}/account/`, dto);
   }
 
 }

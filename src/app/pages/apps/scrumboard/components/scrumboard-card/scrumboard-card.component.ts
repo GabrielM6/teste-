@@ -20,6 +20,8 @@ export class ScrumboardCardComponent {
   @Input() avatarUrl?: string;
   @Input() idCol?: number;
   @Input() cor?: string;
+  @Input() pessoa!: string;
+
 
 
 }

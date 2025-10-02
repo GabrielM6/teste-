@@ -143,9 +143,13 @@ export class ScrumboardComponent implements OnInit {
     private date: DatePipe
   ) {}
 
-    fmt(x?: string | Date) {
-    return x ? this.date.transform(x, 'dd/MM/yyyy HH:mm') ?? '—' : '—';
+    fmt1(x?: string | Date) {
+    return x ? this.date.transform(x, 'dd/MM/yyyy') ?? '—' : '—';
   }
+
+    fmt2(x?: string | Date) {
+      return x ? this.date.transform(x, 'dd/MM/yyyy hh:mm') ?? '—' : '—';
+    }
   loading = false
   profile: any
 
@@ -347,6 +351,7 @@ export class ScrumboardComponent implements OnInit {
       this.selectedPipelineId = this.pipelines[0].id;
       this.onPipelineChange(this.selectedPipelineId); 
     }
+
     
   });
 }
@@ -428,4 +433,14 @@ getConnectedStageIds() {
 }
 
 funcAbrir = () => this.abrirModal(this.selectedPipelineId ?? null);
+
+editarDeals(deal: any){
+  const dialogRef = this.dialog.open(CriarOportunidadeComponent,{width: "500px", data: {deal}})
+
+  dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.getDealsList()
+        };
+      })
+    }
 }
