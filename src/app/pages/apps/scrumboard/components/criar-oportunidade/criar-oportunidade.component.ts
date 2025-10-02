@@ -32,12 +32,15 @@ export class CriarOportunidadeComponent {
     users: any[] = [];
     loading = false;
     editingId?: number
+    personId?: number;
+    emailId?: number;
+    phoneId?: number;
   
     constructor(private fb: FormBuilder, private api: DealService, private dialogRef: MatDialogRef<CriarOportunidadeComponent>,
-       @Inject(MAT_DIALOG_DATA) public data: { pipelineId?: number }) {}
+       @Inject(MAT_DIALOG_DATA) public data: { pipelineId?: number, deal?: any }) {}
   
     ngOnInit(): void {
-      this.loading = true
+
 
       this.form = this.fb.group({
         title: ['', Validators.required],
@@ -48,46 +51,96 @@ export class CriarOportunidadeComponent {
         person_cpf: [''],
         phone: [''],
         email: [''],
-      }
-    );
-
-
-  
-      // Carregar selects
-      this.api.listUsers().subscribe(v => this.users = v);
-      this.api.listPipelines().subscribe(v => this.pipelines = v);
-  
-      // Reagir à mudança do funil sem usar (change) no template
-      this.form.get('pipeline_id')!.valueChanges.subscribe((id: number | null) => {
-        this.onPipelineChange(id ?? 0);
-
+        amount: [null]
       });
 
-      if (this.data?.pipelineId) {
-        this.form.get('pipeline_id')!.setValue(this.data.pipelineId, { emitEvent: true });
+      this.api.listUsers().subscribe(v => this.users = v);
+      this.api.listPipelines().subscribe(v => {
+        this.pipelines = v;
+        // se veio pipelineId pré-definido (novo) ou vamos carregar para edição
+        if (this.data?.pipelineId) {
+          this.form.get('pipeline_id')!.setValue(this.data.pipelineId, { emitEvent: true });
+        }
+      });
 
-      }
+      // Reagir pipeline → carregar stages
+      this.form.get('pipeline_id')!.valueChanges.subscribe((id: number | null) => {
+        if (!id) {
+          this.stages = [];
+          this.form.get('stage_id')!.setValue(null);
+          return;
+        }
+        // Importante: não limpar stage_id aqui à toa; vamos setar após carregar
+        this.api.listStages(id).subscribe(s => {
+          this.stages = s;
 
-      this.loading = false; 
+          // Se estamos editando e o deal é desse pipeline, setamos agora
+          if (this.data?.deal && (this.data.deal.pipeline === id || this.data.deal.pipeline_id === id)) {
+            const sid = this.data.deal.stage?.id ?? this.data.deal.stage; // cobre ambos formatos
+            this.form.get('stage_id')!.setValue(sid ?? null);
+          } else {
+            // apenas se for criação ou troca manual de pipeline
+            const current = this.form.get('stage_id')!.value;
+            const exists = this.stages.some(x => x.id === current);
+            if (!exists) this.form.get('stage_id')!.setValue(null);
+          }
+        });
+      });
 
-  
-      // Se for edição, carregue e faça patch (exemplo)
-      if (this.editingId) {
-        this.api.getDeal(this.editingId).subscribe(deal => {
+      // Caso edição: carrega deal e então define pipeline → stages → stage
+      if (this.data?.deal?.id) {
+        this.api.getDeal(this.data.deal.id).subscribe(deal => {
+          const pipelineId = deal.pipeline?.id ?? deal.pipeline;
+          const stageId    = deal.stage?.id ?? deal.stage;
+
+          // --- EMAIL ---
+          const primaryEmailVal =
+            deal.primary_email
+            ?? deal.person?.emails?.find((e: any) => e.is_primary)?.email
+            ?? deal.person?.emails?.[0]?.email
+            ?? '';
+
+          const primaryEmailObj = (deal.person?.emails || []).find((e: any) => e.email === primaryEmailVal);
+          this.emailId = primaryEmailObj?.id;
+
+          // --- PHONE ---
+          const primaryPhoneVal =
+            deal.primary_phone
+            ?? deal.person?.phones?.find((p: any) => p.is_primary)?.phone
+            ?? deal.person?.phones?.[0]?.phone
+            ?? '';
+
+          const primaryPhoneObj = (deal.person?.phones || []).find((p: any) => p.phone === primaryPhoneVal);
+          this.phoneId = primaryPhoneObj?.id;
+
+          this.personId = deal.person?.id;
+
           this.form.patchValue({
             title: deal.title,
-            pipeline_id: deal.pipeline,
-            stage_id: deal.stage,
-            owner_id: deal.owner?.id,
+            pipeline_id: pipelineId, // dispara valueChanges e carrega stages
+            owner_id: deal.owner?.id ?? null,
             person_name: deal.person?.name || '',
             person_cpf: deal.person?.cpf || '',
-            phone: deal.person?.phones?.[0]?.phone || '',
-            email: deal.person?.emails?.[0]?.email || '',
+            phone: primaryPhoneVal || '',
+            email: primaryEmailVal || '',
+            amount: deal.amount ?? null
           });
+
+
+          const trySetStage = () => {
+            if (this.stages?.length) {
+              const exists = this.stages.some(x => x.id === stageId);
+              if (exists) {
+                this.form.get('stage_id')!.setValue(stageId)
+              };
+            }
+            this.loading = false
+          };
+          trySetStage();
         });
       }
       
-    }
+  }
   
     // Carrega as etapas do funil
     onPipelineChange(pipelineId: number) {
@@ -112,36 +165,41 @@ export class CriarOportunidadeComponent {
   
     submit() {
       if (this.form.invalid) return;
-  this.loading = true;
+      this.loading = true;
 
-  const payload = {
-    title: this.form.value.title,
-    pipeline_id: this.form.value.pipeline_id,
-    stage_id: this.form.value.stage_id,
-    owner_id: this.form.value.owner_id,
-    person: {
-      name: this.form.value.person_name,
-      cpf: this.form.value.person_cpf || undefined,
-      lgpd_declaration_accepted: true,
-      emails: this.form.value.email ? [{ email: this.form.value.email, is_primary: true }] : [],
-      phones: this.form.value.phone ? [{ phone: this.form.value.phone, is_primary: true, is_whatsapp: true }] : [],
-    },
-  };
+      const payload = {
+        title: this.form.value.title,
+        pipeline_id: this.form.value.pipeline_id,
+        stage_id: this.form.value.stage_id,
+        owner_id: this.form.value.owner_id,
+        amount: this.form.value.amount,
+        person: {
+          name: this.form.value.person_name,
+          cpf: this.form.value.person_cpf || undefined,
+          lgpd_declaration_accepted: true,
+          emails: this.form.value.email
+            ? [{ id: this.emailId, email: this.form.value.email, is_primary: true }]
+            : [],
+          phones: this.form.value.phone
+            ? [{ id: this.phoneId, phone: this.form.value.phone, is_primary: true, is_whatsapp: true }]
+            : [],
+        },
+      };
 
-  const req$ = this.editingId
-    ? this.api.updateDeal(this.editingId, payload as any)
-    : this.api.createDeal(payload as any);
+      const req$ = this.data.deal?.id
+        ? this.api.patchDeal(this.data.deal?.id, payload as any)
+        : this.api.createDeal(payload as any);
 
-  req$.pipe(finalize(() => (this.loading = false))).subscribe({
-    next: (deal) => {
-      // fecha o modal e devolve algo para o componente pai (opcional)
-      this.dialogRef.close({ saved: true, deal });
-    },
-    error: (err) => {
-      console.error(err);
-      // aqui você pode mostrar um snackbar/toast, se quiser
-    },
-  });
+      req$.pipe(finalize(() => (this.loading = false))).subscribe({
+        next: (deal) => {
+          // fecha o modal e devolve algo para o componente pai (opcional)
+          this.dialogRef.close({ saved: true, deal });
+        },
+        error: (err) => {
+          console.error(err);
+          // aqui você pode mostrar um snackbar/toast, se quiser
+        },
+      });
     }
     fechar(): void {
     this.dialogRef.close(); // pode enviar algo: this.dialogRef.close({ saved:false })

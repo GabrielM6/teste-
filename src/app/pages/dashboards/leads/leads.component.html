@@ -1,47 +1,47 @@
 <div *ngIf="loading" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
-  <div class="w-10 h-10 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
+  <div class="w-10 h-10 border-4 border-accent-500 border-t-transparent rounded-full animate-spin"></div>
 </div>
+
 <vex-status-instance></vex-status-instance>
 
-<div class="card p-6 relative hover:shadow-lg transition duration-200 ease-out-swift flex flex-col container grid grid-cols-2 gap-2 mb-2">
+<!-- Header -->
+<div class="card p-6 relative transition duration-200 ease-out-swift flex flex-col container grid grid-cols-2 gap-2 mb-2
+            border hover:border-primary-300 hover:shadow-lg rounded-lg">
   <div class="grid grid-cols-1 gap-2">
-    <span class="text-[30px]">Leads</span>
-    <span>Gestão e acompanhamento de todos os leads</span>
+    <span class="text-[30px] text-primary-500">Leads</span>
+    <span class="text-primary-50">Gestão e acompanhamento de todos os leads</span>
   </div>
   <div class="justify-self-end self-start grid grid-cols-1 gap-2">
-    <button color="primary" mat-flat-button (click)="reloadData()">Atualizar</button>
-    <label>
+    <button color="accent" mat-flat-button (click)="reloadData()">Atualizar</button>
+    <label class="text-primary-50">
       <input type="checkbox" [(ngModel)]="autoRefresh" (ngModelChange)="toggleAutoRefresh()">
       Auto-refresh(60s)
     </label>
   </div>
 </div>
-<div class="flex items-center gap-3 mb-4 p-6 relative flex container">
-  <label class="text-sm text-gray-600">Período:</label>
+
+<!-- Filtros -->
+<div class="flex items-center gap-3 mb-4 p-6 relative container">
+  <label class="text-sm text-primary-500">Período:</label>
   <select
-    class="border rounded px-2 py-1"
+    class="border rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-accent-300"
     [(ngModel)]="selectedPreset"
     (ngModelChange)="onPresetChange($event)">
     <option *ngFor="let p of presets" [ngValue]="p.value">{{ p.label }}</option>
   </select>
 
   <div *ngIf="selectedPreset === 'custom'" class="flex items-center gap-2">
-    <label class="text-sm text-gray-600">De:</label>
-    <input type="date" class="border rounded px-2 py-1" [(ngModel)]="customFrom" />
-
-    <label class="text-sm text-gray-600">Até:</label>
-    <input type="date" class="border rounded px-2 py-1" [(ngModel)]="customTo" />
-
-    <button class="ml-2" mat-raised-button color="primary" (click)="applyCustomRange()">
-      Aplicar
-    </button>
+    <label class="text-sm text-primary-50">De:</label>
+    <input type="date" class="border rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-primary-300" [(ngModel)]="customFrom" />
+    <label class="text-sm text-primary-50">Até:</label>
+    <input type="date" class="border rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-primary-300" [(ngModel)]="customTo" />
+    <button class="ml-2" mat-raised-button color="accent" (click)="applyCustomRange()">Aplicar</button>
   </div>
 </div>
 
-  <vex-widget-table
-    [columns]="tableColumns"
-    [data]="leadsData"
-    class="sm:col-span-2 flex flex-col container ">
-  </vex-widget-table>
-
-
+<!-- Tabela -->
+<vex-widget-table
+  [columns]="tableColumns"
+  [data]="leadsData"
+  class=" card relative container sm:col-span-2 flex flex-col border border-primary-700 rounded-lg">
+</vex-widget-table>

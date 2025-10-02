@@ -2,9 +2,9 @@
 @use "generated-themes" as generated-themes;
 @use "sass:map";
 
-// Custom Theming for Angular Material
-// For more information: https://material.angular.io/guide/theming
-
+// -----------------------------------------------------------------------------
+// Tipografia do Angular Material
+// -----------------------------------------------------------------------------
 $typography-config: mat.define-typography-config(
   $font-family: var(--vex-font),
   $headline-1: mat.define-typography-level(112px, 112px, 300, $letter-spacing: -0.05em),
@@ -25,202 +25,151 @@ $typography-config: mat.define-typography-config(
 @include mat.core();
 
 /** Create a base theme to be extended by all themes. */
-@include mat.all-component-themes(
-    (
-      color: null,
-      density: 0,
-      typography: $typography-config
-    )
-);
+@include mat.all-component-themes((
+  color: null,
+  density: 0,
+  typography: $typography-config
+));
 
+// -----------------------------------------------------------------------------
+// Helper para pegar shade com fallback quando o tema não define o shade
+// -----------------------------------------------------------------------------
+@function shadeOr($theme, $key, $fallback) {
+  $v: map.get($theme, $key);
+  @return if($v == null, $fallback, $v);
+}
+
+// -----------------------------------------------------------------------------
+// Loop dos temas gerados pelo plugin (Tailwind/Vex -> generated-themes)
+// -----------------------------------------------------------------------------
 @each $name, $theme in generated-themes.$generated-themes {
+  // Blocos vindos do plugin: primary/accent/warn + on-*
   $angularMaterial: map.get($theme, angular-material);
   $angularMaterialColors: map.get($angularMaterial, colors);
   $angularMaterialColorsLight: map.get($angularMaterialColors, light);
 
+  // Junta contraste (on-*) às paletas
   $primary: map.merge(
-      map.get($theme, primary),
-      (
-        contrast: (
-          map.get($theme, on-primary)
-        )
-      )
+    map.get($theme, primary),
+    (contrast: (map.get($theme, on-primary)))
   );
 
   $accent: map.merge(
-      map.get($theme, accent),
-      (
-        contrast: (
-          map.get($theme, on-accent)
-        )
-      )
+    map.get($theme, accent),
+    (contrast: (map.get($theme, on-accent)))
   );
+
   $warn: map.merge(
-      map.get($theme, warn),
-      (
-        contrast: (
-          map.get($theme, on-warn)
-        )
-      )
+    map.get($theme, warn),
+    (contrast: (map.get($theme, on-warn)))
   );
 
-  $light-theme: mat.define-light-theme(
-      (
-        color: (
-          primary:
-          mat.define-palette(
-              $primary,
-              map.get($theme, primary-default-shade),
-              map.get($theme, primary-lighter-shade),
-              map.get($theme, primary-darker-shade)
-          ),
-          accent:
-          mat.define-palette(
-              $accent,
-              map.get($theme, accent-default-shade),
-              map.get($theme, accent-lighter-shade),
-              map.get($theme, accent-darker-shade)
-          ),
-          warn:
-          mat.define-palette(
-              $warn,
-              map.get($theme, warn-default-shade),
-              map.get($theme, warn-lighter-shade),
-              map.get($theme, warn-darker-shade)
-          )
-        )
-      )
-  );
+  // Normaliza shades com fallback (evita erro "Hue '100' does not exist in palette")
+  $primary-default: shadeOr($theme, primary-default-shade, 500);
+  $primary-light:   shadeOr($theme, primary-lighter-shade, 100);
+  $primary-dark:    shadeOr($theme, primary-darker-shade, 700);
 
-  /**
-   * Override the theme foreground/background colors with the Angular Material colors
-   */
+  $accent-default:  shadeOr($theme, accent-default-shade, 500);
+  $accent-light:    shadeOr($theme, accent-lighter-shade, 100);
+  $accent-dark:     shadeOr($theme, accent-darker-shade, 700);
+
+  $warn-default:    shadeOr($theme, warn-default-shade, 500);
+  $warn-light:      shadeOr($theme, warn-lighter-shade, 100);
+  $warn-dark:       shadeOr($theme, warn-darker-shade, 700);
+
+  // ---------------------------------------------------------------------------
+  // Tema claro
+  // ---------------------------------------------------------------------------
+  $light-theme: mat.define-light-theme((
+    color: (
+      primary: mat.define-palette($primary, $primary-default, $primary-light, $primary-dark),
+      accent:  mat.define-palette($accent,  $accent-default,  $accent-light,  $accent-dark),
+      warn:    mat.define-palette($warn,    $warn-default,    $warn-light,    $warn-dark)
+    )
+  ));
+
+  // Override de foreground/background com os valores do tema
   $light-theme: map.merge(
-      $light-theme,
+    $light-theme,
+    (color: map.merge(
+      map.get($light-theme, color),
       (
-        color:
-        map.merge(
-            map.get($light-theme, color),
-            (
-              foreground: map.get($angularMaterialColorsLight, foreground),
-              background: map.get($angularMaterialColorsLight, background)
-            )
-        )
+        foreground: map.get($angularMaterialColorsLight, foreground),
+        background: map.get($angularMaterialColorsLight, background)
       )
+    ))
   );
 
+  // Aplica o tema claro no seletor do tema
   #{map.get($theme, selector)},
   #{map.get($theme, selector)}.light,
   #{map.get($theme, selector)} .light {
     @include mat.all-component-colors($light-theme);
   }
 
+  // ---------------------------------------------------------------------------
+  // Tema escuro
+  // ---------------------------------------------------------------------------
   $angularMaterialColorsDark: map.get($angularMaterialColors, dark);
-  $dark-theme: mat.define-dark-theme(
-      (
-        color: (
-          primary: mat.define-palette($primary),
-          accent: mat.define-palette($accent),
-          warn: mat.define-palette($warn),
-          is-dark: true
-        )
-      )
-  );
 
-  /**
-   * Override the theme foreground/background colors with the Angular Material colors
-   */
+  $dark-theme: mat.define-dark-theme((
+    color: (
+      primary: mat.define-palette($primary),
+      accent:  mat.define-palette($accent),
+      warn:    mat.define-palette($warn),
+      is-dark: true
+    )
+  ));
+
+  // Override de foreground/background com os valores do tema escuro
   $dark-theme: map.merge(
-      $dark-theme,
+    $dark-theme,
+    (color: map.merge(
+      map.get($dark-theme, color),
       (
-        color:
-        map.merge(
-            map.get($dark-theme, color),
-            (
-              foreground: map.get($angularMaterialColorsDark, foreground),
-              background: map.get($angularMaterialColorsDark, background)
-            )
-        )
+        foreground: map.get($angularMaterialColorsDark, foreground),
+        background: map.get($angularMaterialColorsDark, background)
       )
+    ))
   );
 
+  // Aplica o tema escuro no seletor do tema
   #{map.get($theme, selector)}.dark,
   #{map.get($theme, selector)} .dark {
     @include mat.all-component-colors($dark-theme);
   }
 }
 
-// TODO: Move this somewhere or remove entirely
-/**
- * Typography
- */
-.display-3 {
-  @include mat.typography-level($typography-config, headline-2);
-}
-
-.display-2 {
-  @include mat.typography-level($typography-config, headline-3);
-}
+// -----------------------------------------------------------------------------
+// (Opcional) Utilitários de tipografia compatíveis com o template Vex
+// -----------------------------------------------------------------------------
+.display-3 { @include mat.typography-level($typography-config, headline-2); }
+.display-2 { @include mat.typography-level($typography-config, headline-3); }
 
 .display-1,
-h1 {
-  @include mat.typography-level($typography-config, headline-4);
-}
+h1 { @include mat.typography-level($typography-config, headline-4); }
 
 .headline,
-h2 {
-  @include mat.typography-level($typography-config, headline-5);
-}
+h2 { @include mat.typography-level($typography-config, headline-5); }
 
 .title,
-h3 {
-  @include mat.typography-level($typography-config, headline-6);
-}
+h3 { @include mat.typography-level($typography-config, headline-6); }
 
 .subheading-2,
-h4 {
-  @include mat.typography-level($typography-config, subtitle-1);
-}
+h4 { @include mat.typography-level($typography-config, subtitle-1); }
 
 .subheading-1,
-h5 {
-  @include mat.typography-level($typography-config, subtitle-2);
-}
+h5 { @include mat.typography-level($typography-config, subtitle-2); }
 
 .body-2,
-h6 {
-  @include mat.typography-level($typography-config, body-2);
-}
+h6 { @include mat.typography-level($typography-config, body-2); }
 
 .body-1,
-p {
-  @include mat.typography-level($typography-config, body-1);
-}
+p { @include mat.typography-level($typography-config, body-1); }
 
-.caption {
-  @include mat.typography-level($typography-config, caption);
-}
-
-.text-xs {
-  letter-spacing: 0;
-}
-
-.text-sm {
-  letter-spacing: -0.009em;
-}
-
-.text-base {
-  letter-spacing: -0.011em;
-}
-
-.text-lg {
-  letter-spacing: -0.014em;
-}
-
-.text-2xl {
-  letter-spacing: -0.019em;
-}
-
-.text-3xl {
-  letter-spacing: -0.021em;
-}
+.text-xs { letter-spacing: 0; }
+.text-sm { letter-spacing: -0.009em; }
+.text-base { letter-spacing: -0.011em; }
+.text-lg { letter-spacing: -0.014em; }
+.text-2xl { letter-spacing: -0.019em; }
+.text-3xl { letter-spacing: -0.021em; }

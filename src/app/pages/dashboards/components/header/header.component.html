@@ -1,27 +1,25 @@
-<vex-secondary-toolbar [current]="current" class="h-16">
-    <div class="search-box">
-      <mat-icon class="mr-1 -ml-1" svgIcon="mat:search"></mat-icon>
-      <input
-        type="text"
-        matInput
-        placeholder="Busca global"
-        [(ngModel)]="searchText" />
-    </div>
+<vex-secondary-toolbar [current]="current" 
+  class="h-16 bg-primary-50/40 border-b border-primary-200 shadow-sm">
+  
+  <!-- Caixa de busca -->
+  <div class="search-box flex items-center px-3 py-1 rounded-md border border-primary-200 bg-white 
+              focus-within:ring-2 focus-within:ring-accent-300 transition">
+    <mat-icon class="mr-2 text-primary-600" svgIcon="mat:search"></mat-icon>
+    <input
+      type="text"
+      matInput
+      class="outline-none text-primary-700 placeholder-accent-50"
+      placeholder="Busca global"
+      [(ngModel)]="searchText" />
+  </div>
 
-    <button *ngIf="botao" mat-raised-button color="primary" class="ml-4" (click)="func?.()">
-      <mat-icon class="mr-1 -ml-1" svgIcon="mat:add"></mat-icon>
-      {{ botao }}
-    </button>
+  <!-- Botão de ação -->
+  <button *ngIf="botao" mat-raised-button color="accent" class="ml-4" (click)="func?.()">
+    <mat-icon class="mr-1 -ml-1" svgIcon="mat:add"></mat-icon>
+    {{ botao }}
+  </button>
 
-    <span class="flex-spacer"></span>
+  <span class="flex-spacer"></span>
 
-    <ng-content></ng-content>
-
-    <div class="user-profile ml-auto">
-      <img [src]="profile.picture" alt="User" class="avatar" />
-      <div class="ml-2">
-        <div class="font-medium">{{ profile.name }}</div>
-      </div>
-    </div>
-
-  </vex-secondary-toolbar>
+  <ng-content></ng-content>
+</vex-secondary-toolbar>

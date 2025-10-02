@@ -1,10 +1,10 @@
-<div class="vex-user-menu">
+<div class="text-accent-50 vex-user-menu">
   <a
     (click)="close()"
-    [routerLink]="['/apps/social']"
+    routerLink="/config/usuario"
     class="vex-user-menu-item"
     matRipple
-    matRippleColor="rgb(var(--vex-color-primary-600), 0.1)">
+    matRippleColor="rgb(var(--vex-color-accent-50), 0.1)">
     <mat-icon
       class="vex-user-menu-item__icon icon-sm"
       svgIcon="mat:account_circle"></mat-icon>
@@ -13,23 +13,10 @@
 
   <a
     (click)="close()"
-    [routerLink]="['/']"
-    class="vex-user-menu-item"
-    matRipple
-    matRippleColor="rgb(var(--vex-color-primary-600), 0.1)">
-    <mat-icon
-      class="vex-user-menu-item__icon icon-sm"
-      svgIcon="mat:insights"></mat-icon>
-    <div class="vex-user-menu-item__label">Analytics</div>
-    <div class="vex-user-menu-item__badge">NEW</div>
-  </a>
-
-  <a
-    (click)="close()"
     [routerLink]="['/config']"
     class="vex-user-menu-item"
     matRipple
-    matRippleColor="rgb(var(--vex-color-primary-600), 0.1)">
+    matRippleColor="rgb(var(--vex-color-accent-50), 0.1)">
     <mat-icon
       class="vex-user-menu-item__icon icon-sm"
       svgIcon="mat:settings"></mat-icon>
@@ -41,7 +28,7 @@
   <div
     class="vex-user-menu-item"
     matRipple
-    matRippleColor="rgb(var(--vex-color-primary-600), 0.1)">
+    matRippleColor="rgb(var(--vex-color-accent-50), 0.1)">
     <mat-icon
       class="vex-user-menu-item__icon icon-sm"
       svgIcon="mat:switch_account"></mat-icon>
@@ -56,7 +43,7 @@
     [routerLink]="['/login']"
     class="vex-user-menu-item"
     matRipple
-    matRippleColor="rgb(var(--vex-color-primary-600), 0.1)">
+    matRippleColor="rgb(var(--vex-color-accent-50), 0.1)">
     <mat-icon
       class="vex-user-menu-item__icon icon-sm"
       svgIcon="mat:logout"></mat-icon>

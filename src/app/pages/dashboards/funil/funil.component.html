@@ -7,10 +7,10 @@
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
     <div
       *ngFor="let pipeline of pipelines"
-      class="bg-white rounded shadow p-4 flex flex-col"
+      class="bg-primary-800 rounded shadow p-4 flex flex-col"
     >
       <div class="flex justify-between items-center mb-2">
-        <h2 class="font-medium text-lg">{{ pipeline.name }}</h2>
+        <h2 class="font-medium text-lg text-accent-50">{{ pipeline.name }}</h2>
         <div class="flex gap-2">
           <button class="text-green-600 hover:text-green-800">
             <mat-icon svgIcon="mat:file_copy"></mat-icon>
@@ -35,7 +35,7 @@
         </button>
       </div>
 
-       Lista de etapas 
+       <span class="text-accent-50">Lista de etapas</span>
       <div cdkDropList [cdkDropListData]="pipeline.stages"
            (cdkDropListDropped)="drop($event, pipeline)"
            class="flex-1 overflow-y-auto space-y-2 min-h-[20px]" cdkDragHandle>

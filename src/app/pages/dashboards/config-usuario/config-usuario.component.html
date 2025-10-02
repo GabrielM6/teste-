@@ -5,12 +5,12 @@
 <vex-status-instance></vex-status-instance>
 <div class="card p-6 relative hover:shadow-lg transition duration-200 ease-out-swift flex flex-col container grid grid-cols-2 gap-2 mb-2">
   <div class="grid grid-cols-1 gap-2">
-    <span class="text-[30px]">Configurações de usuário</span>
-    <span>Gerencie as configurações de usuário</span>
+    <span class="text-[30px] text-primary-500">Configurações de usuário</span>
+    <span class="text-primary-50">Gerencie as configurações de usuário</span>
   </div>
 </div>
 
-<div class="p-6 card container bg-white rounded-lg shadow flex flex-col md:flex-row gap-6">
+<div class="p-6 card container rounded-lg shadow flex flex-col md:flex-row gap-6">
   <!-- COLUNA DA FOTO -->
   <div class="flex-shrink-0 w-full md:w-44 flex flex-col items-center">
     <div class="w-36 h-36 rounded-full overflow-hidden border">
@@ -33,55 +33,97 @@
   <!-- COLUNA DO FORMULÁRIO (2 colunas) -->
   <form [formGroup]="form" (ngSubmit)="save()" class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4">
     <!-- Nome -->
-    <mat-form-field class="w-full" appearance="outline">
-      <mat-label>Nome *</mat-label>
+    <mat-form-field class="
+      [&_.mat-mdc-text-field-wrapper]:!bg-primary-950
+      [&_input.mat-mdc-input-element]:!text-primary-100
+      [&_input.mat-mdc-input-element::placeholder]:!text-primary-50
+      [&_.mdc-notched-outline__leading]:!border-primary-700
+      [&_.mdc-notched-outline__notch]:!border-primary-700
+      [&_.mdc-notched-outline__trailing]:!border-primary-700" appearance="outline">
+      <mat-label class="text-primary-50">Nome *</mat-label>
       <input matInput formControlName="name" />
     </mat-form-field>
 
     <!-- Email -->
-    <mat-form-field class="w-full" appearance="outline">
-      <mat-label>E-mail *</mat-label>
+    <mat-form-field class="
+      [&_.mat-mdc-text-field-wrapper]:!bg-primary-950
+      [&_input.mat-mdc-input-element]:!text-primary-100
+      [&_input.mat-mdc-input-element::placeholder]:!text-primary-50
+      [&_.mdc-notched-outline__leading]:!border-primary-700
+      [&_.mdc-notched-outline__notch]:!border-primary-700
+      [&_.mdc-notched-outline__trailing]:!border-primary-700" appearance="outline">
+      <mat-label class="text-primary-50">E-mail *</mat-label>
       <input matInput formControlName="email" />
     </mat-form-field>
 
     <!-- Data de nascimento -->
-    <mat-form-field class="w-full" appearance="outline">
-      <mat-label>Data de nascimento</mat-label>
+    <mat-form-field class="
+      [&_.mat-mdc-text-field-wrapper]:!bg-primary-950
+      [&_input.mat-mdc-input-element]:!text-primary-100
+      [&_input.mat-mdc-input-element::placeholder]:!text-primary-50
+      [&_.mdc-notched-outline__leading]:!border-primary-700
+      [&_.mdc-notched-outline__notch]:!border-primary-700
+      [&_.mdc-notched-outline__trailing]:!border-primary-700" appearance="outline">
+      <mat-label class="text-primary-50">Data de nascimento</mat-label>
       <input matInput type="date" formControlName="birth_date" />
     </mat-form-field>
 
     <!-- CPF -->
-    <mat-form-field class="w-full" appearance="outline">
-      <mat-label>CPF</mat-label>
+    <mat-form-field class="
+      [&_.mat-mdc-text-field-wrapper]:!bg-primary-950
+      [&_input.mat-mdc-input-element]:!text-primary-100
+      [&_input.mat-mdc-input-element::placeholder]:!text-primary-50
+      [&_.mdc-notched-outline__leading]:!border-primary-700
+      [&_.mdc-notched-outline__notch]:!border-primary-700
+      [&_.mdc-notched-outline__trailing]:!border-primary-700" appearance="outline">
+      <mat-label class="text-primary-50">CPF</mat-label>
       <input matInput formControlName="cpf" />
     </mat-form-field>
 
     <!-- Telefone (com prefixo simples) -->
-    <div class="flex gap-2 items-center">
-      <mat-form-field class="w-28" appearance="outline">
-        <mat-label>DDI</mat-label>
+    <div class="flex gap-2 items-center w-full">
+      <mat-form-field class="w-28
+      [&_.mat-mdc-text-field-wrapper]:!bg-primary-950
+      [&_.mat-mdc-form-field-flex]:h-12
+      [&_.mdc-text-field--outlined]:h-12
+      [&_.mat-mdc-form-field-infix]:py-0
+      [&_.mat-mdc-select-trigger]:h-12
+      [&_.mat-mdc-select-trigger]:flex
+      [&_.mat-mdc-select-trigger]:items-center" appearance="outline">
+        <mat-label class="text-primary-50">DDI</mat-label>
         <mat-select formControlName="ddi">
           <mat-option value="+55">+55</mat-option>
           <!-- outras opções -->
         </mat-select>
       </mat-form-field>
 
-      <mat-form-field class="flex-1" appearance="outline">
-        <mat-label>Telefone *</mat-label>
+      <mat-form-field class="
+      [&_.mat-mdc-text-field-wrapper]:!bg-primary-950
+      [&_input.mat-mdc-input-element]:!text-primary-100
+      [&_input.mat-mdc-input-element::placeholder]:!text-primary-50
+      [&_.mdc-notched-outline__leading]:!border-primary-700
+      [&_.mdc-notched-outline__notch]:!border-primary-700
+      [&_.mdc-notched-outline__trailing]:!border-primary-700" appearance="outline">
+        <mat-label class="text-primary-50">Telefone *</mat-label>
         <input matInput formControlName="phone" />
       </mat-form-field>
     </div>
 
     <!-- Celular -->
-    <mat-form-field class="w-full md:col-span-2" appearance="outline">
-      <mat-label>Celular *</mat-label>
+    <mat-form-field class="
+      [&_.mat-mdc-text-field-wrapper]:!bg-primary-950
+      [&_input.mat-mdc-input-element]:!text-primary-100
+      [&_input.mat-mdc-input-element::placeholder]:!text-primary-50
+      [&_.mdc-notched-outline__leading]:!border-primary-700
+      [&_.mdc-notched-outline__notch]:!border-primary-700
+      [&_.mdc-notched-outline__trailing]:!border-primary-700" appearance="outline">
+      <mat-label class="text-primary-50">Celular *</mat-label>
       <input matInput formControlName="cellphone" />
       <mat-hint>Campo obrigatório para ativar ligações</mat-hint>
     </mat-form-field>
 
     <!-- Botões -->
     <div class="md:col-span-2 flex justify-end gap-3 mt-2">
-      <button type="button" class="px-4 py-2 rounded border" disabled>Cancelar</button>
       <button type="submit" [disabled]="form.invalid" class="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700">
         Salvar
       </button>

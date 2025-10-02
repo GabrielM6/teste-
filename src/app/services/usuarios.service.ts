@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from 'src/enviroments/enviroment';
 
 export interface User {
   id: number;
@@ -18,7 +19,7 @@ export interface User {
 })
 export class UsuariosService {
 
-  private url = 'http://localhost:8000/api';
+  private url = environment.apiUrl;
 
   constructor(private http: HttpClient) {}
 

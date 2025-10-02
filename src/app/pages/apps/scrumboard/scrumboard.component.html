@@ -1,19 +1,24 @@
 <div *ngIf="loading" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
-  <div class="w-10 h-10 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
+  <div class="w-10 h-10 border-4 border-accent-500 border-t-transparent rounded-full animate-spin"></div>
 </div>
+
 <div *ngIf="board$ | async as board" class="h-screen w-full overflow-hidden flex flex-col">
   <div class="flex-none">
-    <vex-header botao="Oportunidade" [func]="funcAbrir">
+    <!-- Header do board -->
+    <vex-header botao="Oportunidade" [func]="funcAbrir" class="bg-primary-50/40 border-b border-primary-200">
 
+      <!-- Pipeline -->
       <mat-form-field
         appearance="outline"
         class="h-12 mr-4 ml-4
-              [&_.mat-mdc-form-field-flex]:h-12
-              [&_.mdc-text-field--outlined]:h-12
-              [&_.mat-mdc-form-field-infix]:py-0
-              [&_.mat-mdc-select-trigger]:h-12
-              [&_.mat-mdc-select-trigger]:flex
-              [&_.mat-mdc-select-trigger]:items-center">
+               [&_.mat-mdc-text-field-wrapper]:!bg-primary-950
+               [&_.mat-mdc-form-field-flex]:h-12
+               [&_.mdc-text-field--outlined]:h-12
+               [&_.mat-mdc-form-field-infix]:py-0
+               [&_.mat-mdc-select-trigger]:h-12
+               [&_.mat-mdc-select-trigger]:flex
+               [&_.mat-mdc-select-trigger]:items-center
+               focus-within:ring-2 focus-within:ring-accent-300 rounded-md">
         <mat-select placeholder="Selecione..." [(ngModel)]="selectedPipelineId" (selectionChange)="onPipelineChange($event.value)">
           <mat-option *ngFor="let pipeline of pipelines" [value]="pipeline.id">
             {{ pipeline.name }}
@@ -21,93 +26,85 @@
         </mat-select>
       </mat-form-field>
 
+      <!-- Usuário 
       <mat-form-field
         appearance="outline"
         class="h-12 mr-4
-              [&_.mat-mdc-form-field-flex]:h-12
-              [&_.mdc-text-field--outlined]:h-12
-              [&_.mat-mdc-form-field-infix]:py-0
-              [&_.mat-mdc-select-trigger]:h-12
-              [&_.mat-mdc-select-trigger]:flex
-              [&_.mat-mdc-select-trigger]:items-center">
+               [&_.mat-mdc-form-field-infix]:text-primary-400
+               [&_.mat-mdc-select-placeholder]:text-primary-400
+               [&_.mat-mdc-form-field-outline]:!border-accent-500
+               focus-within:[&_.mat-mdc-form-field-outline]:!border-accent-700
+               [&_.mat-mdc-text-field-wrapper]:!bg-primary-950
+               [&_.mat-mdc-form-field-flex]:h-12
+               [&_.mdc-text-field--outlined]:h-12
+               [&_.mat-mdc-form-field-infix]:py-0
+               [&_.mat-mdc-select-trigger]:h-12
+               [&_.mat-mdc-select-trigger]:flex
+               [&_.mat-mdc-select-trigger]:items-center
+               focus-within:ring-2 focus-within:ring-primary-300 rounded-md">
         <mat-select placeholder="Usuário" [(value)]="selectedUser">
           <mat-option *ngFor="let user of users" [value]="user">
             {{ user.name }}
           </mat-option>
         </mat-select>
-      </mat-form-field>
+      </mat-form-field>-->
     </vex-header>
-  
-    <!--<div class="card mt-2 p-3">
-      <span class="font-bold" >{{selectedPipeline}}</span> <span class="text-[11px] ml-[10px]">{{board.children.length}} oportunidades | Total de P&S: R$ 340.000.000,00 | Total de MMR: R$ 0,00</span>
-    </div>-->
-    
   </div>
+
   <div
     @stagger
     [class.container]="isVerticalLayout$ | async"
     class="flex-1 min-h-0 overflow-hidden flex flex-col">
 
     <div class="p-6 overflow-x-auto flex-1 min-h-0 flex items-start gap-4">
+
+      <!-- Coluna / Stage -->
       <div
-      *ngFor="let stage of stages; trackBy: trackById"
-      @fadeInUp
-      class="rounded bg-app-bar dark:bg-base dark:border overflow-hidden h-full min-h-0 w-full max-w-2xs flex-none flex flex-col">
+        *ngFor="let stage of stages; trackBy: trackById"
+        @fadeInUp
+        class="rounded-lg overflow-hidden h-full min-h-0 w-full max-w-2xs flex-none flex flex-col
+               bg-white hover:border-primary-300 transition">
 
-      <div class="p-4 cursor-pointer flex-none">
-        <h2 class="subheading-2 font-medium m-0 select-none flex-none">
-          {{ stage.position }}. {{ stage.name }}
-        </h2>
-      </div>
-
-      <vex-scrollbar class="flex-auto h-full">
-        <div
-          (cdkDropListDropped)="onDealDrop($event, stage)"
-          [id]="'stage-' + stage.id"
-          [cdkDropListConnectedTo]="getConnectedStageIds()"
-          [cdkDropListData]="stage.deals"
-          cdkDropList
-          class="flex-auto min-h-[300px] px-2 pb-4"
-          id="{{ stage.id }}">
-
-          <div class="p-1 space-y-6">
-            <div *ngFor="let d of stage.deals; trackBy: trackById"
-                 cdkDrag
-                 [cdkDragData]="d">
-              <vex-scrumboard-card
-              class="cursor-pointer"
-              routerLink="/oportunidade"
-              [queryParams]="{ id: d.id }"
-              [title]="d.title"
-              origem="teste"
-              [responsavel]="d.owner_name ?? ''"
-              [telefone]=" d.primary_phone || d.person?.phones?.[0]?.phone || '—'"
-              [valor]="d.amount ?? ''"
-              [dataCriacao]="fmt(d.created_at)"
-              [ultimaAtualizacao]="fmt(d.last_contact_at)"
-              [avatarUrl]="d.owner_avatar"
-              cor="#fffec2"
-            />
-            </div>
-            
-          </div>
+        <!-- Cabeçalho da coluna -->
+        <div class="bg-primary-850 p-4 cursor-pointer flex-none bg-primary-50/60 border-b border-primary-200">
+          <h2 class="text-primary-400 subheading-2 font-semibold m-0 select-none text-accent-50">
+            {{ stage.name }}
+          </h2>
         </div>
-      </vex-scrollbar>
+
+        <vex-scrollbar class="bg-primary-850 flex-auto h-full">
+          <div
+            (cdkDropListDropped)="onDealDrop($event, stage)"
+            [id]="'stage-' + stage.id"
+            [cdkDropListConnectedTo]="getConnectedStageIds()"
+            [cdkDropListData]="stage.deals"
+            cdkDropList
+            class="bg-primary-850 flex-auto min-h-[300px] px-2 pb-4 bg-primary-50/30"
+            id="{{ stage.id }}">
+
+            <div class="p-1 space-y-6">
+              <div *ngFor="let d of stage.deals; trackBy: trackById"
+                   cdkDrag
+                   [cdkDragData]="d">
+                <vex-scrumboard-card
+                  (click)="editarDeals(d)"
+                  class="cursor-pointer hover:shadow-lg hover:border-accent-200 transition"
+                  [title]="d.title"
+                  origem="teste"
+                  [responsavel]="d.owner_name"
+                  [pessoa]="d.person?.name ?? ''"
+                  [telefone]=" d.primary_phone || d.person?.phones?.[0]?.phone || '—'"
+                  [valor]="'R$ ' + (d?.amount ?? '0,00')"
+                  [dataCriacao]="fmt1(d.created_at)"
+                  [ultimaAtualizacao]="fmt2(d.updated_at)"
+                  [avatarUrl]="d.owner_avatar"
+                  cor="#fffec2" />
+              </div>
+            </div>
+          </div>
+        </vex-scrollbar> 
+      </div>
+      <!-- /Coluna -->
     </div>
   </div>
-    <!--<div #addCardOriginRef class="bg-hover flex-none">
-        <ng-template #addCardTemplate let-close="close">
-          <div class="card px-4 py-6">
-            <form (ngSubmit)="createCard(list, close)" [formGroup]="addCardForm">
-              <mat-form-field subscriptSizing="dynamic">
-                <mat-label>Card Title</mat-label>
-                <input formControlName="title" matInput placeholder="Enter your title..." />
-                <button color="primary" mat-icon-button matIconSuffix type="submit">
-                  <mat-icon svgIcon="mat:add"></mat-icon>
-                </button>
-              </mat-form-field>
-            </form>
-          </div>
-        </ng-template>
-      </div>-->
 </div>

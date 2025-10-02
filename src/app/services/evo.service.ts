@@ -2,6 +2,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
+import { environment } from 'src/enviroments/enviroment';
 
 export type State = 'open'|'close'|'unknown';
 export interface StatusRaw { instance?: { state?: string }; state?: string; status?: string; connected?: boolean; }
@@ -34,7 +35,7 @@ export interface StatusAllResponse {
 
 @Injectable({ providedIn: 'root' })
 export class EvolutionService {
-  private base = 'http://localhost:8000/api'; 
+  private base = environment.apiUrl; 
 
   constructor(private http: HttpClient) {}
 
