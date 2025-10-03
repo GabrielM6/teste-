@@ -1,8 +1,8 @@
 <vex-header botao="Usuário" [func]="openAddUser"></vex-header>
 <div class="card p-6 relative hover:shadow-lg transition duration-200 ease-out-swift flex flex-col container grid grid-cols-2 gap-2 mb-2">
   <div class="grid grid-cols-1 gap-2">
-    <span class="text-[30px] text-primary-500">Dados da conta</span>
-    <span class="text-primary-50">Configure sua conta e gerencie usuários, equipes e grupos de equipe.</span>
+    <span class="text-[30px] text-primary-800">Dados da conta</span>
+    <span class="text-primary-500">Configure sua conta e gerencie usuários, equipes e grupos de equipe.</span>
   </div>
 </div>
 <div class="p-6 card container rounded-lg shadow flex flex-col gap-6">
@@ -12,8 +12,8 @@
   <div class="col-span-3">EQUIPE</div>
   <div class="col-span-3">NOME</div>
   <div class="col-span-2">E-MAIL</div>
-  <div class="col-span-1 text-right">ÚLTIMO LOGIN</div>  
-  <div class="col-span-1 text-right">AÇÕES</div>         
+  <div class="col-span-1 text-right">ÚLTIMO LOGIN</div>
+  <div class="col-span-1 text-right">AÇÕES</div>
 </div>
 
 <div *ngFor="let u of users" class="px-4 py-3 grid grid-cols-12 items-center border-b">
@@ -25,10 +25,10 @@
          [src]="u.avatar || u.avatar_url"
          referrerpolicy="no-referrer"
          class="w-7 h-7 rounded-full object-cover border" alt="avatar" />
-    <span class="text-sm truncate text-primary-50">{{ u.name }}</span>
+    <span class="text-sm truncate text-primary-500">{{ u.name }}</span>
   </div>
 
-  <div class="col-span-2 text-sm truncate text-primary-50" [matTooltip]="u.email">{{ u.email }}</div>
+  <div class="col-span-2 text-sm truncate text-primary-500" [matTooltip]="u.email">{{ u.email }}</div>
   <div class="col-span-1 text-right text-xs text-gray-600 whitespace-nowrap">
     {{ u.last_login || '—' }}
   </div>

@@ -1,14 +1,14 @@
-<vex-secondary-toolbar [current]="current" 
+<vex-secondary-toolbar [current]="current"
   class="h-16 bg-primary-50/40 border-b border-primary-200 shadow-sm">
-  
+
   <!-- Caixa de busca -->
-  <div class="search-box flex items-center px-3 py-1 rounded-md border border-primary-200 bg-white 
+  <div class="search-box flex items-center px-3 py-1 rounded-md border border-primary-200 bg-white
               focus-within:ring-2 focus-within:ring-accent-300 transition">
     <mat-icon class="mr-2 text-primary-600" svgIcon="mat:search"></mat-icon>
     <input
       type="text"
       matInput
-      class="outline-none text-primary-700 placeholder-accent-50"
+      class="outline-none text-primary-700 placeholder-primary-300"
       placeholder="Busca global"
       [(ngModel)]="searchText" />
   </div>
