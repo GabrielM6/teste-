@@ -57,7 +57,7 @@ export class WidgetQuickValueCenterComponent implements OnInit {
   @Input({ required: true }) oldValue!: number;
   @Input({ required: true }) tooltip!: string;
   @Input({}) posicao!: 'cima' | 'baixo';
-  
+
 
   @Input() helpText?: string;
   @Input() iconClass?: string;

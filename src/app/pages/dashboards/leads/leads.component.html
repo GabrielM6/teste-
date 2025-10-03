@@ -8,12 +8,12 @@
 <div class="card p-6 relative transition duration-200 ease-out-swift flex flex-col container grid grid-cols-2 gap-2 mb-2
             border hover:border-primary-300 hover:shadow-lg rounded-lg">
   <div class="grid grid-cols-1 gap-2">
-    <span class="text-[30px] text-primary-500">Leads</span>
-    <span class="text-primary-50">Gestão e acompanhamento de todos os leads</span>
+    <span class="text-[30px] text-primary-800">Leads</span>
+    <span class="text-primary-500">Gestão e acompanhamento de todos os leads</span>
   </div>
   <div class="justify-self-end self-start grid grid-cols-1 gap-2">
     <button color="accent" mat-flat-button (click)="reloadData()">Atualizar</button>
-    <label class="text-primary-50">
+    <label class="text-primary-500">
       <input type="checkbox" [(ngModel)]="autoRefresh" (ngModelChange)="toggleAutoRefresh()">
       Auto-refresh(60s)
     </label>
@@ -31,9 +31,9 @@
   </select>
 
   <div *ngIf="selectedPreset === 'custom'" class="flex items-center gap-2">
-    <label class="text-sm text-primary-50">De:</label>
+    <label class="text-sm text-primary-500">De:</label>
     <input type="date" class="border rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-primary-300" [(ngModel)]="customFrom" />
-    <label class="text-sm text-primary-50">Até:</label>
+    <label class="text-sm text-primary-500">Até:</label>
     <input type="date" class="border rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-primary-300" [(ngModel)]="customTo" />
     <button class="ml-2" mat-raised-button color="accent" (click)="applyCustomRange()">Aplicar</button>
   </div>

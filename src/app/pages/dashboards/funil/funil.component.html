@@ -1,69 +1,95 @@
-<div *ngIf="loading" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
-  <div class="w-10 h-10 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
+<!-- overlay de loading -->
+<div *ngIf="loading" class="fixed inset-0 flex items-center justify-center bg-black/40 z-50">
+  <div class="w-10 h-10 border-4 border-primary-200 border-t-primary-600 rounded-full animate-spin"></div>
 </div>
-  <vex-header botao="Funil" [func]="openModal"></vex-header>
-<div class="p-6">
 
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<vex-header botao="Funil" [func]="openModal"></vex-header>
+
+<div class="p-6">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
     <div
       *ngFor="let pipeline of pipelines"
-      class="bg-primary-800 rounded shadow p-4 flex flex-col"
-    >
-      <div class="flex justify-between items-center mb-2">
-        <h2 class="font-medium text-lg text-accent-50">{{ pipeline.name }}</h2>
-        <div class="flex gap-2">
-          <button class="text-green-600 hover:text-green-800">
+      class="group rounded-xl p-4 flex flex-col
+             bg-white/90 backdrop-blur
+             ring-1 ring-primary-200 shadow-sm hover:shadow-md transition">
+
+      <!-- header do card -->
+      <div class="flex justify-between items-center mb-3 pb-2 border-b border-primary-200">
+        <h2 class="font-semibold text-base text-primary-800">
+          {{ pipeline.name }}
+        </h2>
+
+        <div class="flex gap-1.5">
+          <button class="p-1.5 rounded-full text-slate-600 hover:text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-300" aria-label="Duplicar">
             <mat-icon svgIcon="mat:file_copy"></mat-icon>
           </button>
-          <button class="text-blue-600 hover:text-blue-800" (click)="editarPipeline(pipeline)">
+          <button class="p-1.5 rounded-full text-primary-700 hover:text-primary-900 hover:bg-primary-100 focus:outline-none focus:ring-2 focus:ring-primary-300" (click)="editarPipeline(pipeline)" aria-label="Editar">
             <mat-icon svgIcon="mat:edit"></mat-icon>
           </button>
-          <button class="text-red-600 hover:text-red-800" (click)="excluirPipeline(pipeline.id)">
+          <button class="p-1.5 rounded-full text-rose-600 hover:text-rose-800 hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-300" (click)="excluirPipeline(pipeline.id)" aria-label="Excluir">
             <mat-icon svgIcon="mat:delete"></mat-icon>
           </button>
         </div>
       </div>
 
+      <!-- input + botão nova etapa -->
       <div class="flex mb-3">
         <input
           type="text"
           placeholder="Nova etapa"
-          class="flex-1 border rounded-l px-2 py-1 text-sm" [(ngModel)]="pipeline.newStageName" 
+          class="flex-1 bg-white border border-primary-200 rounded-l-md px-3 py-2 text-sm text-primary-900 placeholder-primary-400
+                 focus:outline-none focus:ring-2 focus:ring-primary-300 focus:border-primary-400"
+          [(ngModel)]="pipeline.newStageName"
         />
-        <button class="bg-primary-600 text-white px-3 rounded-r flex items-center justify-center" (click)="addStage(pipeline)">
+        <button
+          class="bg-primary-700 hover:bg-primary-800 text-white px-3 rounded-r-md flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-primary-400"
+          (click)="addStage(pipeline)">
           <mat-icon svgIcon="mat:add"></mat-icon>
         </button>
       </div>
 
-       <span class="text-accent-50">Lista de etapas</span>
-      <div cdkDropList [cdkDropListData]="pipeline.stages"
-           (cdkDropListDropped)="drop($event, pipeline)"
-           class="flex-1 overflow-y-auto space-y-2 min-h-[20px]" cdkDragHandle>
+      <span class="text-primary-700/80 text-sm mb-2">Lista de etapas</span>
+
+      <!-- lista de etapas -->
+      <div
+        cdkDropList
+        [cdkDropListData]="pipeline.stages"
+        (cdkDropListDropped)="drop($event, pipeline)"
+        class="flex-1 overflow-y-auto space-y-2 min-h-[20px]"
+        cdkDragHandle>
+
         <div *ngFor="let stage of pipeline.stages"
-          cdkDrag
-          class="bg-gray-100 rounded p-2 flex justify-between items-center text-sm">
+             cdkDrag
+             class="bg-primary-50 border border-primary-200 rounded-md p-2 flex justify-between items-center text-sm
+                    hover:bg-primary-100/70 transition">
 
           <ng-template cdkDragPreview>
-            <div class="bg-gray-100 rounded p-2 shadow"
-                style="opacity:.6; border-radius:8px;">
+            <div class="bg-white border border-primary-300 rounded-md p-2 shadow-sm opacity-80">
               {{ stage.name }}
             </div>
           </ng-template>
 
           <ng-template cdkDragPlaceholder>
-            <div class="rounded border-2 border-dashed"
-            style="opacity:.35; height:40px;"></div>
+            <div class="rounded-md border-2 border-dashed border-primary-300/70 h-10 opacity-50"></div>
           </ng-template>
 
-          <span class="truncate"> {{ stage.name }}</span>
-          <div>
-            <button (click)="removeStage(pipeline, stage)"><mat-icon svgIcon="mat:delete"></mat-icon></button>
-            <button class="text-blue-600 hover:text-blue-800" (click)="editarStage(stage)">
+          <span class="truncate text-primary-800">{{ stage.name }}</span>
+
+          <div class="flex items-center gap-1">
+            <button class="p-1.5 rounded-full text-rose-600 hover:text-rose-800 hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-300"
+                    (click)="removeStage(pipeline, stage)" aria-label="Remover">
+              <mat-icon svgIcon="mat:delete"></mat-icon>
+            </button>
+            <button class="p-1.5 rounded-full text-primary-700 hover:text-primary-900 hover:bg-primary-100 focus:outline-none focus:ring-2 focus:ring-primary-300"
+                    (click)="editarStage(stage)" aria-label="Editar etapa">
               <mat-icon svgIcon="mat:edit"></mat-icon>
             </button>
           </div>
         </div>
+
       </div>
     </div>
+
   </div>
 </div>

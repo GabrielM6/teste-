@@ -7,12 +7,12 @@
 
 <div class="card p-6 relative hover:shadow-lg transition duration-200 ease-out-swift flex flex-col container grid grid-cols-2 gap-2 hover:border-primary-200 border border-transparent">
   <div class="grid grid-cols-1 gap-2">
-    <span class="text-[30px] text-primary-500">Analytics</span>
-    <span class="text-primary-50">Dashboard analítico com métricas de performance da IA</span>
+    <span class="text-[30px] text-primary-800 font-semibold">Dashboard</span>
+    <span class="text-primary-500">Dashboard analítico com métricas de performance da IA</span>
   </div>
   <div class="justify-self-end self-start grid grid-cols-1 gap-2 ">
     <button color="accent" mat-flat-button (click)="reloadData()">Atualizar</button>
-    <label  class="text-primary-50">
+    <label  class="text-primary-500">
       <input type="checkbox" [(ngModel)]="autoRefresh" (ngModelChange)="toggleAutoRefresh()">
       Auto-refresh(60s)
     </label>
@@ -42,7 +42,7 @@
 </div>
 
 
-<span class="container p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-[23px] text-primary-100">Volume</span>
+<span class="container p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-[23px] text-primary-100"></span>
 
 <div class="container p-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
 
@@ -79,53 +79,53 @@
     posicao="baixo"
     [value]="currentReunioesAgendadas">
   </vex-widget-quick-value-center>
-  </div>
-  <span class="container p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-[23px] text-primary-100">Conversão</span>
-
-  <div class="container p-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-
-
-  <vex-widget-quick-value-center
-      [change]="currentAgendamentoPorLead"
-      icon="mat:radar"
-      iconClass="text-accent-600"
-      label="% de Agendamento por Lead"
-      unit="percent"
-      [oldValue]="previousAgendamentoPorLead"
-      tooltip="Agendamentos dividido por leads"
-      posicao="baixo"
-      [value]="currentAgendamentoPorLead">
-  </vex-widget-quick-value-center>
-    <vex-widget-quick-value-center
-      [change]="variacaoShowRate"
-      icon="mat:percent"
-      iconClass="text-accent-600"
-      label="% Show Rate"
-      unit="percent"
-      [oldValue]="previousShowRate"
-      tooltip="Reuniões realizadas dividido por agendamentos"
-      posicao="baixo"
-      [value]="currentShowRate">
-    </vex-widget-quick-value-center>
-    <vex-widget-quick-value-center
-      [change]="metricsData?.percentualConversaoFinal?.change ?? '0'"
-      icon="mat:group"
-      iconClass="text-accent-600"
-      label="% de Conversão Final"
-      unit="percent"
-      [oldValue]="metricsData?.percentualConversaoFinal?.previous ?? '0'"
-      tooltip="Clientes fechados divididos por leads"
-      posicao="baixo"
-      [value]="metricsData?.percentualConversaoFinal?.current ?? '0'">
-    </vex-widget-quick-value-center>
-    
-  </div>
-
-  <span class="container p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-[23px] text-primary-100">Velocidade e qualidade</span>
+</div>
+<span class="container p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-[23px] text-primary-100"></span>
 
 <div class="container p-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
 
-    <vex-widget-quick-value-center
+
+  <vex-widget-quick-value-center
+    [change]="currentAgendamentoPorLead"
+    icon="mat:radar"
+    iconClass="text-accent-600"
+    label="% de Agendamento por Lead"
+    unit="percent"
+    [oldValue]="previousAgendamentoPorLead"
+    tooltip="Agendamentos dividido por leads"
+    posicao="baixo"
+    [value]="currentAgendamentoPorLead">
+  </vex-widget-quick-value-center>
+  <vex-widget-quick-value-center
+    [change]="variacaoShowRate"
+    icon="mat:percent"
+    iconClass="text-accent-600"
+    label="% Show Rate"
+    unit="percent"
+    [oldValue]="previousShowRate"
+    tooltip="Reuniões realizadas dividido por agendamentos"
+    posicao="baixo"
+    [value]="currentShowRate">
+  </vex-widget-quick-value-center>
+  <vex-widget-quick-value-center
+    [change]="metricsData?.percentualConversaoFinal?.change ?? '0'"
+    icon="mat:group"
+    iconClass="text-accent-600"
+    label="% de Conversão Final"
+    unit="percent"
+    [oldValue]="metricsData?.percentualConversaoFinal?.previous ?? '0'"
+    tooltip="Clientes fechados divididos por leads"
+    posicao="baixo"
+    [value]="metricsData?.percentualConversaoFinal?.current ?? '0'">
+  </vex-widget-quick-value-center>
+
+</div>
+
+<span class="container p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-[23px] text-primary-100"></span>
+
+<div class="container p-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+
+  <vex-widget-quick-value-center
     [change]="variacaoTempoMedopResposta"
     icon="mat:access_time"
     iconClass="text-primary-600"
@@ -135,7 +135,7 @@
     tooltip="Quanto tempo leva para responder o lead"
     posicao="cima"
     [value]="currentTempoMedioResposta"></vex-widget-quick-value-center>
-    <vex-widget-quick-value-center
+  <vex-widget-quick-value-center
     [change]="metricsData?.tempoMedioFechamento?.change ?? '-'"
     icon="mat:timer"
     iconClass="text-primary-600"
@@ -145,7 +145,7 @@
     tooltip="Lead até fechamento do negócio"
     posicao="cima"
     [value]="metricsData?.tempoMedioFechamento?.current ?? '-'"></vex-widget-quick-value-center>
-    <vex-widget-quick-value-center
+  <vex-widget-quick-value-center
     [change]="variacaoLeadsPerdidos"
     icon="mat:trending_down"
     iconClass="text-red-600"
@@ -157,5 +157,4 @@
     [value]="currentLeadsPerdidos"></vex-widget-quick-value-center>
 
 </div>
-
 
