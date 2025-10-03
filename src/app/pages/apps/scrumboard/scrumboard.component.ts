@@ -343,51 +343,66 @@ export class ScrumboardComponent implements OnInit {
   }
 
   getpipelinesList() {
-    this.loading = true
+    this.loading = true;
     this.api.listPipelines().subscribe(res => {
       this.pipelines = res.results ?? res;
 
-    if (this.pipelines.length) {
-      this.selectedPipelineId = this.pipelines[0].id;
-      this.onPipelineChange(this.selectedPipelineId); 
+      if (!this.pipelines.length) {
+        this.selectedPipelineId = null;
+        this.clearLastPipelineId();
+        this.stages = [];
+        this.loading = false;
+        return;
+      }
+
+      // 👇 tenta restaurar o último escolhido
+      const savedId = this.loadLastPipelineId();
+      if (savedId && this.pipelines.some(p => p.id === savedId)) {
+        this.selectedPipelineId = savedId;
+      } else {
+        // 👇 fallback padrão (como já fazia)
+        this.selectedPipelineId = this.pipelines[0].id;
+        this.saveLastPipelineId(this.selectedPipelineId);
+      }
+
+      this.onPipelineChange(this.selectedPipelineId);
+    });
+
+  }
+
+  onPipelineChange(id: number | null) {
+    this.loading = true
+    if (id == null) {
+      this.stages = [];
+      return;
     }
-
-    
-  });
-}
-
-onPipelineChange(id: number | null) {
-  this.loading = true
-  if (id == null) {
-    this.stages = [];
-    return;
+    this.saveLastPipelineId(id);
+    this.getStages(id);
+    this.loadDeals(id);
   }
-  this.getStages(id);
-  this.loadDeals(id);
-}
 
-getStages(pipelineId: number) {
-  this.api.listStages(pipelineId).subscribe(res => {
-    this.stages = (res.results ?? res).map((s: any) => ({ ...s, deals: [] }));
-    this.buildColumns()
-    this.loading = false
-  });
-}
-
-loadDeals(pipelineId?: number) {
-  const params = pipelineId ? { pipeline_id: pipelineId } : undefined;
-  this.api.listDeals(params).subscribe(res => {
-    this.deals = res.results ?? res;
-    this.buildColumns();
-  });
-}
-
-onDealDrop(event: CdkDragDrop<any[]>, stage: { id:number; deals:any[] }) {
-  if (event.previousContainer === event.container) {
-    // reordenação dentro da mesma coluna (se quiser persistir uma "ordem", precisaria ter campo position na Deal)
-    moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
-    return;
+  getStages(pipelineId: number) {
+    this.api.listStages(pipelineId).subscribe(res => {
+      this.stages = (res.results ?? res).map((s: any) => ({ ...s, deals: [] }));
+      this.buildColumns()
+      this.loading = false
+    });
   }
+
+  loadDeals(pipelineId?: number) {
+    const params = pipelineId ? { pipeline_id: pipelineId } : undefined;
+    this.api.listDeals(params).subscribe(res => {
+      this.deals = res.results ?? res;
+      this.buildColumns();
+    });
+  }
+
+  onDealDrop(event: CdkDragDrop<any[]>, stage: { id:number; deals:any[] }) {
+    if (event.previousContainer === event.container) {
+      // reordenação dentro da mesma coluna (se quiser persistir uma "ordem", precisaria ter campo position na Deal)
+      moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
+      return;
+    }
 
   // move visualmente
   transferArrayItem(
@@ -424,23 +439,41 @@ onDealDrop(event: CdkDragDrop<any[]>, stage: { id:number; deals:any[] }) {
   });
 }
 
-getStageDeals(stageId: number) {
-  return this.deals.filter(d => d.stage === stageId);
-}
+  getStageDeals(stageId: number) {
+    return this.deals.filter(d => d.stage === stageId);
+  }
 
-getConnectedStageIds() {
-  return this.stages.map(s => 'stage-' + s.id);
-}
+  getConnectedStageIds() {
+    return this.stages.map(s => 'stage-' + s.id);
+  }
 
-funcAbrir = () => this.abrirModal(this.selectedPipelineId ?? null);
+  funcAbrir = () => this.abrirModal(this.selectedPipelineId ?? null);
 
-editarDeals(deal: any){
-  const dialogRef = this.dialog.open(CriarOportunidadeComponent,{width: "500px", data: {deal}})
+  editarDeals(deal: any){
+    const dialogRef = this.dialog.open(CriarOportunidadeComponent,{width: "500px", data: {deal}})
 
-  dialogRef.afterClosed().subscribe(result => {
-      if (result) {
-        this.getDealsList()
-        };
-      })
+    dialogRef.afterClosed().subscribe(result => {
+        if (result) {
+          this.getDealsList()
+          };
+        })
     }
+  
+  private readonly LAST_PIPELINE_KEY = 'lastPipelineId';
+
+  private loadLastPipelineId(): number | null {
+    const v = localStorage.getItem(this.LAST_PIPELINE_KEY);
+    const n = v !== null ? Number(v) : NaN;
+    return Number.isFinite(n) ? n : null;
+  }
+
+  private saveLastPipelineId(id: number): void {
+    localStorage.setItem(this.LAST_PIPELINE_KEY, String(id));
+  }
+
+  private clearLastPipelineId(): void {
+    localStorage.removeItem(this.LAST_PIPELINE_KEY);
+  }
+
+
 }

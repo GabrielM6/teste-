@@ -17,6 +17,7 @@ import { NgClass, NgIf } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { TooltipComponent } from '../tooltip/tooltip.component';
 import { trigger, state, style, transition, animate } from '@angular/animations';
+import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'vex-widget-quick-value-center',
@@ -46,7 +47,7 @@ import { trigger, state, style, transition, animate } from '@angular/animations'
     MatButtonModule,
     MatTooltipModule,
     MatBottomSheetModule, MatCardModule,
-    TooltipComponent
+    TooltipComponent, DecimalPipe
   ]
 })
 export class WidgetQuickValueCenterComponent implements OnInit {

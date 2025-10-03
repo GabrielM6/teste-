@@ -7,7 +7,7 @@ import {
   SimpleChanges,
   ViewChild
 } from '@angular/core';
-import { NgClass, NgFor, NgIf } from '@angular/common';
+import { CommonModule, NgClass, NgFor, NgIf } from '@angular/common';
 
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
@@ -40,7 +40,7 @@ type FilterState = { nome: string; telefone: string };
     MatTooltipModule,
     MatPaginatorModule,
     MatFormFieldModule,
-    MatInputModule
+    MatInputModule, CommonModule
   ]
 })
 export class WidgetTableComponent<T extends Lead>
@@ -103,4 +103,5 @@ export class WidgetTableComponent<T extends Lead>
     // MatTableDataSource.filter é string — use JSON para “forçar” mudança a cada digitação
     this.dataSource.filter = JSON.stringify(this.filterState);
   }
+
 }

@@ -3,8 +3,8 @@
     <div class="filters grid sm:grid-cols-2 gap-2 below-sm:grid-cols-1">
       <mat-form-field appearance="outline" class="
       [&_.mat-mdc-text-field-wrapper]:!bg-gray-200
-      [&_input.mat-mdc-input-element]:!text-primary-100
-      [&_input.mat-mdc-input-element::placeholder]:!text-primary-50
+      [&_input.mat-mdc-input-element]:!text-primary-500
+      [&_input.mat-mdc-input-element::placeholder]:!text-primary-500
       [&_.mdc-notched-outline__leading]:!border-primary-200
       [&_.mdc-notched-outline__notch]:!border-primary-200
       [&_.mdc-notched-outline__trailing]:!border-primary-200">
@@ -14,8 +14,8 @@
 
       <mat-form-field appearance="outline" class="
       [&_.mat-mdc-text-field-wrapper]:!bg-gray-200
-      [&_input.mat-mdc-input-element]:!text-primary-100
-      [&_input.mat-mdc-input-element::placeholder]:!text-primary-50
+      [&_input.mat-mdc-input-element]:!text-primary-500
+      [&_input.mat-mdc-input-element::placeholder]:!text-primary-500
       [&_.mdc-notched-outline__leading]:!border-primary-200
       [&_.mdc-notched-outline__notch]:!border-primary-200
       [&_.mdc-notched-outline__trailing]:!border-primary-200">
@@ -39,7 +39,27 @@
             {{ column.label }}
           </th>
           <td *matCellDef="let row" [ngClass]="column.cssClasses" mat-cell>
-            {{ row[column.property] }}
+            <!-- Caso seja status_qualificacao, mostrar só o último -->
+            <ng-container *ngIf="column.property === 'status_qualificacao'">
+              {{ row.status_qualificacao?.[row.status_qualificacao.length - 1] | uppercase }}
+            </ng-container>
+
+            <!-- Caso seja follow_up, mostrar só o último -->
+            <ng-container *ngIf="column.property === 'follow_up'">
+              {{ row.follow_up?.[row.follow_up.length - 1] }}
+            </ng-container>
+
+            <!-- Caso seja status normal -->
+            <ng-container *ngIf="column.property === 'status'">
+              {{ row.status | uppercase }}
+            </ng-container>
+
+            <!-- Outros campos normais -->
+            <ng-container *ngIf="column.property !== 'status' 
+                                && column.property !== 'status_qualificacao' 
+                                && column.property !== 'follow_up'">
+              {{ row[column.property] }}
+            </ng-container>
           </td>
         </ng-container>
         <ng-container
@@ -49,7 +69,7 @@
             {{ column.label }}
           </th>
           <td *matCellDef="let row" [ngClass]="column.cssClasses" mat-cell>
-            <button color="primary" mat-flat-button (click)="column.action?.(row)">Pipe</button>
+            <button color="primary" mat-flat-button (click)="column.action?.(row)">CRM</button>
           </td>
         </ng-container>
 

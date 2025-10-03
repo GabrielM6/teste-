@@ -96,13 +96,13 @@ export class LeadsComponent {
   loading = false;
 
   presets: { label: string; value: PresetType }[] = [
-    { label: 'Última 1h', value: 'last1h' },
-    { label: 'Últimas 3h', value: 'last3h' },
-    { label: 'Últimas 6h', value: 'last6h' },
-    { label: 'Últimas 12h', value: 'last12h' },
+    //{ label: 'Última 1h', value: 'last1h' },
+    //{label: 'Últimas 3h', value: 'last3h' },
+    //{ label: 'Últimas 6h', value: 'last6h' },
+    //{ label: 'Últimas 12h', value: 'last12h' },
     { label: 'Hoje', value: 'today' },
-    { label: 'Ontem', value: 'yesterday' },
-    { label: 'Últimos 7 dias', value: 'last7d' },
+    //{ label: 'Ontem', value: 'yesterday' },
+    //{ label: 'Últimos 7 dias', value: 'last7d' },
     { label: 'Total', value: 'total' },
     { label: 'Personalizado', value: 'custom' },
   ];

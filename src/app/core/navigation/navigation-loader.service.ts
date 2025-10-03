@@ -29,7 +29,7 @@ export class NavigationLoaderService {
           },
           {
             type: 'link',
-            label: 'Leads',
+            label: 'Status',
             route: '/leads',
             icon: 'mat:person_outline',
             routerLinkActiveOptions: { exact: true }
