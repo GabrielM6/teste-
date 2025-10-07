@@ -8,12 +8,14 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { RouterModule } from '@angular/router';
 import { MatSelectModule } from '@angular/material/select';
 import { ContaService } from 'src/app/services/conta.service';
 import { finalize } from 'rxjs/operators';
+import { ClipboardModule } from '@angular/cdk/clipboard';
+
 
 
 
@@ -29,7 +31,7 @@ import { finalize } from 'rxjs/operators';
     MatTooltipModule,
     MatIconModule,
     MatCheckboxModule,
-    StatusInstanceComponent, RouterModule, MatSelectModule],
+    StatusInstanceComponent, RouterModule, MatSelectModule, ClipboardModule],
   templateUrl: './config-conta.component.html',
   styleUrl: './config-conta.component.scss'
 })
@@ -86,6 +88,14 @@ export class ConfigContaComponent {
         error: () => this.toast('Erro ao atualizar conta.'),
     });
       
+  }
+
+  onCopied(ok: boolean, label: string) {
+    this.snackBar.open(
+      ok ? `${label} copiado!` : `Não foi possível copiar`,
+      'OK',
+      { duration: 2000 }
+    );
   }
 
 }

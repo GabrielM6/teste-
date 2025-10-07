@@ -10,6 +10,12 @@ import { StageService, Stage } from 'src/app/services/stage.service';
 import { DragDropModule, CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { FormsModule } from '@angular/forms';
 import { StageFormComponent } from '../components/stage-form/stage-form.component';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { ClipboardModule } from '@angular/cdk/clipboard';
+import { finalize } from 'rxjs';
+import { DisableValidationComponent } from '../components/disable-validation/disable-validation.component';
+
 
 interface PipelineVM {
   id: number;
@@ -21,7 +27,7 @@ interface PipelineVM {
 @Component({
   selector: 'app-funnels',
   standalone: true,
-  imports: [CommonModule, MatIconModule, HeaderComponent, MatDialogModule, FormsModule, DragDropModule],
+  imports: [CommonModule, MatIconModule, HeaderComponent, MatDialogModule, FormsModule, DragDropModule, MatTooltipModule, ClipboardModule, MatSnackBarModule],
   templateUrl: './funil.component.html'
 })
 export class FunilComponent {   
@@ -29,7 +35,7 @@ export class FunilComponent {
   loading = false;
   
 
-  constructor(private dialog: MatDialog, private pipelineService: PipelineService, private stageService: StageService) {}
+  constructor(private dialog: MatDialog, private pipelineService: PipelineService, private stageService: StageService, private snack: MatSnackBar) {}
   
     openModal = () => {
       const dialogRef = this.dialog.open(FunilFormComponent, {
@@ -54,15 +60,18 @@ export class FunilComponent {
 
   loadPipelines(): void {
     this.loading = true
-  this.pipelineService.getPipelines(false).subscribe({
-    next: (data) => {
-      this.pipelines = (data || []).map((p: any) => ({
-        id: p.id,
-        name: p.name,
-        stages: [],
-        newStageName: ''
-      }),
-    );
+    this.pipelineService.getPipelines(false).subscribe({
+      next: (data) => {
+        this.pipelines = (data || []).map((p: any) => ({
+          id: p.id,
+          name: p.name,
+          stages: [],
+          newStageName: '',
+          type: p.type,                 // ✅ preserve
+          description: p.description,   // ✅ preserve
+          visibility: p.visibility,
+        }),
+      );
 
       this.pipelines.forEach((p) => {
         this.stageService.getByPipeline(p.id).subscribe({
@@ -76,6 +85,12 @@ export class FunilComponent {
   });
 }
 
+  refreshStages(p: PipelineVM) {
+    this.stageService.getByPipeline(p.id)
+      .pipe(finalize(() => this.loading = false))
+      .subscribe(st => p.stages = st ?? []);
+  }
+
   editarPipeline(pipeline: any) {
     const dialogRef = this.dialog.open(FunilFormComponent, {
       width: '500px',
@@ -84,19 +99,32 @@ export class FunilComponent {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        this.pipelineService.updatePipeline(pipeline.id, result).subscribe(() => {
-          this.carregarPipelines(); 
-        });
+        this.loadPipelines()
       }
+      
     });
   }
 
-  excluirPipeline(pipelineId: number) {
-    if (confirm('Tem certeza que deseja excluir este pipeline?')) {
-      this.pipelineService.deletePipeline(pipelineId).subscribe(() => {
-        this.carregarPipelines(); 
-      });
+  excluirPipeline(pipelineId: number, pipelineName: string) {
+    const ref = this.dialog.open(DisableValidationComponent, {
+      data: {
+      title: 'Excluir funil',
+      message: `Tem certeza que deseja excluir o funil "${pipelineName}"? Esta ação não pode ser desfeita.`,
+      confirmText: 'Excluir',
+      cancelText: 'Cancelar',
+      icon: 'delete',
+      color: 'warn'
     }
+    })
+
+    ref.afterClosed().subscribe(ok => {
+      if(!ok) return
+      this.loading = true
+      this.pipelineService.deletePipeline(pipelineId).subscribe(() => {
+        this.loadPipelines()
+      });
+    
+    })
   }
 
   carregarPipelines() {    
@@ -106,14 +134,15 @@ export class FunilComponent {
   }
 
   addStage(p: PipelineVM) {
-  const name = (p.newStageName || '').trim();
-  if (!name) return;
+    this.loading = true
+    const name = (p.newStageName || '').trim();
+    if (!name) return;
 
-  this.stageService.create(p.id, { name }).subscribe(s => {
-    p.stages = p.stages ?? [];
-    p.stages.push(s); 
-    p.newStageName = '';
-  });
+    this.stageService.create(p.id, { name }).pipe(finalize(() => this.loading = false)).subscribe(s => {
+      p.stages = p.stages ?? [];
+      p.stages.push(s); 
+      p.newStageName = '';
+    });
 }
 
   drop(event: CdkDragDrop<Stage[]>, p: PipelineVM) {
@@ -125,7 +154,7 @@ export class FunilComponent {
     });
   }
 
-  editarStage(stage: any) {
+  editarStage(p: PipelineVM, stage: any) {
     const dialogRef = this.dialog.open(StageFormComponent, {
       width: '500px',
       data: { stage } 
@@ -133,17 +162,43 @@ export class FunilComponent {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
+        this.loading = true
         this.stageService.update(stage.id, result).subscribe(() => {
-          this.loadPipelines(); 
+          this.refreshStages(p)
+          this.snack.open('Etapa atualizada!','OK', { duration: 2000 });
         });
       }
     });
   }
 
-  removeStage(p: PipelineVM, stage: Stage) {
-    this.stageService.delete(stage.id).subscribe(() => {
-      p.stages = p.stages.filter(s => s.id !== stage.id);
-    });
+  removeStage(p: PipelineVM, stage: Stage, stageName: string) {
+    const ref = this.dialog.open(DisableValidationComponent, {
+      data: {
+      title: 'Excluir etapa',
+      message: `Tem certeza que deseja excluir a etapa "${stageName}"? Esta ação não pode ser desfeita.`,
+      confirmText: 'Excluir',
+      cancelText: 'Cancelar',
+      icon: 'delete',
+      color: 'warn'
+    }
+    })
+
+    ref.afterClosed().subscribe(ok => {
+      if(!ok) return
+      this.loading = true
+      this.stageService.delete(stage.id).pipe(finalize(() => this.loading = false)).subscribe(() => {
+        p.stages = p.stages.filter(s => s.id !== stage.id);
+      });
+    
+    })
+  }
+
+  onCopied(ok: boolean, label: string) {
+    this.snack.open(
+      ok ? `${label} copiado!` : `Não foi possível copiar`,
+      'OK',
+      { duration: 2000 }
+    );
   }
 
 

@@ -6,6 +6,21 @@
 <mat-dialog-content>
   <form [formGroup]="form" class="grid grid-cols-2 gap-4">
 
+    <mat-form-field appearance="outline" *ngIf="this.data?.deal?.id">
+    <mat-label>Id</mat-label>
+    <input matInput formControlName="id" />
+    <button type="button"
+        mat-icon-button
+        matSuffix
+        [disabled]="!form.get('id')?.value"
+        [cdkCopyToClipboard]="form.get('id')?.value"
+        (cdkCopyToClipboardCopied)="onCopied($event, 'ID da conta')"
+        matTooltip="Copiar"
+        aria-label="Copiar ID da conta">
+        <mat-icon svgIcon="mat:content_copy"></mat-icon>
+    </button>
+  </mat-form-field>
+
     <mat-form-field appearance="outline">
       <mat-label>Título</mat-label>
       <input matInput formControlName="title" />

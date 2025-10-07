@@ -136,15 +136,15 @@
     posicao="cima"
     [value]="currentTempoMedioResposta"></vex-widget-quick-value-center>
   <vex-widget-quick-value-center
-    [change]="metricsData?.tempoMedioFechamento?.change ?? '-'"
+    [change]="metricsData?.tempoMedioFechamento?.change ?? '0'"
     icon="mat:timer"
     iconClass="text-primary-600"
     label="Tempo Médio de Fechamento (dias)"
     unit="minutos"
-    [oldValue]="metricsData?.tempoMedioFechamento?.previous ?? '-'"
+    [oldValue]="metricsData?.tempoMedioFechamento?.previous ?? '0'"
     tooltip="Lead até fechamento do negócio"
     posicao="cima"
-    [value]="metricsData?.tempoMedioFechamento?.current ?? '-'"></vex-widget-quick-value-center>
+    [value]="metricsData?.tempoMedioFechamento?.current ?? '0'"></vex-widget-quick-value-center>
   <vex-widget-quick-value-center
     [change]="variacaoLeadsPerdidos"
     icon="mat:trending_down"

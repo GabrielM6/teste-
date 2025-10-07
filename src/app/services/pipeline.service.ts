@@ -7,7 +7,8 @@ import { environment } from 'src/enviroments/enviroment';
   providedIn: 'root'
 })
 export class PipelineService {
-  private apiUrl = `${environment.apiUrl}/pipelines/`;
+  private crm = environment.crm
+  private apiUrl = `${environment.apiUrl}/${this.crm}/pipelines/`;
 
   constructor(private http: HttpClient) {}
 

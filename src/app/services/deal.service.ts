@@ -33,6 +33,7 @@ export interface DealPayload {
 @Injectable({ providedIn: 'root' })
 export class DealService {
   private base = environment.apiUrl;
+  private crm = environment.crm
 
   constructor(private http: HttpClient) {}
 
@@ -40,24 +41,24 @@ export class DealService {
   listDeals(filters?: { owner_id?: number; pipeline_id?: number; stage_id?: number; q?: string; page?: number }): Observable<any> {
     let params = new HttpParams();
     if (filters) Object.entries(filters).forEach(([k, v]) => { if (v !== undefined && v !== null) params = params.set(k, String(v)); });
-    return this.http.get(`${this.base}/deals/`, { params });
+    return this.http.get(`${this.base}/${this.crm}/deals/`, { params });
   }
-  getDeal(id: number): Observable<any> { return this.http.get(`${this.base}/deals/${id}/`); }
-  createDeal(payload: DealPayload): Observable<any> { return this.http.post(`${this.base}/deals/`, payload); }
-  updateDeal(id: number, payload: DealPayload): Observable<any> { return this.http.put(`${this.base}/deals/${id}/`, payload); }
-  patchDeal(id: number, payload: Partial<DealPayload>): Observable<any> { return this.http.patch(`${this.base}/deals/${id}/`, payload); }
-  deleteDeal(id: number): Observable<any> { return this.http.delete(`${this.base}/deals/${id}/`); }
+  getDeal(id: number): Observable<any> { return this.http.get(`${this.base}/${this.crm}/deals/${id}/`); }
+  createDeal(payload: DealPayload): Observable<any> { return this.http.post(`${this.base}/${this.crm}/deals/`, payload); }
+  updateDeal(id: number, payload: DealPayload): Observable<any> { return this.http.put(`${this.base}/${this.crm}/deals/${id}/`, payload); }
+  patchDeal(id: number, payload: Partial<DealPayload>): Observable<any> { return this.http.patch(`${this.base}/${this.crm}/deals/${id}/`, payload); }
+  deleteDeal(id: number): Observable<any> { return this.http.delete(`${this.base}/${this.crm}/deals/${id}/`); }
 
   // Auxiliares para selects
-  listUsers(): Observable<any> { return this.http.get(`${this.base}/users/`); }
-  listPipelines(): Observable<any> { return this.http.get(`${this.base}/pipelines/`); }
+  listUsers(): Observable<any> { return this.http.get(`${this.base}/${this.crm}/users/`); }
+  listPipelines(): Observable<any> { return this.http.get(`${this.base}/${this.crm}/pipelines/`); }
   listStages(pipeline_id?: number): Observable<any> {
     let params = new HttpParams();
     if (pipeline_id) params = params.set('pipeline_id', String(pipeline_id));
-    return this.http.get(`${this.base}/stages/`, { params });
+    return this.http.get(`${this.base}/${this.crm}/stages/`, { params });
   }
   moveDeal(id: number, stage_id: number) {
-    return this.http.patch(`${this.base}/deals/${id}/move/`, { stage_id });
+    return this.http.patch(`${this.base}/${this.crm}/deals/${id}/move/`, { stage_id });
 }
 }
 

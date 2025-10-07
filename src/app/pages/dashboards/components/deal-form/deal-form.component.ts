@@ -3,13 +3,16 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { DealService, DealPayload } from 'src/app/services/deal.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { ClipboardModule } from '@angular/cdk/clipboard';
 
 @Component({
   selector: 'app-deal-form',
   templateUrl: './deal-form.component.html',
   styleUrls: ['./deal-form.component.scss'],
   standalone: true,
-  imports:[CommonModule, FormsModule, ReactiveFormsModule],
+  imports:[CommonModule, FormsModule, ReactiveFormsModule, MatIconModule, ClipboardModule],
 })
 export class DealFormComponent implements OnInit {
   @Input() visible = false;                   // ← precisa existir
@@ -23,7 +26,7 @@ export class DealFormComponent implements OnInit {
   loading = false;
   editingId?: number
 
-  constructor(private fb: FormBuilder, private api: DealService) {}
+  constructor(private fb: FormBuilder, private api: DealService, private snackBar: MatSnackBar,) {}
 
   ngOnInit(): void {
     this.form = this.fb.group({
@@ -51,6 +54,7 @@ export class DealFormComponent implements OnInit {
     if (this.editingId) {
       this.api.getDeal(this.editingId).subscribe(deal => {
         this.form.patchValue({
+          id: [{value: deal.id, disabled: true }],
           title: deal.title,
           pipeline_id: deal.pipeline,
           stage_id: deal.stage,
@@ -111,5 +115,13 @@ export class DealFormComponent implements OnInit {
       next: () => this.loading = false,
       error: () => this.loading = false,
     });
+  }
+
+  onCopied(ok: boolean, label: string) {
+    this.snackBar.open(
+      ok ? `${label} copiado!` : `Não foi possível copiar`,
+      'OK',
+      { duration: 2000 }
+    );
   }
 }

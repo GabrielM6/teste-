@@ -306,12 +306,34 @@ export class ScrumboardComponent implements OnInit {
   }
   abrirModal(pipelineId: number | null) {
     const id = pipelineId ?? this.pipelines[0]?.id;
-    if(id == null) return
-    this.dialog.open(CriarOportunidadeComponent, {
+    if (id == null) return;
+
+    const dialogRef = this.dialog.open(CriarOportunidadeComponent, {
       width: '800px',
       disableClose: true,
-      data: {pipelineId}
+      data: { pipelineId}
     });
+
+    dialogRef.afterClosed().subscribe(result => {
+      // result vem do dialog: this.dialogRef.close({ saved: true, deal })
+      if (result?.saved) {
+        // opção simples: busca no backend e reconstrói as colunas
+        this.loadDeals(this.selectedPipelineId || undefined);
+
+        // ---- OPCIONAL: inserir otimista sem bater no backend ----
+        // const newDeal = result.deal;
+        // const dealPipelineId = newDeal?.pipeline?.id ?? newDeal?.pipeline;
+        // if (dealPipelineId === this.selectedPipelineId) {
+        //   this.deals = [newDeal, ...this.deals];
+        //   this.buildColumns();
+        // } else {
+        //   // Se o usuário criou em outro funil, você pode trocar pra ele:
+        //   // this.selectedPipelineId = dealPipelineId;
+        //   // this.onPipelineChange(dealPipelineId);
+        // }
+      }
+  });
+
 
   }
 
@@ -453,8 +475,8 @@ export class ScrumboardComponent implements OnInit {
     const dialogRef = this.dialog.open(CriarOportunidadeComponent,{width: "500px", data: {deal}})
 
     dialogRef.afterClosed().subscribe(result => {
-        if (result) {
-          this.getDealsList()
+        if (result?.saved) {
+          this.loadDeals(this.selectedPipelineId || undefined);
           };
         })
     }

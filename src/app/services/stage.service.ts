@@ -16,23 +16,24 @@ export interface Stage {
 
 @Injectable({ providedIn: 'root' })
 export class StageService {
-  private base = environment.apiUrl; 
+  private base = environment.apiUrl;
+  private crm = environment.crm
 
   constructor(private http: HttpClient) {}
 
   getByPipeline(pipelineId: number) {
-    return this.http.get<Stage[]>(`${this.base}/stages/?pipeline_id=${pipelineId}`);
+    return this.http.get<Stage[]>(`${this.base}/${this.crm}/stages/?pipeline_id=${pipelineId}`);
   }
   create(pipelineId: number, dto: { name: string; description?: string; color?: string }) {
-    return this.http.post<Stage>(`${this.base}/stages/`, { pipeline_id: pipelineId, ...dto });
+    return this.http.post<Stage>(`${this.base}/${this.crm}/stages/`, { pipeline_id: pipelineId, ...dto });
   }
   update(id: number, dto: Partial<Stage>) {
-    return this.http.patch<Stage>(`${this.base}/stages/`, { id, ...dto });
+    return this.http.patch<Stage>(`${this.base}/${this.crm}/stages/`, { id, ...dto });
   }
   delete(id: number) {
-    return this.http.delete<void>(`${this.base}/stages/`, { body: { id } });
+    return this.http.delete<void>(`${this.base}/${this.crm}/stages/`, { body: { id } });
   }
   reorder(pipelineId: number, orderedIds: number[]) {
-    return this.http.patch(`${this.base}/pipelines/${pipelineId}/stages/reorder/`, { ordered_ids: orderedIds });
+    return this.http.patch(`${this.base}/${this.crm}/pipelines/${pipelineId}/stages/reorder/`, { ordered_ids: orderedIds });
   }
 }

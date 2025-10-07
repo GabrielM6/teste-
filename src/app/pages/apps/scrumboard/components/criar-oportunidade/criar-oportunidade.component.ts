@@ -10,6 +10,9 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { DealService } from 'src/app/services/deal.service';
 import { finalize } from 'rxjs';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { ClipboardModule } from '@angular/cdk/clipboard';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'vex-criar-oportunidade',
@@ -20,7 +23,7 @@ import { MAT_DIALOG_DATA } from '@angular/material/dialog';
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
-    MatButtonModule, MatDialogModule
+    MatButtonModule, MatDialogModule, MatIconModule, ClipboardModule
   ],
   templateUrl: './criar-oportunidade.component.html',
   styleUrls: ['./criar-oportunidade.component.scss']
@@ -37,12 +40,11 @@ export class CriarOportunidadeComponent {
     phoneId?: number;
   
     constructor(private fb: FormBuilder, private api: DealService, private dialogRef: MatDialogRef<CriarOportunidadeComponent>,
-       @Inject(MAT_DIALOG_DATA) public data: { pipelineId?: number, deal?: any }) {}
+       @Inject(MAT_DIALOG_DATA) public data: { pipelineId?: number, deal?: any }, private snackBar: MatSnackBar,) {}
   
     ngOnInit(): void {
-
-
       this.form = this.fb.group({
+        id: [{value: '', disabled: true}],
         title: ['', Validators.required],
         pipeline_id: [this.data?.pipelineId ?? null, Validators.required],
         stage_id: [null, Validators.required],
@@ -89,7 +91,10 @@ export class CriarOportunidadeComponent {
 
       // Caso edição: carrega deal e então define pipeline → stages → stage
       if (this.data?.deal?.id) {
-        this.api.getDeal(this.data.deal.id).subscribe(deal => {
+        this.loading = true;
+        this.api.getDeal(this.data.deal.id).pipe(
+           finalize(() => this.loading = false) // Garante que loading=false em sucesso ou erro
+            ).subscribe(deal => {
           const pipelineId = deal.pipeline?.id ?? deal.pipeline;
           const stageId    = deal.stage?.id ?? deal.stage;
 
@@ -116,6 +121,7 @@ export class CriarOportunidadeComponent {
           this.personId = deal.person?.id;
 
           this.form.patchValue({
+            id: deal.id,
             title: deal.title,
             pipeline_id: pipelineId, // dispara valueChanges e carrega stages
             owner_id: deal.owner?.id ?? null,
@@ -125,7 +131,9 @@ export class CriarOportunidadeComponent {
             email: primaryEmailVal || '',
             amount: deal.amount ?? null
           });
-
+          error: () => {
+            this.loading = false; // falhou ao buscar a deal
+          }
 
           const trySetStage = () => {
             if (this.stages?.length) {
@@ -134,11 +142,11 @@ export class CriarOportunidadeComponent {
                 this.form.get('stage_id')!.setValue(stageId)
               };
             }
-            this.loading = false
           };
           trySetStage();
         });
       }
+
       
   }
   
@@ -203,5 +211,13 @@ export class CriarOportunidadeComponent {
     }
     fechar(): void {
     this.dialogRef.close(); // pode enviar algo: this.dialogRef.close({ saved:false })
+  }
+
+  onCopied(ok: boolean, label: string) {
+    this.snackBar.open(
+      ok ? `${label} copiado!` : `Não foi possível copiar`,
+      'OK',
+      { duration: 2000 }
+    );
   }
 }

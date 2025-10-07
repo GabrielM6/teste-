@@ -107,7 +107,7 @@
                 <div *ngFor="let d of stage.deals; trackBy: trackById"
                      cdkDrag
                      [cdkDragData]="d">
-                  <vex-scrumboard-card
+                  <vex-scrumboard-card (click)="editarDeals(d)"
                     class="cursor-pointer hover:shadow-lg hover:ring-1 hover:ring-primary-600
                        ring-1 ring-primary-100 rounded-lg transition"
                     [title]="d.title"

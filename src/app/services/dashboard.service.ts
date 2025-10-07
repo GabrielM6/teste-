@@ -6,6 +6,7 @@ import { environment } from 'src/enviroments/enviroment';
 
 const API_BASE_URL = environment.apiUrl;
 
+
 export interface MetricsResponse {
   // Volume
   leadsQualificados: {
@@ -125,6 +126,8 @@ export interface Order {
 })
 export class DashboardService {
 
+  private bot = environment.bot
+
   private toDayBoundaryISO(date: Date, isEnd = false): string {
   const local = new Date(
     date.getFullYear(),
@@ -149,7 +152,7 @@ export class DashboardService {
       .set('from', this.toDayBoundaryISO(dateFilter.from, false))
       .set('to',   this.toDayBoundaryISO(dateFilter.to,   true));
   }
-  return this.http.get<LeadsResponse>(`${API_BASE_URL}/listarleads`, { params });
+  return this.http.get<LeadsResponse>(`${API_BASE_URL}/${this.bot}/listarleads`, { params });
 }
 
 fetch(dateFilter: DateFilter, link: string): Observable<any> {
@@ -160,7 +163,7 @@ fetch(dateFilter: DateFilter, link: string): Observable<any> {
       .set('from', this.toDayBoundaryISO(dateFilter.from, false))
       .set('to',   this.toDayBoundaryISO(dateFilter.to,   true));
   }
-  return this.http.get<LeadsResponse>(`${API_BASE_URL}/${link}`, { params });
+  return this.http.get<LeadsResponse>(`${API_BASE_URL}/${this.bot}/${link}`, { params });
 }
 
 fetchConversasIniciadas(dateFilter: DateFilter): Observable<any>{

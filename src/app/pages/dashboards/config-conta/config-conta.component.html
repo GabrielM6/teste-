@@ -24,6 +24,18 @@
       [&_.mdc-notched-outline__trailing]:!border-primary-700" appearance="outline">
       <mat-label class="text-black">ID da conta</mat-label>
       <input matInput formControlName="id"/>
+
+      <button type="button"
+        mat-icon-button
+        matSuffix
+        [disabled]="!form.get('id')?.value"
+        [cdkCopyToClipboard]="form.get('id')?.value"
+        (cdkCopyToClipboardCopied)="onCopied($event, 'ID da conta')"
+        matTooltip="Copiar"
+        aria-label="Copiar ID da conta">
+        <mat-icon svgIcon="mat:content_copy"></mat-icon>
+      </button>
+
     </mat-form-field>
 
     <!-- Data de nascimento -->

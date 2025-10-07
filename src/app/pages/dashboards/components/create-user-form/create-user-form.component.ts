@@ -36,7 +36,7 @@ export class CreateUserFormComponent {
     name: ['', [Validators.required, Validators.minLength(2)]],
     email: ['', [Validators.required, Validators.email]],
     // só envie esse campo se o backend aceitar; senão remova abaixo no save()
-    permission: ['']
+    permission: ['', [Validators.required]]
   });
 
   close(result?: any) {

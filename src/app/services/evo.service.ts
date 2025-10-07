@@ -36,28 +36,29 @@ export interface StatusAllResponse {
 @Injectable({ providedIn: 'root' })
 export class EvolutionService {
   private base = environment.apiUrl; 
+  private bot = environment.bot
 
   constructor(private http: HttpClient) {}
 
   listarInstancias() {
-    return this.http.get<{instancias: Instancia[]}>(`${this.base}/clientes/instancias/`);
+    return this.http.get<{instancias: Instancia[]}>(`${this.base}/${this.bot}/clientes/instancias/`);
   }
 
   qr(clienteId: string, nome: string): Observable<Blob> {
     const n = encodeURIComponent(nome);
-    return this.http.get(`${this.base}/clientes/instancias/${n}/qr/`, { responseType: 'blob' });
+    return this.http.get(`${this.base}/${this.bot}/clientes/instancias/${n}/qr/`, { responseType: 'blob' });
   }
 
   status(nome: string): Observable<StatusAllResponse> {
     const n = encodeURIComponent(nome);
-    console.log(this.http.get<StatusAllResponse>(`${this.base}/clientes/instancias/${n}/status/`))
+    console.log(this.http.get<StatusAllResponse>(`${this.base}/${this.bot}/clientes/instancias/${n}/status/`))
 
-    return this.http.get<StatusAllResponse>(`${this.base}/clientes/instancias/${n}/status/`)
+    return this.http.get<StatusAllResponse>(`${this.base}/${this.bot}/clientes/instancias/${n}/status/`)
   }
 
   statusAllDoCliente(clienteId: string): Observable<StatusAllResponse> {
     return this.http.get<StatusAllResponse>(
-      `${this.base}/clientes/instancias/status/`
+      `${this.base}/${this.bot}/clientes/instancias/status/`
     );
   }
 }

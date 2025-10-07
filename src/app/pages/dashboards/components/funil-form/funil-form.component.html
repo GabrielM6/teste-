@@ -1,6 +1,24 @@
+<div *ngIf="loading" class="fixed inset-0 flex items-center justify-center bg-black/40 z-50">
+  <div class="w-10 h-10 border-4 border-primary-200 border-t-primary-600 rounded-full animate-spin"></div>
+</div>
 <h2 mat-dialog-title>Adicionar funil</h2>
 
 <form [formGroup]="form" class="flex flex-col gap-4 p-4" (ngSubmit)="salvar()">
+
+  <mat-form-field appearance="outline" disabled *ngIf="this.data?.pipeline?.id">
+    <mat-label>Id</mat-label>
+    <input matInput formControlName="id" />
+    <button type="button"
+        mat-icon-button
+        matSuffix
+        [disabled]="!form.get('id')?.value"
+        [cdkCopyToClipboard]="form.get('id')?.value"
+        (cdkCopyToClipboardCopied)="onCopied($event, 'ID da conta')"
+        matTooltip="Copiar"
+        aria-label="Copiar ID da conta">
+        <mat-icon svgIcon="mat:content_copy"></mat-icon>
+    </button>
+  </mat-form-field>
 
   <mat-form-field appearance="outline">
     <mat-label>Nome</mat-label>

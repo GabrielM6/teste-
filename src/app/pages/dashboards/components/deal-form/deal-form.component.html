@@ -5,6 +5,22 @@
 
 <form [formGroup]="form" (ngSubmit)="submit()" class="px-6 py-5 space-y-5">
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+    <div>
+      <label class="block text-sm font-medium mb-1">ID</label>
+      <input type="text" formControlName="title" class="w-full rounded border px-3 py-2">
+      <button type="button"
+        mat-icon-button
+        matSuffix
+        [disabled]="!form.get('id')?.value"
+        [cdkCopyToClipboard]="form.get('id')?.value"
+        (cdkCopyToClipboardCopied)="onCopied($event, 'ID da conta')"
+        matTooltip="Copiar"
+        aria-label="Copiar ID da conta">
+        <mat-icon svgIcon="mat:content_copy"></mat-icon>
+      </button>
+    </div>
+
     <div>
       <label class="block text-sm font-medium mb-1">Oportunidade » Título *</label>
       <input type="text" formControlName="title" class="w-full rounded border px-3 py-2">

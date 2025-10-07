@@ -17,17 +17,18 @@ export interface Account {
 })
 export class ContaService {
   private url = environment.apiUrl;
+  private crm = environment.crm
 
   constructor(private http: HttpClient) {}
 
 
 
   getAccount(): Observable<Account> {
-    return this.http.get<Account>(`${this.url}/account/`);
+    return this.http.get<Account>(`${this.url}/${this.crm}/account/`);
   }
 
   updateAccount(dto: Partial<Account>): Observable<Account> {
-    return this.http.patch<Account>(`${this.url}/account/`, dto);
+    return this.http.patch<Account>(`${this.url}/${this.crm}/account/`, dto);
   }
 
 }

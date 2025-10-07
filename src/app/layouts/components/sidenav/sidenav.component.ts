@@ -16,6 +16,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { AsyncPipe, NgFor, NgIf } from '@angular/common';
 import { AuthService } from 'src/app/services/authgoogle.service';
+import { UsuariosService } from 'src/app/services/usuarios.service';
 
 @Component({
   selector: 'vex-sidenav',
@@ -63,11 +64,12 @@ export class SidenavComponent implements OnInit {
     private readonly popoverService: VexPopoverService,
     private readonly dialog: MatDialog,
     private auth: AuthService,
+    private userService: UsuariosService
 
   ) {}
 
   profileImage: string = 'https://img.freepik.com/psd-gratuitas/ilustracao-de-renderizacao-3d-isolada-do-icone-do-google_47987-9777.jpg'
-
+  tradingName = ''
   profile: any
 
   ngOnInit(): void {
@@ -76,6 +78,7 @@ export class SidenavComponent implements OnInit {
     this.profile = this.auth.getLoggedProfile();
     this.auth.loadUserProfile()
     this.profileImage = this.profile.picture
+    this.getUserCompany()
   }
 
   collapseOpenSidenav() {
@@ -129,5 +132,22 @@ export class SidenavComponent implements OnInit {
       maxWidth: '600px'
     });
   }
+  
+  getUserCompany(){
+    this.userService.getMe().subscribe(user => {
+      this.tradingName = this.toTitleCase(user.conta_trading_name ?? '')
+    })
+  }
+
+  toTitleCase(str: string): string {
+  return str.toLowerCase().split(' ')
+    .map(word => {
+      if (word.length === 0) return '';
+      
+      return word.charAt(0).toUpperCase() + word.slice(1);
+    })
+    .join(' ');
+}
+  
 
 }

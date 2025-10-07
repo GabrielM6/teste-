@@ -12,6 +12,9 @@ import { Router } from '@angular/router';
 import { CreateUserFormComponent } from '../components/create-user-form/create-user-form.component';
 import { MatDialog } from '@angular/material/dialog';
 import { HeaderComponent } from '../components/header/header.component';
+import { DisableValidationComponent } from '../components/disable-validation/disable-validation.component';
+import { finalize } from 'rxjs';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-conta-usuarios',
@@ -43,7 +46,7 @@ export class UsuariosComponent {
 
   private searchTimer: any;
 
-  constructor(private api: UsuariosService, private router: Router, private dialog: MatDialog) {}
+  constructor(private api: UsuariosService, private router: Router, private dialog: MatDialog, private snack: MatSnackBar) {}
 
   ngOnInit() { this.loadUsers() }
 
@@ -115,7 +118,35 @@ export class UsuariosComponent {
     ref.afterClosed().subscribe(created => {
       if (created) {
         this.loadUsers();
-      }
-  });
-}
+        }
+    });
+  }
+  disableUser(userName: string, userId: any){
+    const ref = this.dialog.open(DisableValidationComponent, {
+      data: {
+      title: 'Excluir funil',
+      message: `Tem certeza que deseja desativar o usuario "${userName}"? Esta ação não pode ser desfeita.`,
+      confirmText: 'Desativar',
+      cancelText: 'Cancelar',
+      icon: 'delete',
+      color: 'warn'
+    }
+    })
+
+    ref.afterClosed().subscribe(ok => {
+      if(!ok) return
+
+      this.api.deleteUsuario(userId).pipe(finalize(() => {
+        this.loadUsers()
+      })).subscribe({
+        next: () => {
+          this.snack.open('Usuário desativado', 'OK', { duration: 2000 });
+        },
+        error: (err) => {
+          console.error('Erro ao desativar usuário:', err);
+          this.snack.open('Falha ao desativar usuário', 'OK', { duration: 3000 });
+        }
+      })
+    })
+  }
 }

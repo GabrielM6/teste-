@@ -5,6 +5,7 @@ import { VexSecondaryToolbarComponent } from '@vex/components/vex-secondary-tool
 import { AuthService } from 'src/app/services/authgoogle.service';
 import { MatButtonModule } from '@angular/material/button';
 import { CommonModule } from '@angular/common';
+import { VexLayoutService } from '@vex/services/vex-layout.service'; // <-- importar
 
 @Component({
   selector: 'vex-header',
@@ -18,13 +19,21 @@ export class HeaderComponent implements OnInit {
   @Input() botao?: string
   @Input() func?: () => void
 
+  constructor(
+    private auth: AuthService,
+    private layoutService: VexLayoutService, 
+  ) {}
 
-  constructor(private auth: AuthService,){}
   searchText: string = '';
   profile: any
 
   ngOnInit() {
-       this.profile = this.auth.getLoggedProfile()
+    this.profile = this.auth.getLoggedProfile()
   }
 
+  openSidenav() {
+    this.layoutService.openSidenav();
+  // opcional: garante que não fique no modo colapsado quando abrir
+    this.layoutService.expandSidenav();
+  }
 }
