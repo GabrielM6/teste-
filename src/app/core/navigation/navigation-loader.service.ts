@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 import { VexLayoutService } from '@vex/services/vex-layout.service';
 import { NavigationItem } from './navigation-item.interface';
 import { BehaviorSubject, Observable } from 'rxjs';
+import { MatIconRegistry } from '@angular/material/icon';
+import { DomSanitizer } from '@angular/platform-browser';
 
 @Injectable({
   providedIn: 'root'
@@ -14,8 +16,21 @@ export class NavigationLoaderService {
     return this._items.asObservable();
   }
 
-  constructor(private readonly layoutService: VexLayoutService) {
+  constructor(private readonly layoutService: VexLayoutService, private matIconRegistry: MatIconRegistry, private sanitizer: DomSanitizer) {
     this.loadNavigation();
+
+    const icons = [
+      'Ativo 4',
+      'Ativo 5',
+      'Ativo 6',
+    ];
+
+      icons.forEach(icon => {
+        this.matIconRegistry.addSvgIcon(
+          icon,
+          this.sanitizer.bypassSecurityTrustResourceUrl(`assets/img/icons/icons_dashboard/${icon}.svg`)
+        );
+      });
   }
 
   loadNavigation(): void {
@@ -24,14 +39,14 @@ export class NavigationLoaderService {
             type: 'link',
             label: 'Dashboard',
             route: '/dashboard',
-            icon: 'mat:insights',
+            icon: 'Ativo 4',
             routerLinkActiveOptions: { exact: true }
           },
           {
             type: 'link',
             label: 'Status',
             route: '/leads',
-            icon: 'mat:person_outline',
+            icon: 'Ativo 5',
             routerLinkActiveOptions: { exact: true }
           },
           /*
@@ -46,6 +61,12 @@ export class NavigationLoaderService {
             type: 'link',
             label: 'CRM',
             route: 'scrumboard',
+            icon: 'Ativo 6',
+          },
+          {
+            type: 'link',
+            label: 'Atividades',
+            route: '/atividades',
             icon: 'mat:assessment',
           },
         ])

@@ -14,6 +14,9 @@ import { QrComponent } from 'src/app/layouts/components/qr/qr.component';
 import { StatusInstanceComponent } from 'src/app/layouts/components/status-instance/status-instance.component';
 import { MatDialog } from '@angular/material/dialog';
 import { FunilFormComponent } from '../components/funil-form/funil-form.component';
+import { AuthService } from 'src/app/services/authgoogle.service';
+import { VexLayoutService } from '@vex/services/vex-layout.service';
+
 
 @Component({
   selector: 'vex-configuracoes',
@@ -26,7 +29,7 @@ import { FunilFormComponent } from '../components/funil-form/funil-form.componen
     MatTooltipModule,
     MatIconModule,
     MatCheckboxModule,
-    MatSnackBarModule, StatusInstanceComponent, RouterModule],
+    MatSnackBarModule, StatusInstanceComponent, RouterModule, NgIf],
   templateUrl: './configuracoes.component.html',
   styleUrl: './configuracoes.component.scss'
 })
@@ -35,13 +38,21 @@ export class ConfiguracoesComponent {
   inputType = 'password'
   visible = false
   loginForm: FormGroup
+  perm!: string | null
 
-  constructor(private fb: FormBuilder, private dialog: MatDialog) {
+  constructor(private fb: FormBuilder,private layoutService: VexLayoutService, private dialog: MatDialog, private authService: AuthService) {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', Validators.required],
     });
   }
+
+  openSidenav() {
+    this.layoutService.openSidenav();
+    this.layoutService.expandSidenav();
+  }
+
+  ngOnInit() {this.perm = this.authService.getUserPerm()}
 
   toggleVisibility() {
     if (this.visible) {

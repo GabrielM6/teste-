@@ -9,27 +9,27 @@
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 
     <div
-      *ngFor="let pipeline of pipelines"
+      *ngFor="let pipeline of pipelines; trackBy: trackByPipeline"
       class="group rounded-xl p-4 flex flex-col
-             bg-white/90 backdrop-blur
+             bg-card-gradient backdrop-blur
              ring-1 ring-primary-200 shadow-sm hover:shadow-md transition">
 
       <!-- header do card -->
-      <div class="flex justify-between items-center mb-3 pb-2 border-b border-primary-200">
-        <h2 class="font-semibold text-base text-primary-800">
+      <div class="flex justify-between items-center mb-3 pb-2">
+        <h2 class="font-semibold text-base text-terciary">
           {{ pipeline.name }}
         </h2>
 
         <div class="flex gap-1.5">
-          <button class="p-1.5 rounded-full text-slate-600 hover:text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-300" aria-label="Duplicar"
+          <button class="p-1.5 rounded-full text-terciary hover:text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-300" aria-label="Duplicar"
           [cdkCopyToClipboard]="pipeline.id"
           (cdkCopyToClipboardCopied)="onCopied($event, 'id do funil')">
             <mat-icon svgIcon="mat:file_copy"></mat-icon>
           </button>
-          <button class="p-1.5 rounded-full text-primary-700 hover:text-primary-900 hover:bg-primary-100 focus:outline-none focus:ring-2 focus:ring-primary-300" (click)="editarPipeline(pipeline)" aria-label="Editar">
+          <button class="p-1.5 rounded-full text-terciary hover:text-primary-900 hover:bg-primary-100 focus:outline-none focus:ring-2 focus:ring-primary-300" (click)="editarPipeline(pipeline)" aria-label="Editar">
             <mat-icon svgIcon="mat:edit"></mat-icon>
           </button>
-          <button class="p-1.5 rounded-full text-rose-600 hover:text-rose-800 hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-300" (click)="excluirPipeline(pipeline.id, pipeline.name)" aria-label="Excluir">
+          <button class="p-1.5 rounded-full text-terciary hover:text-rose-800 hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-300" (click)="excluirPipeline(pipeline.id, pipeline.name)" aria-label="Excluir">
             <mat-icon svgIcon="mat:delete"></mat-icon>
           </button>
         </div>
@@ -40,18 +40,18 @@
         <input
           type="text"
           placeholder="Nova etapa"
-          class="flex-1 bg-white border border-primary-200 rounded-l-md px-3 py-2 text-sm text-primary-900 placeholder-primary-400
+          class="flex-1 bg-white border border-primary-200 rounded-l-md px-3 py-2 text-sm text-principal placeholder-primary-400
                  focus:outline-none focus:ring-2 focus:ring-primary-300 focus:border-primary-400"
           [(ngModel)]="pipeline.newStageName"
         />
         <button
-          class="bg-primary-700 hover:bg-primary-800 text-white px-3 rounded-r-md flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-primary-400"
+          class="bg-button hover:bg-primary-800 text-white px-3 rounded-r-md flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-primary-400"
           (click)="addStage(pipeline)">
           <mat-icon svgIcon="mat:add"></mat-icon>
         </button>
       </div>
 
-      <span class="text-primary-700/80 text-sm mb-2">Lista de etapas</span>
+      <span class="text-terciary text-sm mb-2">Lista de etapas</span>
 
       <!-- lista de etapas -->
       <div
@@ -59,7 +59,7 @@
         [cdkDropListData]="pipeline.stages"
         (cdkDropListDropped)="drop($event, pipeline)"
         class="flex-1 overflow-y-auto space-y-2 min-h-[20px]"
-        cdkDragHandle>
+        >
 
         <div *ngFor="let stage of pipeline.stages"
              cdkDrag
@@ -79,11 +79,11 @@
           <span class="truncate text-primary-800">{{ stage.name }}</span>
 
           <div class="flex items-center gap-1">
-            <button class="p-1.5 rounded-full text-rose-600 hover:text-rose-800 hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-300"
+            <button class="p-1.5 rounded-full text-button hover:text-rose-800 hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-300"
                     (click)="removeStage(pipeline, stage, stage.name)" aria-label="Remover">
               <mat-icon svgIcon="mat:delete"></mat-icon>
             </button>
-            <button class="p-1.5 rounded-full text-primary-700 hover:text-primary-900 hover:bg-primary-100 focus:outline-none focus:ring-2 focus:ring-primary-300"
+            <button class="p-1.5 rounded-full text-principal hover:text-primary-900 hover:bg-primary-100 focus:outline-none focus:ring-2 focus:ring-primary-300"
                     (click)="editarStage(pipeline, stage)" aria-label="Editar etapa">
               <mat-icon svgIcon="mat:edit"></mat-icon>
             </button>

@@ -106,4 +106,23 @@ isLoggedIn(): boolean {
     this.setProfile(profile);
   }
 
+  getUserPerm(): string | null {
+    const profile = this.profile();
+    if (profile && profile.perm) {
+      return profile.perm;
+    }
+
+    const storedProfile = localStorage.getItem('userProfile');
+    if (storedProfile) {
+      try {
+        const parsed = JSON.parse(storedProfile);
+        return parsed.perm || null;
+      } catch {
+        return null;
+      }
+    }
+
+    return null;
+  }
+
 }

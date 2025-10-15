@@ -2,10 +2,10 @@
   <div class="w-10 h-10 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
 </div>
 <vex-status-instance></vex-status-instance>
-<div class="card p-6 relative hover:shadow-lg transition duration-200 ease-out-swift flex flex-col container grid grid-cols-2 gap-2 mb-2">
+<div class="bg-card-gradient rounded-lg p-6 relative hover:shadow-lg transition duration-200 ease-out-swift flex flex-col container grid grid-cols-2 gap-2 mb-2">
   <div class="grid grid-cols-1 gap-2">
-    <span class="text-[30px] text-primary-800">Configurações da conta</span>
-    <span class="text-primary-500">Gerencie as configurações da sua conta</span>
+    <span class="text-[30px] text-complement">Configurações da conta</span>
+    <span class="text-terciary">Gerencie as configurações da sua conta</span>
   </div>
 </div>
 
@@ -15,14 +15,15 @@
   <!-- COLUNA DO FORMULÁRIO (2 colunas) -->
   <form [formGroup]="form" (ngSubmit)="save()" class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4">
     <!-- Nome -->
-    <mat-form-field class="w-full
-    [&_.mat-mdc-text-field-wrapper]:!bg-gray-200
-      [&_input.mat-mdc-input-element]:!text-primary-800
-      [&_input.mat-mdc-input-element::placeholder]:!text-primary-500
-      [&_.mdc-notched-outline__leading]:!border-primary-700
-      [&_.mdc-notched-outline__notch]:!border-primary-700
-      [&_.mdc-notched-outline__trailing]:!border-primary-700" appearance="outline">
-      <mat-label class="text-black">ID da conta</mat-label>
+    <mat-form-field class="
+      [&_.mat-mdc-text-field-wrapper]:!bg-transparent
+      [&_input.mat-mdc-input-element]:!text-principal
+      [&_input.mat-mdc-input-element::placeholder]:!text-terciary
+      [&_.mdc-notched-outline__leading]:!border-principal
+      [&_.mdc-notched-outline__notch]:!border-principal
+      [&_.mdc-notched-outline__trailing]:!border-principal
+      " appearance="outline">
+      <mat-label class="text-principal">ID da conta</mat-label>
       <input matInput formControlName="id"/>
 
       <button type="button"
@@ -33,65 +34,70 @@
         (cdkCopyToClipboardCopied)="onCopied($event, 'ID da conta')"
         matTooltip="Copiar"
         aria-label="Copiar ID da conta">
-        <mat-icon svgIcon="mat:content_copy"></mat-icon>
+        <mat-icon svgIcon="mat:content_copy" class="text-button"></mat-icon>
       </button>
 
     </mat-form-field>
 
     <!-- Data de nascimento -->
-    <mat-form-field class="w-full
-    [&_.mat-mdc-text-field-wrapper]:!bg-gray-200
-      [&_input.mat-mdc-input-element]:!text-primary-800
-      [&_input.mat-mdc-input-element::placeholder]:!text-primary-500
-      [&_.mdc-notched-outline__leading]:!border-primary-700
-      [&_.mdc-notched-outline__notch]:!border-primary-700
-      [&_.mdc-notched-outline__trailing]:!border-primary-700" appearance="outline">
-      <mat-label class="text-black">Nome da conta</mat-label>
+    <mat-form-field class="
+      [&_.mat-mdc-text-field-wrapper]:!bg-transparent
+      [&_input.mat-mdc-input-element]:!text-principal
+      [&_input.mat-mdc-input-element::placeholder]:!text-terciary
+      [&_.mdc-notched-outline__leading]:!border-principal
+      [&_.mdc-notched-outline__notch]:!border-principal
+      [&_.mdc-notched-outline__trailing]:!border-principal
+      " appearance="outline">
+      <mat-label class="text-principal">Nome da conta</mat-label>
       <input matInput formControlName="name" />
     </mat-form-field>
 
 
-    <mat-form-field class="w-full
-    [&_.mat-mdc-text-field-wrapper]:!bg-gray-200
-      [&_input.mat-mdc-input-element]:!text-primary-800
-      [&_input.mat-mdc-input-element::placeholder]:!text-primary-500
-      [&_.mdc-notched-outline__leading]:!border-primary-700
-      [&_.mdc-notched-outline__notch]:!border-primary-700
-      [&_.mdc-notched-outline__trailing]:!border-primary-700" appearance="outline">
-      <mat-label class="text-black">Nome fantasia *</mat-label>
+    <mat-form-field class="
+      [&_.mat-mdc-text-field-wrapper]:!bg-transparent
+      [&_input.mat-mdc-input-element]:!text-principal
+      [&_input.mat-mdc-input-element::placeholder]:!text-terciary
+      [&_.mdc-notched-outline__leading]:!border-principal
+      [&_.mdc-notched-outline__notch]:!border-principal
+      [&_.mdc-notched-outline__trailing]:!border-principal
+      " appearance="outline">
+      <mat-label class="text-principal">Nome fantasia *</mat-label>
       <input matInput formControlName="trading_name" />
     </mat-form-field>
 
-    <mat-form-field class="w-full
-    [&_.mat-mdc-text-field-wrapper]:!bg-gray-200
-      [&_input.mat-mdc-input-element]:!text-primary-800
-      [&_input.mat-mdc-input-element::placeholder]:!text-primary-500
-      [&_.mdc-notched-outline__leading]:!border-primary-700
-      [&_.mdc-notched-outline__notch]:!border-primary-700
-      [&_.mdc-notched-outline__trailing]:!border-primary-700" appearance="outline">
-      <mat-label class="text-black">Razão social *</mat-label>
+    <mat-form-field class="
+      [&_.mat-mdc-text-field-wrapper]:!bg-transparent
+      [&_input.mat-mdc-input-element]:!text-principal
+      [&_input.mat-mdc-input-element::placeholder]:!text-terciary
+      [&_.mdc-notched-outline__leading]:!border-principal
+      [&_.mdc-notched-outline__notch]:!border-principal
+      [&_.mdc-notched-outline__trailing]:!border-principal
+      " appearance="outline">
+      <mat-label class="text-principal">Razão social *</mat-label>
       <input matInput formControlName="company_name" />
     </mat-form-field>
 
-    <mat-form-field class="w-full
-   [&_.mat-mdc-text-field-wrapper]:!bg-gray-200
-      [&_input.mat-mdc-input-element]:!text-primary-800
-      [&_input.mat-mdc-input-element::placeholder]:!text-primary-500
-      [&_.mdc-notched-outline__leading]:!border-primary-700
-      [&_.mdc-notched-outline__notch]:!border-primary-700
-      [&_.mdc-notched-outline__trailing]:!border-primary-700" appearance="outline">
-      <mat-label class="text-black">CNPJ *</mat-label>
+    <mat-form-field class="
+      [&_.mat-mdc-text-field-wrapper]:!bg-transparent
+      [&_input.mat-mdc-input-element]:!text-principal
+      [&_input.mat-mdc-input-element::placeholder]:!text-terciary
+      [&_.mdc-notched-outline__leading]:!border-principal
+      [&_.mdc-notched-outline__notch]:!border-principal
+      [&_.mdc-notched-outline__trailing]:!border-principal
+      " appearance="outline">
+      <mat-label class="text-principal">CNPJ *</mat-label>
       <input matInput formControlName="cnpj" />
     </mat-form-field>
 
-    <mat-form-field class="w-full
-    [&_.mat-mdc-text-field-wrapper]:!bg-gray-200
-      [&_input.mat-mdc-input-element]:!text-primary-800
-      [&_input.mat-mdc-input-element::placeholder]:!text-primary-500
-      [&_.mdc-notched-outline__leading]:!border-primary-700
-      [&_.mdc-notched-outline__notch]:!border-primary-700
-      [&_.mdc-notched-outline__trailing]:!border-primary-700" appearance="outline">
-      <mat-label class="text-black">Endereço*</mat-label>
+    <mat-form-field class="
+      [&_.mat-mdc-text-field-wrapper]:!bg-transparent
+      [&_input.mat-mdc-input-element]:!text-principal
+      [&_input.mat-mdc-input-element::placeholder]:!text-terciary
+      [&_.mdc-notched-outline__leading]:!border-principal
+      [&_.mdc-notched-outline__notch]:!border-principal
+      [&_.mdc-notched-outline__trailing]:!border-principal
+      " appearance="outline">
+      <mat-label class="text-principal">Endereço*</mat-label>
       <input matInput formControlName="address_line" />
     </mat-form-field>
 

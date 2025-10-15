@@ -40,6 +40,9 @@ export class ConfigUsuarioComponent {
   meAvatarUrl: string | null = null;
   loading = false;
 
+  cacheKey = Date.now();
+  get cacheQS() { return this.meAvatarUrl ? `?v=${this.cacheKey}` : ''; }
+
   // se estiver editando outro usuário, esse id vem da rota
   private editingUserId: number | null = null;
 
@@ -98,27 +101,36 @@ export class ConfigUsuarioComponent {
     this.loading = true;
 
     const dto = this.form.getRawValue();
-    /*
-    // com arquivo
+
     if (this.avatarFile) {
       const fd = new FormData();
+
+      // envie apenas campos relevantes (string/number) junto com o arquivo
       Object.entries(dto).forEach(([k, v]) => {
-        if (v !== null && v !== undefined && v !== '') fd.append(k, String(v));
+        if (v !== null && v !== undefined && v !== '') {
+          fd.append(k, String(v));
+        }
       });
-      fd.append('avatar', this.avatarFile);
+
+      // IMPORTANTE: a key do arquivo precisa ser 'avatar_file'
+      fd.append('avatar_file', this.avatarFile);
 
       const req$ = this.editingUserId
-        ? this.profile.updateUsuarioWithFile(this.editingUserId, fd) // método logo abaixo
+        ? this.profile.updateUsuarioWithFile(this.editingUserId, fd)
         : this.profile.updateMeWithFile(fd);
 
       req$.pipe(finalize(() => (this.loading = false))).subscribe({
-        next: () => this.toast('Usuário atualizado com sucesso!'),
+        next: (user) => {
+          this.meAvatarUrl = user.avatar ?? null; // URL S3 retornada pelo backend
+          this.toast('Usuário atualizado com sucesso!');
+          // opcional: limpar preview após salvar
+          // this.avatarPreview = null; this.avatarFile = undefined;
+        },
         error: () => this.toast('Erro ao atualizar usuário.'),
       });
       return;
-    }*/
+  }
 
-    // sem arquivo
     const req$ = this.editingUserId
       ? this.profile.updateUsuario(this.editingUserId, dto)
       : this.profile.updateMe(dto);
@@ -132,7 +144,11 @@ export class ConfigUsuarioComponent {
   onAvatar(ev: Event) {
     const input = ev.target as HTMLInputElement;
     if (input.files && input.files.length) {
+      // guarde o arquivo
       this.avatarFile = input.files[0];
+
+      // gere preview local
+      if (this.avatarPreview) URL.revokeObjectURL(this.avatarPreview);
       this.avatarPreview = URL.createObjectURL(this.avatarFile);
     }
   }

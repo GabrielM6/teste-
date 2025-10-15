@@ -1,12 +1,26 @@
 <div *ngIf="loading" class="fixed inset-0 flex items-center justify-center bg-black/40 z-50">
   <div class="w-10 h-10 border-4 border-primary-200 border-t-primary-600 rounded-full animate-spin"></div>
 </div>
-<h2 mat-dialog-title>Adicionar funil</h2>
+
+<div class="bg-card-gradient">
+  <div class="flex items-center justify-between px-6 pt-5 pb-3 border-b">
+    <h2 class="text-lg font-semibold text-complement">Adicionar origem</h2>
+    <!--<button mat-icon-button (click)="cancel()" aria-label="Fechar">
+      <mat-icon svgIcon="mat:cancel" class="mr-2 text-red-500"></mat-icon>
+    </button>-->
+  </div>
 
 <form [formGroup]="form" class="flex flex-col gap-4 p-4" (ngSubmit)="salvar()">
 
-  <mat-form-field appearance="outline" disabled *ngIf="this.data?.pipeline?.id">
-    <mat-label>Id</mat-label>
+  <mat-form-field appearance="outline" disabled *ngIf="this.data?.pipeline?.id" class="
+    [&_.mat-mdc-text-field-wrapper]:!bg-transparent
+    [&_input.mat-mdc-input-element]:!text-terciary
+    [&_input.mat-mdc-input-element::placeholder]:!text-terciary
+    [--mdc-outlined-text-field-outline-color:theme(colors.terciary)]
+    [--mdc-outlined-text-field-hover-outline-color:theme(colors.terciary)]
+    [--mdc-outlined-text-field-focus-outline-color:theme(colors.terciary)]
+  ">
+    <mat-label class="text-terciary">Id</mat-label>
     <input matInput formControlName="id" />
     <button type="button"
         mat-icon-button
@@ -20,15 +34,29 @@
     </button>
   </mat-form-field>
 
-  <mat-form-field appearance="outline">
-    <mat-label>Nome</mat-label>
+  <mat-form-field appearance="outline" class="
+    [&_.mat-mdc-text-field-wrapper]:!bg-transparent
+    [&_input.mat-mdc-input-element]:!text-terciary
+    [&_input.mat-mdc-input-element::placeholder]:!text-terciary
+    [--mdc-outlined-text-field-outline-color:theme(colors.terciary)]
+    [--mdc-outlined-text-field-hover-outline-color:theme(colors.terciary)]
+    [--mdc-outlined-text-field-focus-outline-color:theme(colors.terciary)]
+  ">
+    <mat-label class="text-terciary">Nome</mat-label>
     <input matInput formControlName="nome" />
   </mat-form-field>
 
   <div class="flex gap-4">
-    <mat-form-field class="flex-1" appearance="outline">
-      <mat-label>Tipo de funil</mat-label>
-      <mat-select formControlName="tipo">
+    <mat-form-field class="flex-1" appearance="outline" class="
+    [&_.mat-mdc-text-field-wrapper]:!bg-transparent
+    [&_input.mat-mdc-input-element]:!text-terciary
+    [&_input.mat-mdc-input-element::placeholder]:!text-terciary
+    [--mdc-outlined-text-field-outline-color:theme(colors.terciary)]
+    [--mdc-outlined-text-field-hover-outline-color:theme(colors.terciary)]
+    [--mdc-outlined-text-field-focus-outline-color:theme(colors.terciary)]
+  ">
+      <mat-label class="text-terciary">Tipo de funil</mat-label>
+      <mat-select formControlName="tipo" class="text-terciary">
         <mat-option *ngFor="let t of tipos" [value]="t">{{ t }}</mat-option>
       </mat-select>
     </mat-form-field>
@@ -39,15 +67,29 @@
     </mat-form-field>-->
   </div>
 
-  <mat-form-field appearance="outline">
-    <mat-label>Visibilidade</mat-label>
-    <mat-select formControlName="visibilidade">
+  <mat-form-field appearance="outline" class="
+    [&_.mat-mdc-text-field-wrapper]:!bg-transparent
+    [&_input.mat-mdc-input-element]:!text-terciary
+    [&_input.mat-mdc-input-element::placeholder]:!text-terciary
+    [--mdc-outlined-text-field-outline-color:theme(colors.terciary)]
+    [--mdc-outlined-text-field-hover-outline-color:theme(colors.terciary)]
+    [--mdc-outlined-text-field-focus-outline-color:theme(colors.terciary)]
+  ">
+    <mat-label class="text-terciary">Visibilidade</mat-label>
+    <mat-select formControlName="visibilidade" class="text-terciary">
       <mat-option *ngFor="let v of visibilidades" [value]="v">{{ v }}</mat-option>
     </mat-select>
   </mat-form-field>
 
-  <mat-form-field appearance="outline">
-    <mat-label>Descrição</mat-label>
+  <mat-form-field appearance="outline" class="
+    [&_.mat-mdc-text-field-wrapper]:!bg-transparent
+    [&_input.mat-mdc-input-element]:!text-terciary
+    [&_input.mat-mdc-input-element::placeholder]:!text-terciary
+    [--mdc-outlined-text-field-outline-color:theme(colors.terciary)]
+    [--mdc-outlined-text-field-hover-outline-color:theme(colors.terciary)]
+    [--mdc-outlined-text-field-focus-outline-color:theme(colors.terciary)]
+  ">
+    <mat-label class="text-terciary">Descrição</mat-label>
     <textarea matInput formControlName="descricao"></textarea>
   </mat-form-field>
     <!--<mat-form-field appearance="outline">
@@ -66,6 +108,8 @@
 
   <div class="flex justify-end gap-2 mt-4">
     <button mat-button type="button" color="warn" (click)="cancelar()">Cancelar</button>
-    <button mat-flat-button color="primary" type="submit">Salvar</button>
+    <button mat-flat-button color="accent" type="submit">Salvar</button>
   </div>
 </form>
+</div>
+

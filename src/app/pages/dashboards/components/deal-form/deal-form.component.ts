@@ -124,4 +124,70 @@ export class DealFormComponent implements OnInit {
       { duration: 2000 }
     );
   }
+
+  // Mantém as etapas ordenadas pelo "position" (se já vierem ordenadas, ok)
+get stagesSorted() {
+  return [...this.stages].sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
+}
+
+// Índice da etapa selecionada (ou -1)
+get selectedStageIndex(): number {
+  const id = this.form.value.stage_id;
+  return this.stagesSorted.findIndex(s => s.id === id);
+}
+
+// Seleciona etapa (alimenta o form)
+  setStage(stageId: number) {
+    if (!this.form.value.pipeline_id) return;
+    this.form.get('stage_id')!.setValue(stageId);
+  }
+
+  // A classe visual de cada “pill” (passadas, atual, futuras)
+  stageClasses(i: number) {
+    const sel = this.selectedStageIndex;
+    return {
+      'border-gray-300 bg-white hover:bg-gray-50': sel < 0,                     // nenhuma selecionada
+      'bg-emerald-50 border-emerald-300 text-emerald-900': sel === i,           // atual
+      'bg-emerald-100 border-emerald-200 text-emerald-900': sel > i,            // concluídas
+      'bg-gray-100 border-gray-200 text-gray-700': sel >= 0 && i > sel,         // futuras
+      'focus:ring-emerald-400': true
+    };
+  }
+
+  // Bolinha de progresso à esquerda
+  dotClasses(i: number) {
+    const sel = this.selectedStageIndex;
+    return {
+      'bg-gray-300': sel < 0,
+      'bg-emerald-600': sel >= i,   // preenchido até a atual
+      'bg-gray-400': sel < i
+    };
+  }
+
+  // Chevron (seta entre as etapas)
+  chevronClasses(i: number) {
+    const sel = this.selectedStageIndex;
+    const isLast = i === this.stagesSorted.length - 1;
+    return {
+      'text-transparent': isLast,   // some no último
+      'text-emerald-300': sel >= i, // preenchido até a atual
+      'text-gray-300': sel < i
+    };
+  }
+
+  // Acessibilidade: setas do teclado navegam entre etapas
+  onStageKeydown(ev: KeyboardEvent) {
+    if (!this.stagesSorted.length) return;
+    const sel = Math.max(0, this.selectedStageIndex);
+    if (ev.key === 'ArrowRight') {
+      const next = Math.min(sel + 1, this.stagesSorted.length - 1);
+      this.setStage(this.stagesSorted[next].id);
+      ev.preventDefault();
+    } else if (ev.key === 'ArrowLeft') {
+      const prev = Math.max(sel - 1, 0);
+      this.setStage(this.stagesSorted[prev].id);
+      ev.preventDefault();
+    }
+  }
+
 }

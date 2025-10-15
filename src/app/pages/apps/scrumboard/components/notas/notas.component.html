@@ -1,0 +1,71 @@
+
+  <div *ngIf="open" class="fixed inset-0 z-50">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-black/40" (click)="close()"></div>
+
+    <!-- Drawer/Modal à direita, 600px, altura da tela -->
+    <div class="absolute right-0 top-0 h-screen w-[600px] bg-white shadow-2xl border-l border-gray-200
+                flex flex-col">
+      <!-- Header -->
+      <div class="flex items-center justify-between px-5 py-4 border-b">
+        <h3 class="text-[25px] font-semibold">Notas</h3>
+        <button class="p-2 rounded hover:bg-gray-100" (click)="close()" aria-label="Fechar">✕</button>
+      </div>
+
+      <!-- Body: rolagem -->
+      <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+        <button class="inline-flex items-center gap-2 bg-button text-white px-3 py-1.5 rounded-lg hover:bg-emerald-700"
+                (click)="toggleNew()">
+          <span>＋</span><span>Adicionar nota</span>
+        </button>
+
+        <!-- Novo -->
+        <div *ngIf="newOpen" class="border rounded-xl p-3 space-y-3 bg-card-gradient">
+          <quill-editor [(ngModel)]="draft" rows="6"  
+                    placeholder="Digite a nota (aceita HTML simples)"
+                    [modules]="modules"
+                    theme="snow"
+                    class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"
+            ></quill-editor>
+          <div class="flex gap-2 justify-end">
+            <button class="px-3 py-1.5 rounded-lg border text-terciary" (click)="toggleNew()">Cancelar</button>
+            <button class="px-3 py-1.5 rounded-lg bg-button text-white cursor-pointer"
+                    [disabled]="saving || !draft.trim()"
+                    (click)="saveNote()">Salvar</button>
+          </div>
+          <div *ngIf="error" class="text-sm text-rose-600">{{ error }}</div>
+        </div>
+
+        <!-- Lista -->
+        <ng-container *ngIf="!loading; else loadingTpl">
+          <div *ngIf="notes.length === 0" class="text-gray-500 text-sm">Nenhuma nota ainda.</div>
+
+          <div *ngFor="let n of notes" class="border rounded-xl overflow-hidden bg-card-gradient">
+            <div class=" px-4 py-2 flex items-center justify-between bg-transparent">
+                <div class="font-medium text-terciary">
+                    Nota
+                </div>
+                <div class="text-xs text-terciary">
+                    {{ n.user_name }} • {{ n.created_at | date:'dd/MM/yyyy HH:mm' }}
+                </div>
+            </div>
+
+            <div class="max-h-[60vh] overflow-y-auto">
+                <div class="bg-white m-4 rounded-xl shadow p-4">
+                    <div [innerHTML]="sanitize(n.text)"></div>
+                </div>
+            </div>
+        </div>
+        </ng-container>
+      </div>
+
+      <!-- Footer -->
+      <div class="px-5 py-3 border-t text-xs text-gray-500">
+        Total de notas: {{ notes.length }}
+      </div>
+    </div>
+  </div>
+
+  <ng-template #loadingTpl>
+    <div class="flex justify-center items-center py-10 text-gray-500">Carregando notas…</div>
+  </ng-template>

@@ -1,49 +1,61 @@
 <vex-status-instance></vex-status-instance>
+<button
+  mat-icon-button
+  class="mr-3 text-primary lg:hidden"
+  aria-label="Abrir menu lateral"
+  title="Abrir menu"
+  (click)="openSidenav()">
+    <mat-icon svgIcon="mat:menu"></mat-icon>
+</button>
 
 <!-- Header -->
-<div class="card p-6 relative transition duration-200 ease-out-swift flex flex-col container grid grid-cols-2 gap-2 mb-2
+<div class="bg-card-gradient p-6 relative transition duration-200 ease-out-swift flex flex-col container grid grid-cols-2 gap-2 mb-2
             border hover:border-primary-300 hover:shadow-lg rounded-lg">
   <div class="grid grid-cols-1 gap-2">
-    <span class="text-[30px] text-primary-800 font-semibold">Configurações</span>
-    <span class="text-primary-500">Gerencie as configurações do sistema</span>
+    <span class="text-[30px] text-complement font-semibold">Configurações</span>
+    <span class="text-terciary">Gerencie as configurações do sistema</span>
   </div>
 </div>
 
 <!-- Corpo -->
-<div class="p-6 gap-8 card container flex justify-start rounded-lg border border-primary-700 mt-5">
+<div class="p-6 gap-8 card container flex justify-start rounded-lg border border-primary-700 mt-5 bg-card-gradient">
 
   <!-- Conta -->
   <div class="flex flex-col coluna gap-2">
-    <span class="text-[20px] font-medium text-primary-600">Conta</span>
-    <button mat-button color="primary" routerLink="/config/usuario" class="botao hover:bg-primary-50">
-      <mat-icon svgIcon="mat:account_circle" class="mr-2 text-primary-600"></mat-icon>
+    <span class="text-[20px] font-medium text-complement">Conta</span>
+    <button mat-button routerLink="/config/usuario" class=" botao text-terciary">
+      <mat-icon svgIcon="mat:account_circle" class="mr-2 text-terciary"></mat-icon>
       Configurações do usuário
     </button>
-    <button mat-button color="primary" routerLink="/config/conta" class="botao hover:bg-primary-50">
-      <mat-icon svgIcon="mat:account_box" class="mr-2 text-primary-600"></mat-icon>
+    <button mat-button routerLink="/config/conta" class="botao" *ngIf="perm !== 'Consultor'">
+      <mat-icon svgIcon="mat:account_box" class="mr-2 text-terciary"></mat-icon>
       Configurações da conta
     </button>
-    <button mat-button color="primary" routerLink="/config/usuarios" class="botao hover:bg-primary-50">
-      <mat-icon svgIcon="mat:person" class="mr-2 text-primary-600"></mat-icon>
+    <button mat-button routerLink="/config/usuarios" class="botao" *ngIf="perm !== 'Consultor'">
+      <mat-icon svgIcon="mat:person" class="mr-2  text-terciary"></mat-icon>
       Usuários
     </button>
   </div>
 
   <!-- Instância -->
   <div class="flex flex-col coluna gap-2">
-    <span class="text-[20px] font-medium text-primary-600">Instância</span>
-    <button mat-button color="accent" routerLink="/config/instancia" class="botao hover:bg-accent-50">
-      <mat-icon svgIcon="mat:cached" class="mr-2 text-accent-600"></mat-icon>
+    <span class="text-[20px] font-medium text-complement">Instância</span>
+    <button mat-button routerLink="/config/instancia" class="botao">
+      <mat-icon svgIcon="mat:cached" class="mr-2 text-terciary"></mat-icon>
       Configurações das instâncias
     </button>
   </div>
 
   <!-- CRM -->
-  <div class="flex flex-col coluna gap-2">
-    <span class="text-[20px] font-medium text-primary-600">CRM</span>
-    <button mat-button color="primary" routerLink="/funil" class="botao hover:bg-primary-50">
-      <mat-icon svgIcon="mat:sort" class="mr-2 text-primary-600"></mat-icon>
+  <div class="flex flex-col coluna gap-2" *ngIf="perm !== 'Consultor'">
+    <span class="text-[20px] font-medium text-complement">CRM</span>
+    <button mat-button routerLink="/funil" class="botao" *ngIf="perm !== 'Consultor'">
+      <mat-icon svgIcon="mat:sort" class="mr-2 text-terciary"></mat-icon>
       Funis e etapas de funil
+    </button>
+    <button mat-button routerLink="/config/origem" class="botao" *ngIf="perm !== 'Consultor'">
+      <mat-icon svgIcon="mat:fiber_manual_record" class="mr-2 text-terciary"></mat-icon>
+      Origens
     </button>
     <!--
     <button mat-button color="primary" routerLink="/motivos-perda" class="botao hover:bg-primary-50">

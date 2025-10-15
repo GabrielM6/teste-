@@ -2,6 +2,7 @@ import { LayoutComponent } from './layouts/layout/layout.component';
 import { VexRoutes } from '@vex/interfaces/vex-route.interface';
 import { AuthCallbackComponent } from './pages/pages/auth/login/auth-callback.component';
 import { AuthGuard } from './guard/auth.guard';
+import { RoleGuard } from './guard/role.guard';
 
 export const appRoutes: VexRoutes = [
   { // Auth públicas
@@ -57,7 +58,7 @@ export const appRoutes: VexRoutes = [
         path: 'funil',
         loadComponent: () => import('./pages/dashboards/funil/funil.component')
           .then(m => m.FunilComponent),
-        canActivate: [AuthGuard]
+        canActivate: [AuthGuard, RoleGuard]
       },
       {
         path: 'oportunidade',
@@ -69,7 +70,7 @@ export const appRoutes: VexRoutes = [
         path: 'config/conta',
         loadComponent: () => import('./pages/dashboards/config-conta/config-conta.component')
           .then(m => m.ConfigContaComponent),
-        canActivate: [AuthGuard]
+        canActivate: [AuthGuard, RoleGuard]
       },
       {
         path: 'config/usuario', // editar "me"
@@ -81,13 +82,13 @@ export const appRoutes: VexRoutes = [
         path: 'config/usuarios', // lista
         loadComponent: () => import('./pages/dashboards/usuarios/usuarios.component')
           .then(m => m.UsuariosComponent),
-        canActivate: [AuthGuard]
+        canActivate: [AuthGuard, RoleGuard]
       },
       {
         path: 'config/usuarios/:id/editar', // editar outro usuário
         loadComponent: () => import('./pages/dashboards/config-usuario/config-usuario.component')
           .then(m => m.ConfigUsuarioComponent),
-        canActivate: [AuthGuard]
+        canActivate: [AuthGuard, RoleGuard]
       },
       {
         path: 'config/instancia',
@@ -106,6 +107,18 @@ export const appRoutes: VexRoutes = [
         path: 'campos-customizados',
         loadComponent: () => import('./pages/dashboards/campos-customizados/campos-customizados.component')
           .then(m => m.CamposCustomizadosComponent),
+        canActivate: [AuthGuard]
+      },
+      {
+        path: 'config/origem',
+        loadComponent: () => import('./pages/crm/origem/origem.component')
+          .then(m => m.OrigemComponent),
+        canActivate: [AuthGuard]
+      },
+      {
+        path: 'atividades',
+        loadComponent: () => import('./pages/crm/atividades/atividades.component')
+          .then(m => m.ActivitiesListComponent),
         canActivate: [AuthGuard]
       },
     ]

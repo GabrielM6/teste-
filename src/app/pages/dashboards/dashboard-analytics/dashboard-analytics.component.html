@@ -4,15 +4,22 @@
 
 
 <vex-status-instance></vex-status-instance>
-
-<div class="card p-6 relative hover:shadow-lg transition duration-200 ease-out-swift flex flex-col container grid grid-cols-2 gap-2 hover:border-primary-200 border border-transparent">
+  <button
+  mat-icon-button
+  class="mr-3 text-primary lg:hidden"
+  aria-label="Abrir menu lateral"
+  title="Abrir menu"
+  (click)="openSidenav()">
+    <mat-icon svgIcon="mat:menu"></mat-icon>
+  </button>
+<div class="bg-card-gradient rounded-lg p-6 relative hover:shadow-lg transition duration-200 ease-out-swift flex flex-col container grid grid-cols-2 gap-2 hover:border-primary-200 border border-transparent">
   <div class="grid grid-cols-1 gap-2">
-    <span class="text-[30px] text-primary-800 font-semibold">Dashboard</span>
-    <span class="text-primary-500">Dashboard analítico com métricas de performance da IA</span>
+    <span class="text-[30px] text-complement font-semibold">Dashboard</span>
+    <span class="text-terciary">Dashboard analítico com métricas de performance da IA</span>
   </div>
   <div class="justify-self-end self-start grid grid-cols-1 gap-2 ">
     <button color="accent" mat-flat-button (click)="reloadData()">Atualizar</button>
-    <label  class="text-primary-500">
+    <label  class="text-terciary">
       <input type="checkbox" [(ngModel)]="autoRefresh" (ngModelChange)="toggleAutoRefresh()">
       Auto-refresh(60s)
     </label>
@@ -20,7 +27,7 @@
 </div>
 
 <div class="flex items-center gap-3 mb-1 p-6 relative flex container">
-  <label class="text-sm text-sm text-primary-500">Período:</label>
+  <label class="text-sm text-sm text-principal">Período:</label>
   <select
     class="border rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-accent-300"
     [(ngModel)]="selectedPreset"
@@ -42,14 +49,12 @@
 </div>
 
 
-<span class="container p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-[23px] text-primary-100"></span>
-
 <div class="container p-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
 
   <vex-widget-quick-value-center
     [change]= "variacaoLeadsQualificados"
-    icon="mat:person_add"
-    iconClass="text-primary-600"
+    icon="Ativo 8"
+    iconClass="text-terciaria"
     label="Leads Qualificados"
     unit="percent"
     [oldValue]="previousLeadsQualificados"
@@ -59,8 +64,8 @@
   </vex-widget-quick-value-center>
   <vex-widget-quick-value-center
     [change]="variacaoConversasIniciadas"
-    icon="mat:chat"
-    iconClass="text-primary-600"
+    icon="Ativo 9"
+    iconClass="text-terciaria"
     label="Conversas iniciadas"
     unit="percent"
     [oldValue]="previousConversasIniciadas"
@@ -70,8 +75,8 @@
   </vex-widget-quick-value-center>
   <vex-widget-quick-value-center
     [change]="variacaoReunioesAgendadas"
-    icon="mat:calendar_month"
-    iconClass="text-primary-600"
+    icon="Ativo 10"
+    iconClass="text-terciaria"
     label="Reuniôes Agendadas"
     unit="percent"
     [oldValue]="previousReunioesAgendadas"
@@ -80,15 +85,14 @@
     [value]="currentReunioesAgendadas">
   </vex-widget-quick-value-center>
 </div>
-<span class="container p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-[23px] text-primary-100"></span>
 
 <div class="container p-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
 
 
   <vex-widget-quick-value-center
     [change]="currentAgendamentoPorLead"
-    icon="mat:radar"
-    iconClass="text-accent-600"
+    icon="Ativo 11"
+    iconClass="text-terciaria"
     label="% de Agendamento por Lead"
     unit="percent"
     [oldValue]="previousAgendamentoPorLead"
@@ -98,8 +102,8 @@
   </vex-widget-quick-value-center>
   <vex-widget-quick-value-center
     [change]="variacaoShowRate"
-    icon="mat:percent"
-    iconClass="text-accent-600"
+    icon="Ativo 12"
+    iconClass="text-terciaria"
     label="% Show Rate"
     unit="percent"
     [oldValue]="previousShowRate"
@@ -109,8 +113,8 @@
   </vex-widget-quick-value-center>
   <vex-widget-quick-value-center
     [change]="metricsData?.percentualConversaoFinal?.change ?? '0'"
-    icon="mat:group"
-    iconClass="text-accent-600"
+    icon="Ativo 13"
+    iconClass="text-terciaria"
     label="% de Conversão Final"
     unit="percent"
     [oldValue]="metricsData?.percentualConversaoFinal?.previous ?? '0'"
@@ -121,14 +125,13 @@
 
 </div>
 
-<span class="container p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-[23px] text-primary-100"></span>
 
 <div class="container p-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
 
   <vex-widget-quick-value-center
     [change]="variacaoTempoMedopResposta"
-    icon="mat:access_time"
-    iconClass="text-primary-600"
+    icon="Ativo 14"
+    iconClass="text-terciaria"
     label="Tempo médio de resposta (minutos)"
     unit="minutos"
     [oldValue]="previousTempoMedioResposta"
@@ -137,8 +140,8 @@
     [value]="currentTempoMedioResposta"></vex-widget-quick-value-center>
   <vex-widget-quick-value-center
     [change]="metricsData?.tempoMedioFechamento?.change ?? '0'"
-    icon="mat:timer"
-    iconClass="text-primary-600"
+    icon="Ativo 15"
+    iconClass="text-terciaria"
     label="Tempo Médio de Fechamento (dias)"
     unit="minutos"
     [oldValue]="metricsData?.tempoMedioFechamento?.previous ?? '0'"
@@ -147,8 +150,8 @@
     [value]="metricsData?.tempoMedioFechamento?.current ?? '0'"></vex-widget-quick-value-center>
   <vex-widget-quick-value-center
     [change]="variacaoLeadsPerdidos"
-    icon="mat:trending_down"
-    iconClass="text-red-600"
+    icon="Ativo 16"
+    iconClass="text-terciaria"
     label="Taxa de Leads Perdidos (%)"
     unit="percent"
     [oldValue]="previousLeadsPerdidos"

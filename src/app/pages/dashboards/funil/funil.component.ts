@@ -33,6 +33,9 @@ interface PipelineVM {
 export class FunilComponent {   
   
   loading = false;
+
+  trackByPipeline = (_: number, p: PipelineVM) => p.id;
+  trackByStage = (_: number, s: Stage) => s.id;
   
 
   constructor(private dialog: MatDialog, private pipelineService: PipelineService, private stageService: StageService, private snack: MatSnackBar) {}
@@ -62,7 +65,7 @@ export class FunilComponent {
     this.loading = true
     this.pipelineService.getPipelines(false).subscribe({
       next: (data) => {
-        this.pipelines = (data || []).map((p: any) => ({
+        this.pipelines = (data || []).sort((a, b) => a.id - b.id).map((p: any) => ({
           id: p.id,
           name: p.name,
           stages: [],

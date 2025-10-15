@@ -33,7 +33,6 @@ export class HeaderComponent implements OnInit {
 
   openSidenav() {
     this.layoutService.openSidenav();
-  // opcional: garante que não fique no modo colapsado quando abrir
     this.layoutService.expandSidenav();
   }
 }

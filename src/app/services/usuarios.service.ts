@@ -47,19 +47,19 @@ export class UsuariosService {
   }
 
   getMe(): Observable<User> {
-    return this.http.get<User>(`${this.url}/${this.crm}/me`);
+    return this.http.get<User>(`${this.url}/${this.crm}/me/`);
   }
 
   updateMe(dto: Partial<User>): Observable<User> {
-    return this.http.patch<User>(`${this.url}/${this.crm}/me`, dto);
+    return this.http.patch<User>(`${this.url}/${this.crm}/me/`, dto);
   }
 
   updateMeWithFile(formData: FormData): Observable<User> {
-    return this.http.patch<User>(`${this.url}/${this.crm}/me`, formData);
+    return this.http.patch<User>(`${this.url}/${this.crm}/me/`, formData);
   }
 
   updateUsuarioWithFile(id: number, fd: FormData): Observable<User> {
   fd.append('id', String(id));
-  return this.http.patch<User>(`${this.url}/${this.crm}/usuarios`, fd);
+  return this.http.patch<User>(`${this.url}/${this.crm}/usuarios/`, fd);
 }
 }

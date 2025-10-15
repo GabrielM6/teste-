@@ -1,30 +1,48 @@
-<div class="w-full max-w-[800px]">
+<div class="w-full max-w-[800px] bg-card-gradient">
     <!-- Header -->
     <div class="flex items-center justify-between px-6 pt-5 pb-3 border-b">
-      <h2 class="text-lg font-semibold">Adicionar usuário</h2>
+      <h2 class="text-lg font-semibold text-complement">Adicionar usuário</h2>
       <button mat-icon-button (click)="close()" aria-label="Fechar">
-        <mat-icon>close</mat-icon>
+        <mat-icon svgIcon="mat:cancel" class="mr-2 text-red-500"></mat-icon>
       </button>
     </div>
 
     <!-- Form -->
     <form class="px-6 py-5 space-y-4" [formGroup]="form" (ngSubmit)="save()">
       <!-- Nome -->
-      <mat-form-field appearance="outline" class="w-full">
-        <mat-label>Nome</mat-label>
+      <mat-form-field appearance="outline" class="w-full
+      [&_.mat-mdc-text-field-wrapper]:!bg-transparent
+    [&_input.mat-mdc-input-element]:!text-terciary
+    [&_input.mat-mdc-input-element::placeholder]:!text-terciary
+    [--mdc-outlined-text-field-outline-color:theme(colors.terciary)]
+    [--mdc-outlined-text-field-hover-outline-color:theme(colors.terciary)]
+    [--mdc-outlined-text-field-focus-outline-color:theme(colors.terciary)]">
+        <mat-label class="text-terciary">Nome</mat-label>
         <input matInput formControlName="name" />
       </mat-form-field>
 
       <!-- E-mail corporativo -->
-      <mat-form-field appearance="outline" class="w-full">
-        <mat-label>E-mail</mat-label>
+      <mat-form-field appearance="outline" class="w-full
+      [&_.mat-mdc-text-field-wrapper]:!bg-transparent
+    [&_input.mat-mdc-input-element]:!text-terciary
+    [&_input.mat-mdc-input-element::placeholder]:!text-terciary
+    [--mdc-outlined-text-field-outline-color:theme(colors.terciary)]
+    [--mdc-outlined-text-field-hover-outline-color:theme(colors.terciary)]
+    [--mdc-outlined-text-field-focus-outline-color:theme(colors.terciary)]">
+        <mat-label class="text-terciary">E-mail</mat-label>
         <input matInput formControlName="email" />
       </mat-form-field>
 
       <!-- Nível -->
-      <mat-form-field appearance="outline" class="w-full" required>
-        <mat-label>Nível</mat-label>
-        <mat-select formControlName="permission">
+      <mat-form-field appearance="outline" class="w-full
+      [&_.mat-mdc-text-field-wrapper]:!bg-transparent
+    [&_input.mat-mdc-input-element]:!text-terciary
+    [&_input.mat-mdc-input-element::placeholder]:!text-terciary
+    [--mdc-outlined-text-field-outline-color:theme(colors.terciary)]
+    [--mdc-outlined-text-field-hover-outline-color:theme(colors.terciary)]
+    [--mdc-outlined-text-field-focus-outline-color:theme(colors.terciary)]" required>
+        <mat-label class="text-terciary">Nível</mat-label>
+        <mat-select formControlName="permission" class="text-terciary">
           <mat-option value="Consultor">Consultor</mat-option>
           <mat-option value="Gestor de conta">Gestor de conta</mat-option>
         </mat-select>
@@ -33,7 +51,7 @@
       <!-- Footer -->
       <div class="flex justify-end gap-3 pt-2 mt-2 border-t">
         <button type="button" mat-stroked-button (click)="close()" [disabled]="loading">Cancelar</button>
-        <button type="submit" mat-flat-button color="primary" [disabled]="form.invalid || loading">
+        <button type="submit" mat-flat-button color="accent" [disabled]="form.invalid || loading">
           {{ loading ? 'Salvando...' : 'Salvar' }}
         </button>
       </div>

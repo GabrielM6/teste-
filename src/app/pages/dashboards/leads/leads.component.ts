@@ -17,6 +17,7 @@ import { TableColumn } from '@vex/interfaces/table-column.interface';
 import { FormsModule } from '@angular/forms';
 import { interval, Subscription } from 'rxjs';
 import { StatusInstanceComponent } from 'src/app/layouts/components/status-instance/status-instance.component';
+import { VexLayoutService } from '@vex/services/vex-layout.service'; // <-- importar
 
 
 
@@ -111,7 +112,7 @@ export class LeadsComponent {
   leadsData: Lead[] = []
   error: string | null = null;
 
-  constructor(private dashboardService: DashboardService){}
+  constructor(private dashboardService: DashboardService, private layoutService: VexLayoutService,){}
 
   onPresetChange(preset: PresetType) {
       this.selectedPreset = preset;
@@ -189,4 +190,9 @@ export class LeadsComponent {
         this.refreshSub?.unsubscribe();
       }
     }
+
+    openSidenav() {
+      this.layoutService.openSidenav();
+      this.layoutService.expandSidenav();
+  }
 }

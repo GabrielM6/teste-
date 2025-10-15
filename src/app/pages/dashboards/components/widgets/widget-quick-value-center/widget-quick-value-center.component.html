@@ -1,33 +1,30 @@
 <div
-  (mouseenter)="showButton = true"
-  (mouseleave)="showButton = false"
-  class="card p-1 relative transition duration-200 ease-out-swift flex flex-col items-center
+  class="bg-card-gradient p-4 relative transition duration-200 ease-out-swift flex flex-col items-center
          border border-primary-700 hover:border-primary-300 hover:shadow-lg rounded-lg">
 
   <!-- Ícone (fallback para primary se não vier iconClass) -->
   <div
     [ngClass]="iconClass"
     class="w-full h-9 flex mt-1 items-center rounded-full">
-    <mat-icon [svgIcon]="icon" class="ml-2"></mat-icon>
-    <h3 class="subheading-2 font-medium m-0 text-primary-900 ml-1">{{ label }}</h3>
-
+    <mat-icon [svgIcon]="icon" class="ml-2 mr-1 w-[18px] h-[18px]"></mat-icon>
+    <h3 class="subheading-2 font-medium m-0 text-terciary ml-1">{{ label }}</h3>
+    <h4
+      [ngClass]="{
+        'text-accent-700': change > 0,
+        'text-red-600'  : change < 0,
+        'text-primary-500': change === 0
+      }"
+      class="subheading-1 font-medium flex items-center justify-center gap-0.5 bg-[#f4f4f4] ml-auto rounded w-[80px] py-0.5 mr-1">
+      <mat-icon *ngIf="change > 0" class="icon-sm" svgIcon="mat:arrow_drop_up"></mat-icon>
+      <mat-icon *ngIf="change < 0 || change === 0" class="icon-sm" svgIcon="mat:arrow_drop_down"></mat-icon>
+      <span>{{ change | number:'1.0-1' }}{{ unit === 'percent' ? '%' : ' min' }}</span>
+    </h4>
   </div>
 
   <!-- Valor (número) -->
-  <h2 class="display-2 font-bold mt-4 mb-2 text-primary-800">{{ value | number:'1.0-1' }}</h2>
+  <h2 class="display-2 font-bold mt-4 mb-2 text-primary-800 text-terciary">{{ value | number:'1.0-1' }}</h2>
 
   <!-- Variação: accent quando >0, warn quando <0, primary quando =0 -->
-  <h4
-    [ngClass]="{
-      'text-accent-700': change > 0,
-      'text-red-600'  : change < 0,
-      'text-primary-500': change === 0
-    }"
-    class="subheading-1 font-medium mt-2 mb-0 flex items-center gap-0.5">
-    <mat-icon *ngIf="change > 0" class="icon-sm" svgIcon="mat:arrow_drop_up"></mat-icon>
-    <mat-icon *ngIf="change < 0 || change === 0" class="icon-sm" svgIcon="mat:arrow_drop_down"></mat-icon>
-    <span>{{ change | number:'1.0-1' }}{{ unit === 'percent' ? '%' : ' min' }}</span>
-  </h4>
 
   <!-- Ajuda -->
   <button
@@ -57,7 +54,7 @@
 
 
 
-
+  <!--
   <button
     (click)="openSheet()"
     *ngIf="showButton"
@@ -67,5 +64,12 @@
     mat-fab
     type="button">
     <mat-icon svgIcon="mat:share"></mat-icon>
-  </button>
+  </button>-->
+
+  <mat-icon
+    (mouseenter)="showButton = true"
+    (mouseleave)="showButton = false"
+    svgIcon="Ativo 2"
+    class="absolute bottom-2 right-2 text-accent-600 cursor-pointer hover:text-accent-400 transition mr-2 ml-2 w-[18px] h-[18px]"
+  ></mat-icon>
 </div>

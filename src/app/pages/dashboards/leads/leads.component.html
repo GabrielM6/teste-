@@ -3,17 +3,24 @@
 </div>
 
 <vex-status-instance></vex-status-instance>
-
+<button
+  mat-icon-button
+  class="mr-3 text-primary lg:hidden"
+  aria-label="Abrir menu lateral"
+  title="Abrir menu"
+  (click)="openSidenav()">
+    <mat-icon svgIcon="mat:menu"></mat-icon>
+  </button>
 <!-- Header -->
-<div class="card p-6 relative transition duration-200 ease-out-swift flex flex-col container grid grid-cols-2 gap-2 mb-2
+<div class="bg-card-gradient p-6 relative transition duration-200 ease-out-swift flex flex-col container grid grid-cols-2 gap-2 mb-2
             border hover:border-primary-300 hover:shadow-lg rounded-lg">
   <div class="grid grid-cols-1 gap-2">
-    <span class="text-[30px] text-primary-800">Status</span>
-    <span class="text-primary-500">Gestão e acompanhamento de todos os leads</span>
+    <b><span class="text-[30px] text-complement">Status</span></b>
+    <span class="text-terciary">Gestão e acompanhamento de todos os leads</span>
   </div>
   <div class="justify-self-end self-start grid grid-cols-1 gap-2">
     <button color="accent" mat-flat-button (click)="reloadData()">Atualizar</button>
-    <label class="text-primary-500">
+    <label class="text-terciary">
       <input type="checkbox" [(ngModel)]="autoRefresh" (ngModelChange)="toggleAutoRefresh()">
       Auto-refresh(60s)
     </label>
@@ -22,7 +29,7 @@
 
 <!-- Filtros -->
 <div class="flex items-center gap-3 mb-4 p-6 relative container">
-  <label class="text-sm text-primary-500">Período:</label>
+  <label class="text-sm text-principal">Período:</label>
   <select
     class="border rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-accent-300"
     [(ngModel)]="selectedPreset"
@@ -43,5 +50,5 @@
 <vex-widget-table
   [columns]="tableColumns"
   [data]="leadsData"
-  class=" card relative container sm:col-span-2 flex flex-col border border-primary-700 rounded-lg">
+  class="relative container sm:col-span-2 flex flex-col rounded-lg ">
 </vex-widget-table>

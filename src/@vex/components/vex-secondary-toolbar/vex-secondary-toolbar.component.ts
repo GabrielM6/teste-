@@ -11,7 +11,7 @@ import { AsyncPipe, NgClass, NgIf } from '@angular/common';
 
     <div
       [ngClass]="{ fixed: fixed$ | async, 'w-full': !(fixed$ | async) }"
-      class="secondary-toolbar py-1 z-40 border-t flex">
+      class="secondary-toolbar bg-card-gradient py-1 z-40 border-t flex">
       <div
         class="px-6 flex items-center flex-auto"
         [class.container]="isVerticalLayout$ | async">

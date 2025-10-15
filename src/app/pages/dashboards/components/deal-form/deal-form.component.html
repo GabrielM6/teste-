@@ -4,28 +4,35 @@
 </p>
 
 <form [formGroup]="form" (ngSubmit)="submit()" class="px-6 py-5 space-y-5">
+  <!-- GRID 1 -->
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 
+    <!-- ID (somente leitura) -->
     <div>
       <label class="block text-sm font-medium mb-1">ID</label>
-      <input type="text" formControlName="title" class="w-full rounded border px-3 py-2">
-      <button type="button"
-        mat-icon-button
-        matSuffix
-        [disabled]="!form.get('id')?.value"
-        [cdkCopyToClipboard]="form.get('id')?.value"
-        (cdkCopyToClipboardCopied)="onCopied($event, 'ID da conta')"
-        matTooltip="Copiar"
-        aria-label="Copiar ID da conta">
-        <mat-icon svgIcon="mat:content_copy"></mat-icon>
-      </button>
+      <div class="flex items-center gap-2">
+        <input type="text"
+               formControlName="id"
+               class="w-full rounded border px-3 py-2"
+               readonly>
+        <button type="button"
+                class="rounded border px-3 py-2"
+                [disabled]="!form.get('id')?.value"
+                [cdkCopyToClipboard]="form.get('id')?.value"
+                (cdkCopyToClipboardCopied)="onCopied($event, 'ID da oportunidade')"
+                aria-label="Copiar ID">
+          Copiar
+        </button>
+      </div>
     </div>
 
+    <!-- Título -->
     <div>
       <label class="block text-sm font-medium mb-1">Oportunidade » Título *</label>
       <input type="text" formControlName="title" class="w-full rounded border px-3 py-2">
     </div>
 
+    <!-- Funil -->
     <div>
       <label class="block text-sm font-medium mb-1">Oportunidade » Funil *</label>
       <select formControlName="pipeline_id" class="w-full rounded border px-3 py-2">
@@ -34,15 +41,47 @@
       </select>
     </div>
 
+    <!-- Etapas (barra estilo Pipe) -->
     <div>
-      <label class="block text-sm font-medium mb-1">Oportunidade » Etapa *</label>
-      <select formControlName="stage_id" class="w-full rounded border px-3 py-2">
-        <option [ngValue]="null">Selecione...</option>
-        <option *ngFor="let s of stages" [ngValue]="s.id">{{ s.name }}</option>
-      </select>
-    </div>
-  </div>
+      <div class="mb-2 flex items-center justify-between">
+        <label class="block text-sm font-medium">Oportunidade » Etapa *</label>
+        <span class="text-xs text-gray-500" *ngIf="!form.value.stage_id">Selecione uma Etapa</span>
+      </div>
 
+      <div class="flex gap-2 overflow-x-auto py-2"
+           role="listbox"
+           aria-label="Etapas do funil"
+           (keydown)="onStageKeydown($event)"
+           tabindex="0">
+        <ng-container *ngFor="let s of stagesSorted; let i = index">
+          <button type="button"
+                  role="option"
+                  [attr.aria-selected]="form.value.stage_id === s.id"
+                  (click)="setStage(s.id)"
+                  class="group relative flex items-center gap-2 px-4 py-2 rounded-lg
+                         border transition min-w-[140px]
+                         focus:outline-none focus:ring-2"
+                  [ngClass]="stageClasses(i)"
+                  [disabled]="!form.value.pipeline_id">
+            <!-- bolinha -->
+            <span class="w-2.5 h-2.5 rounded-full" [ngClass]="dotClasses(i)"></span>
+            <span class="truncate text-sm font-medium">{{ s.name }}</span>
+            <!-- seta -->
+            <svg class="absolute -right-3 h-6 w-6"
+                 viewBox="0 0 24 24" fill="currentColor"
+                 [ngClass]="chevronClasses(i)">
+              <path d="M8 5v14l11-7-11-7z"/>
+            </svg>
+          </button>
+        </ng-container>
+      </div>
+
+      <!-- Control hidden para o form -->
+      <input type="hidden" formControlName="stage_id">
+    </div>
+  </div> <!-- /GRID 1 -->
+
+  <!-- GRID 2 -->
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
     <div>
       <label class="block text-sm font-medium mb-1">Oportunidade » Dono *</label>
@@ -61,8 +100,9 @@
       <label class="block text-sm font-medium mb-1">Pessoa » CPF</label>
       <input type="text" formControlName="person_cpf" class="w-full rounded border px-3 py-2">
     </div>
-  </div>
+  </div> <!-- /GRID 2 -->
 
+  <!-- GRID 3 -->
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
     <div>
       <label class="block text-sm font-medium mb-1">Pessoa » Telefone</label>
@@ -72,12 +112,15 @@
       <label class="block text-sm font-medium mb-1">Pessoa » E-mail</label>
       <input type="email" formControlName="email" class="w-full rounded border px-3 py-2">
     </div>
-  </div>
+  </div> <!-- /GRID 3 -->
 
+  <!-- Ações -->
   <div class="flex items-center justify-end gap-3 pt-2">
-    <button type="button" class="px-4 py-2 rounded border">Cancelar</button>
-    <button type="submit" class="px-5 py-2 rounded bg-emerald-600 text-white hover:bg-emerald-700">
-      Salvar
+    <button type="button" class="px-4 py-2 rounded border" (click)="close.emit()">Cancelar</button>
+    <button type="submit"
+            [disabled]="loading || form.invalid"
+            class="px-5 py-2 rounded bg-emerald-600 text-white hover:bg-emerald-700">
+      {{ editingId ? 'Salvar alterações' : 'Salvar' }}
     </button>
   </div>
 </form>

@@ -1,0 +1,42 @@
+<div *ngIf="loading" class="fixed inset-0 flex items-center justify-center bg-black/40 z-50">
+  <div class="w-10 h-10 border-4 border-primary-200 border-t-primary-600 rounded-full animate-spin"></div>
+</div>
+<vex-header botao="Origem" [func]="createOrigin"></vex-header>
+<div class="bg-card-gradient rounded-lg p-6 mt-2 relative hover:shadow-lg transition duration-200 ease-out-swift flex flex-col container grid grid-cols-2 gap-2 mb-2">
+  <div class="grid grid-cols-1 gap-2">
+    <span class="text-[30px] text-complement">Origens</span>
+    <span class="text-terciary">Gerencie as origens</span>
+  </div>
+</div>
+<div class="p-6 card container rounded-lg flex flex-col gap-6">
+
+  <div class="px-4 py-2 grid grid-cols-12 text-xs text-primary-800 border-b">
+    <div class="col-span-3">NOME</div>
+    <div class="col-span-3">ID</div>
+    <div class="col-span-3">DESCRIÇÃO</div>
+    <div class="col-span-2">STATUS</div>
+    <div class="col-span-1 text-right">AÇÕES</div>
+  </div>
+
+  <div *ngFor="let o of origins" class="px-4 py-3 grid grid-cols-12 items-center border-b">
+    <div class="col-span-3 text-sm">{{ o.name || '—' }}</div>
+    <div class="col-span-3 flex items-center gap-2">
+      {{ o.id }}
+    </div>
+    <div class="col-span-3 text-sm truncate" >{{ o.description || '—' }}</div>
+
+
+    <div class="col-span-2 flex items-center gap-2">
+      {{ o.active ? "Ativo" : "Inativo" }}
+    </div>
+
+    <div class="col-span-1 flex justify-end gap-2">
+      <button mat-icon-button matTooltip="Editar" class="text-principal" (click)="editOrigins(o)">
+        <mat-icon svgIcon="mat:edit"></mat-icon>
+      </button>
+      <button mat-icon-button matTooltip="Deletar" class="text-button" (click)="deleteOrigin(o.id, o.name)">
+        <mat-icon svgIcon="mat:delete"></mat-icon>
+      </button>
+    </div>
+  </div>
+</div>

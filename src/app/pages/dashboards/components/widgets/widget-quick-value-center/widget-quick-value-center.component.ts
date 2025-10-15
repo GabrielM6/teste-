@@ -18,6 +18,8 @@ import { MatCardModule } from '@angular/material/card';
 import { TooltipComponent } from '../tooltip/tooltip.component';
 import { trigger, state, style, transition, animate } from '@angular/animations';
 import { DecimalPipe } from '@angular/common';
+import { MatIconRegistry } from '@angular/material/icon';
+import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
   selector: 'vex-widget-quick-value-center',
@@ -58,6 +60,7 @@ export class WidgetQuickValueCenterComponent implements OnInit {
   @Input({ required: true }) oldValue!: number;
   @Input({ required: true }) tooltip!: string;
   @Input({}) posicao!: 'cima' | 'baixo';
+  
 
 
   @Input() helpText?: string;
@@ -69,7 +72,18 @@ export class WidgetQuickValueCenterComponent implements OnInit {
 
   showButton: boolean = false;
 
-  constructor(private _bottomSheet: MatBottomSheet) {}
+  constructor(private _bottomSheet: MatBottomSheet, private matIconRegistry: MatIconRegistry, private sanitizer: DomSanitizer) {
+       const icons = [
+        'Ativo 2',
+      ];
+  
+        icons.forEach(icon => {
+          this.matIconRegistry.addSvgIcon(
+            icon,
+            this.sanitizer.bypassSecurityTrustResourceUrl(`assets/img/icons/icons_dashboard/${icon}.svg`)
+          );
+        });
+    }
 
   ngOnInit() {}
 

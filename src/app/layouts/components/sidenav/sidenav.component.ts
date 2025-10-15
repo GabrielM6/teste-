@@ -68,7 +68,7 @@ export class SidenavComponent implements OnInit {
 
   ) {}
 
-  profileImage: string = 'https://img.freepik.com/psd-gratuitas/ilustracao-de-renderizacao-3d-isolada-do-icone-do-google_47987-9777.jpg'
+  profileImage?: string 
   tradingName = ''
   profile: any
 
@@ -77,7 +77,7 @@ export class SidenavComponent implements OnInit {
     this.layoutService.collapseSidenav()
     this.profile = this.auth.getLoggedProfile();
     this.auth.loadUserProfile()
-    this.profileImage = this.profile.picture
+    this.getUserPhoto()
     this.getUserCompany()
   }
 
@@ -132,6 +132,13 @@ export class SidenavComponent implements OnInit {
       maxWidth: '600px'
     });
   }
+
+  getUserPhoto(){
+    this.userService.getMe().subscribe(user => {
+      this.profileImage = user.avatar
+    })
+
+  }
   
   getUserCompany(){
     this.userService.getMe().subscribe(user => {
@@ -147,7 +154,5 @@ export class SidenavComponent implements OnInit {
       return word.charAt(0).toUpperCase() + word.slice(1);
     })
     .join(' ');
-}
-  
-
+  }
 }

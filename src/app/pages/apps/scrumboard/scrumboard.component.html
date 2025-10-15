@@ -6,12 +6,14 @@
   <div class="flex-none">
     <!-- Header do board -->
     <vex-header botao="Oportunidade" [func]="funcAbrir" class="bg-primary-50/40 border-b border-primary-200">
-
-      <!-- Pipeline -->
+      <div class="ml-auto">
+        <!-- Pipeline -->
       <mat-form-field
         appearance="outline"
         class="h-12 mr-4 ml-4
-               [&_.mat-mdc-text-field-wrapper]:!bg-gray-200
+               [&_.mat-mdc-text-field-wrapper]:!bg-background-select
+               [&_.mat-mdc-select-value]:!text-terciary
+               [&_.mat-mdc-select-placeholder]:!text-terciary
                [&_.mat-mdc-form-field-flex]:h-12
                [&_.mdc-text-field--outlined]:h-12
                [&_.mat-mdc-form-field-infix]:py-0
@@ -26,28 +28,29 @@
         </mat-select>
       </mat-form-field>
 
-      <!-- Usuário
+      <!-- Usuário-->
       <mat-form-field
         appearance="outline"
-        class="h-12 mr-4
-               [&_.mat-mdc-form-field-infix]:text-primary-400
-               [&_.mat-mdc-select-placeholder]:text-primary-400
-               [&_.mat-mdc-form-field-outline]:!border-accent-500
-               focus-within:[&_.mat-mdc-form-field-outline]:!border-accent-700
-               [&_.mat-mdc-text-field-wrapper]:!bg-primary-950
+        class="h-12 mr-4 ml-4
+               [&_.mat-mdc-text-field-wrapper]:!bg-background-select
+               [&_.mat-mdc-select-value]:!text-terciary
+               [&_.mat-mdc-select-placeholder]:!text-terciary
                [&_.mat-mdc-form-field-flex]:h-12
                [&_.mdc-text-field--outlined]:h-12
                [&_.mat-mdc-form-field-infix]:py-0
                [&_.mat-mdc-select-trigger]:h-12
                [&_.mat-mdc-select-trigger]:flex
                [&_.mat-mdc-select-trigger]:items-center
-               focus-within:ring-2 focus-within:ring-primary-300 rounded-md">
-        <mat-select placeholder="Usuário" [(value)]="selectedUser">
-          <mat-option *ngFor="let user of users" [value]="user">
+               focus-within:ring-2 focus-within:ring-accent-300 rounded-md">
+        <mat-select placeholder="Usuário" [(ngModel)]="selectedUserId" (selectionChange)="onUserChange($event.value)">
+          <mat-option [value]="null">Todos</mat-option>
+          <mat-option *ngFor="let user of users" [value]="user.id">
             {{ user.name }}
           </mat-option>
         </mat-select>
-      </mat-form-field>-->
+      </mat-form-field>
+      </div>
+      
     </vex-header>
   </div>
 
@@ -56,8 +59,7 @@
     [class.container]="isVerticalLayout$ | async"
     class="flex-1 min-h-0 overflow-hidden flex flex-col">
 
-    <div class="h-[calc(100vh-10px)]  /* ajuste o 96px ao tamanho do topo */
-            overflow-x-auto overflow-y-hidden
+    <div class="flex-1 min-h-0 overflow-x-auto overflow-y-hidden
             flex items-start gap-3 p-6">
 
 
@@ -65,43 +67,44 @@
       <div
         *ngFor="let stage of stages; index as i; trackBy: trackById"
         @fadeInUp
-        class="group rounded-xl overflow-hidden h-full w-full max-w-xs flex-none flex flex-col
-           bg-white/90 backdrop-blur ring-1 ring-primary-200 shadow-sm hover:shadow-md transition">
+        class="group rounded overflow-hidden h-full min-h-0 
+         w-full max-w-xs flex-none flex flex-col
+         bg-card-gradient backdrop-blur ring-1 ring-primary-200 shadow-sm hover:shadow-md transition">
 
         <!-- Cabeçalho da coluna -->
         <div
           class="sticky top-0 z-10 px-4 py-3 flex items-center justify-between
-             bg-gradient-to-b from-primary-50 to-white/90
-             border-b border-primary-200 backdrop-blur">
-          <h2 class="text-primary-800 subheading-2 font-semibold m-0 select-none">
+             bg-transparent from-primary-50 to-white/90
+             backdrop-blur">
+          <h2 class="text-terciary subheading-2 font-semibold m-0 select-none">
             {{ stage.name }}
           </h2>
           <span
             class="ml-2 inline-flex items-center justify-center min-w-6 h-6 px-2
-               text-xs font-semibold rounded-full
-               bg-primary-100 text-primary-700 ring-1 ring-primary-200">
-        {{ stage.deals?.length || 0 }}
-      </span>
+               text-xs font-semibold rounded
+               bg-primary-900 text-terciary ring-1">
+            {{ stage.deals.length || 0 }}
+          </span>
         </div>
 
         <!-- faixa lateral -->
-        <div class="relative flex-auto">
-      <span class="absolute inset-y-0 left-0 w-1
-                   bg-primary-600 group-hover:bg-primary-950 transition"></span>
+        <div class="relative flex-auto min-h-0">
+          <span class="absolute inset-y-0 left-0 w-1
+                   bg-transparent transition"></span>
 
-          <vex-scrollbar class="flex-auto h-full">
+          <vex-scrollbar class="bg-transparent flex-auto h-full">
             <div
               (cdkDropListDropped)="onDealDrop($event, stage)"
               [id]="'stage-' + stage.id"
               [cdkDropListConnectedTo]="getConnectedStageIds()"
               [cdkDropListData]="stage.deals"
               cdkDropList
-              class="flex-auto min-h-screen pl-3 pr-2 pb-5
-                 bg-primary-50/40
+              class="flex-auto min-h-40 pl-3 pr-2 pb-5
+                 bg-transparent
                  [&.cdk-drop-list-dragging]:ring-2
                  [&.cdk-drop-list-dragging]:ring-primary-600
-                 [&.cdk-drop-list-dragging]:bg-primary-50"
-              id="{{ stage.id }}">
+                 "
+              >
 
               <div class="pt-3 space-y-4">
                 <div *ngFor="let d of stage.deals; trackBy: trackById"
@@ -111,7 +114,7 @@
                     class="cursor-pointer hover:shadow-lg hover:ring-1 hover:ring-primary-600
                        ring-1 ring-primary-100 rounded-lg transition"
                     [title]="d.title"
-                    origem="teste"
+                    [origem]="d.origin_name"
                     [responsavel]="d.owner_name"
                     [pessoa]="d.person?.name ?? ''"
                     [telefone]=" d.primary_phone || d.person?.phones?.[0]?.phone || '—'"
@@ -119,7 +122,7 @@
                     [dataCriacao]="fmt1(d.created_at)"
                     [ultimaAtualizacao]="fmt2(d.updated_at)"
                     [avatarUrl]="d.owner_avatar"
-                    cor="#fffec2" />
+                    cor="#f4f4f4" />
                 </div>
               </div>
             </div>
@@ -127,6 +130,5 @@
         </div>
       </div>
     </div>
-
   </div>
 </div>

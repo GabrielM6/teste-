@@ -3,9 +3,9 @@
 </div>
 
 <vex-status-instance></vex-status-instance>
-<div class="card p-6 relative hover:shadow-lg transition duration-200 ease-out-swift flex flex-col container grid grid-cols-2 gap-2 mb-2">
+<div class="bg-card-gradient rounded-lg p-6 relative hover:shadow-lg transition duration-200 ease-out-swift flex flex-col container grid grid-cols-2 gap-2 mb-2">
   <div class="grid grid-cols-1 gap-2">
-    <span class="text-[30px] text-primary-800">Configurações de usuário</span>
+    <span class="text-[30px] text-complement">Configurações de usuário</span>
     <span class="text-primary-500">Gerencie as configurações de usuário</span>
   </div>
 </div>
@@ -15,7 +15,7 @@
   <div class="flex-shrink-0 w-full md:w-44 flex flex-col items-center">
     <div class="w-36 h-36 rounded-full overflow-hidden border">
       <img
-        [src]="avatarPreview || meAvatarUrl || 'assets/img/avatars/noavatar.png'"
+        [src]="avatarPreview || (meAvatarUrl ? meAvatarUrl + cacheQS : 'assets/img/avatars/noavatar.png')"
         alt="Foto de perfil"
         class="w-full h-full object-cover"/>
     </div>
@@ -34,62 +34,67 @@
   <form [formGroup]="form" (ngSubmit)="save()" class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4">
     <!-- Nome -->
     <mat-form-field class="
-      [&_.mat-mdc-text-field-wrapper]:!bg-gray-200
-      [&_input.mat-mdc-input-element]:!text-primary-800
-      [&_input.mat-mdc-input-element::placeholder]:!text-primary-500
-      [&_.mdc-notched-outline__leading]:!border-primary-700
-      [&_.mdc-notched-outline__notch]:!border-primary-700
-      [&_.mdc-notched-outline__trailing]:!border-primary-700" appearance="outline">
-      <mat-label class="text-back">Nome *</mat-label>
+      [&_.mat-mdc-text-field-wrapper]:!bg-transparent
+      [&_input.mat-mdc-input-element]:!text-principal
+      [&_input.mat-mdc-input-element::placeholder]:!text-terciary
+      [&_.mdc-notched-outline__leading]:!border-principal
+      [&_.mdc-notched-outline__notch]:!border-principal
+      [&_.mdc-notched-outline__trailing]:!border-principal
+      " appearance="outline">
+      <mat-label class="text-principal">Nome *</mat-label>
       <input matInput formControlName="name" />
     </mat-form-field>
 
     <!-- Email -->
     <mat-form-field class="
-      [&_.mat-mdc-text-field-wrapper]:!bg-gray-200
-      [&_input.mat-mdc-input-element]:!text-primary-800
-      [&_input.mat-mdc-input-element::placeholder]:!text-primary-500
-      [&_.mdc-notched-outline__leading]:!border-primary-700
-      [&_.mdc-notched-outline__notch]:!border-primary-700
-      [&_.mdc-notched-outline__trailing]:!border-primary-700" appearance="outline">
-      <mat-label class="text-back">E-mail *</mat-label>
+      [&_.mat-mdc-text-field-wrapper]:!bg-transparent
+      [&_input.mat-mdc-input-element]:!text-principal
+      [&_input.mat-mdc-input-element::placeholder]:!text-terciary
+      [&_.mdc-notched-outline__leading]:!border-principal
+      [&_.mdc-notched-outline__notch]:!border-principal
+      [&_.mdc-notched-outline__trailing]:!border-principal
+      " appearance="outline">
+      <mat-label class="text-principal">E-mail *</mat-label>
       <input matInput formControlName="email" />
     </mat-form-field>
 
     <!-- Data de nascimento -->
     <mat-form-field class="
-      [&_.mat-mdc-text-field-wrapper]:!bg-gray-200
-      [&_input.mat-mdc-input-element]:!text-primary-800
-      [&_input.mat-mdc-input-element::placeholder]:!text-primary-500
-      [&_.mdc-notched-outline__leading]:!border-primary-700
-      [&_.mdc-notched-outline__notch]:!border-primary-700
-      [&_.mdc-notched-outline__trailing]:!border-primary-700" appearance="outline">
-      <mat-label class="text-back">Data de nascimento</mat-label>
+      [&_.mat-mdc-text-field-wrapper]:!bg-transparent
+      [&_input.mat-mdc-input-element]:!text-principal
+      [&_input.mat-mdc-input-element::placeholder]:!text-terciary
+      [&_.mdc-notched-outline__leading]:!border-principal
+      [&_.mdc-notched-outline__notch]:!border-principal
+      [&_.mdc-notched-outline__trailing]:!border-principal
+      " appearance="outline">
+      <mat-label class="text-principal">Data de nascimento</mat-label>
       <input matInput type="date" formControlName="birth_date" />
     </mat-form-field>
 
     <!-- CPF -->
     <mat-form-field class="
-      [&_.mat-mdc-text-field-wrapper]:!bg-gray-200
-      [&_input.mat-mdc-input-element]:!text-primary-800
-      [&_input.mat-mdc-input-element::placeholder]:!text-primary-500
-      [&_.mdc-notched-outline__leading]:!border-primary-700
-      [&_.mdc-notched-outline__notch]:!border-primary-700
-      [&_.mdc-notched-outline__trailing]:!border-primary-700" appearance="outline">
-      <mat-label class="text-back">CPF</mat-label>
+      [&_.mat-mdc-text-field-wrapper]:!bg-transparent
+      [&_input.mat-mdc-input-element]:!text-principal
+      [&_input.mat-mdc-input-element::placeholder]:!text-terciary
+      [&_.mdc-notched-outline__leading]:!border-principal
+      [&_.mdc-notched-outline__notch]:!border-principal
+      [&_.mdc-notched-outline__trailing]:!border-principal
+      " appearance="outline">
+      <mat-label class="text-principal">CPF</mat-label>
       <input matInput formControlName="cpf" />
     </mat-form-field>
 
     <!-- Telefone (com prefixo simples) -->
     <div class="flex gap-2 items-center w-full">
-      <mat-form-field class="w-28
-      [&_.mat-mdc-text-field-wrapper]:!bg-gray-200
-      [&_input.mat-mdc-input-element]:!text-primary-800
-      [&_input.mat-mdc-input-element::placeholder]:!text-primary-500
-      [&_.mdc-notched-outline__leading]:!border-primary-700
-      [&_.mdc-notched-outline__notch]:!border-primary-700
-      [&_.mdc-notched-outline__trailing]:!border-primary-700" appearance="outline">
-        <mat-label class="text-back">DDI</mat-label>
+      <mat-form-field class="
+      [&_.mat-mdc-text-field-wrapper]:!bg-transparent
+      [&_input.mat-mdc-input-element]:!text-principal
+      [&_input.mat-mdc-input-element::placeholder]:!text-terciary
+      [&_.mdc-notched-outline__leading]:!border-principal
+      [&_.mdc-notched-outline__notch]:!border-principal
+      [&_.mdc-notched-outline__trailing]:!border-principal
+      " appearance="outline">
+        <mat-label class="text-principal">DDI</mat-label>
         <mat-select formControlName="ddi">
           <mat-option value="+55">+55</mat-option>
           <!-- outras opções -->
@@ -97,33 +102,35 @@
       </mat-form-field>
 
       <mat-form-field class="
-      [&_.mat-mdc-text-field-wrapper]:!bg-gray-200
-      [&_input.mat-mdc-input-element]:!text-primary-800
-      [&_input.mat-mdc-input-element::placeholder]:!text-primary-500
-      [&_.mdc-notched-outline__leading]:!border-primary-700
-      [&_.mdc-notched-outline__notch]:!border-primary-700
-      [&_.mdc-notched-outline__trailing]:!border-primary-700" appearance="outline">
-        <mat-label class="text-back">Telefone *</mat-label>
+      [&_.mat-mdc-text-field-wrapper]:!bg-transparent
+      [&_input.mat-mdc-input-element]:!text-principal
+      [&_input.mat-mdc-input-element::placeholder]:!text-terciary
+      [&_.mdc-notched-outline__leading]:!border-principal
+      [&_.mdc-notched-outline__notch]:!border-principal
+      [&_.mdc-notched-outline__trailing]:!border-principal
+      " appearance="outline">
+        <mat-label class="text-principal">Telefone *</mat-label>
         <input matInput formControlName="phone" />
       </mat-form-field>
     </div>
 
     <!-- Celular -->
     <mat-form-field class="
-      [&_.mat-mdc-text-field-wrapper]:!bg-gray-200
-      [&_input.mat-mdc-input-element]:!text-primary-800
-      [&_input.mat-mdc-input-element::placeholder]:!text-primary-500
-      [&_.mdc-notched-outline__leading]:!border-primary-700
-      [&_.mdc-notched-outline__notch]:!border-primary-700
-      [&_.mdc-notched-outline__trailing]:!border-primary-700" appearance="outline">
-      <mat-label class="text-back">Celular *</mat-label>
+      [&_.mat-mdc-text-field-wrapper]:!bg-transparent
+      [&_input.mat-mdc-input-element]:!text-principal
+      [&_input.mat-mdc-input-element::placeholder]:!text-terciary
+      [&_.mdc-notched-outline__leading]:!border-principal
+      [&_.mdc-notched-outline__notch]:!border-principal
+      [&_.mdc-notched-outline__trailing]:!border-principal
+      " appearance="outline">
+      <mat-label class="text-principal">Celular *</mat-label>
       <input matInput formControlName="cellphone" />
       <mat-hint>Campo obrigatório para ativar ligações</mat-hint>
     </mat-form-field>
 
     <!-- Botões -->
     <div class="md:col-span-2 flex justify-end gap-3 mt-2">
-      <button type="submit" [disabled]="form.invalid" class="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700">
+      <button type="submit" [disabled]="form.invalid" class="px-4 py-2 rounded bg-button text-white hover:bg-blue-700">
         Salvar
       </button>
     </div>

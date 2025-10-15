@@ -1,25 +1,27 @@
 <div class="overflow-hidden w-full flex flex-col">
   <div class="border-b py-2 px-6 flex justfy-center mt-3">
     <div class="filters grid sm:grid-cols-2 gap-2 below-sm:grid-cols-1">
-      <mat-form-field appearance="outline" class="
-      [&_.mat-mdc-text-field-wrapper]:!bg-gray-200
-      [&_input.mat-mdc-input-element]:!text-primary-500
-      [&_input.mat-mdc-input-element::placeholder]:!text-primary-500
-      [&_.mdc-notched-outline__leading]:!border-primary-200
-      [&_.mdc-notched-outline__notch]:!border-primary-200
-      [&_.mdc-notched-outline__trailing]:!border-primary-200">
-        <mat-label class="text-primary-500">Filtro por Nome</mat-label>
-        <input matInput (keyup)="applyFilter('nome', $any($event.target).value)" >
-      </mat-form-field>
+    
+      <mat-form-field appearance="outline" floatLabel="always" class="
+      [&_.mat-mdc-text-field-wrapper]:!bg-transparent
+      [&_input.mat-mdc-input-element]:!text-principal
+      [&_input.mat-mdc-input-element::placeholder]:!text-terciary
+      [&_.mdc-notched-outline__leading]:!border-principal
+      [&_.mdc-notched-outline__notch]:!border-principal
+      [&_.mdc-notched-outline__trailing]:!border-principal
+      ">
+      <mat-label class="text-principal">Filtro por Nome</mat-label>
+      <input matInput (keyup)="applyFilter('nome', $any($event.target).value)" >
+    </mat-form-field>
 
-      <mat-form-field appearance="outline" class="
-      [&_.mat-mdc-text-field-wrapper]:!bg-gray-200
-      [&_input.mat-mdc-input-element]:!text-primary-500
-      [&_input.mat-mdc-input-element::placeholder]:!text-primary-500
-      [&_.mdc-notched-outline__leading]:!border-primary-200
-      [&_.mdc-notched-outline__notch]:!border-primary-200
-      [&_.mdc-notched-outline__trailing]:!border-primary-200">
-        <mat-label class="text-primary-500">Filtro por Telefone</mat-label>
+      <mat-form-field appearance="outline" floatLabel="always" class="
+      [&_.mat-mdc-text-field-wrapper]:!bg-transparent
+      [&_input.mat-mdc-input-element]:!text-principal
+      [&_input.mat-mdc-input-element::placeholder]:!text-terciary
+      [&_.mdc-notched-outline__leading]:!border-principal
+      [&_.mdc-notched-outline__notch]:!border-principal
+      [&_.mdc-notched-outline__trailing]:!border-principal">
+        <mat-label class="text-principal">Filtro por Telefone</mat-label>
         <input matInput (keyup)="applyFilter('telefone', $any($event.target).value)" class="bg-primary-950 text-primary-50">
       </mat-form-field>
     </div>
@@ -69,7 +71,7 @@
             {{ column.label }}
           </th>
           <td *matCellDef="let row" [ngClass]="column.cssClasses" mat-cell>
-            <button color="primary" mat-flat-button (click)="column.action?.(row)">CRM</button>
+            <button class="!bg-button !text-white" mat-flat-button (click)="column.action?.(row)">CRM</button>
           </td>
         </ng-container>
 

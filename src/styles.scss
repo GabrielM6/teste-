@@ -2,18 +2,51 @@
 @import "~highlight.js/styles/androidstudio.css";
 // Vex Core
 @import "./@vex/styles/core";
+@import 'quill/dist/quill.snow.css';
+/* No seu styles.scss */
+.ql-snow .ql-picker.ql-size .ql-picker-item::before,
+.ql-snow .ql-picker.ql-size .ql-picker-label::before {
+  content: attr(data-value) !important;
+}
 
-/*
+/* Mapear para mostrar só o número (sem "px") no menu */
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="8px"]::before { content: "8" !important; }
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="9px"]::before { content: "9" !important; }
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="10px"]::before { content: "10" !important; }
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="11px"]::before { content: "11" !important; }
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="12px"]::before { content: "12" !important; }
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="14px"]::before { content: "14" !important; }
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="18px"]::before { content: "18" !important; }
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="24px"]::before { content: "24" !important; }
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="36px"]::before { content: "36" !important; }
+
+/* E o rótulo fechado do picker (mostra o selecionado) */
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="8px"]::before { content: "8" !important; }
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="9px"]::before { content: "9" !important; }
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="10px"]::before { content: "10" !important; }
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="11px"]::before { content: "11" !important; }
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="12px"]::before { content: "12" !important; }
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="14px"]::before { content: "14" !important; }
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="18px"]::before { content: "18" !important; }
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="24px"]::before { content: "24" !important; }
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="36px"]::before { content: "36" !important; }
+
+/* Quando nenhum valor está aplicado, o Quill não define data-value: mostramos "Normal" */
+.ql-snow .ql-picker.ql-size .ql-picker-label:not([data-value])::before {
+  content: "Normal" !important;
+}
+  /*
   You can override any CSS Variable or style here
-  Example:
+  Example:*/
 
   :root {
-   --vex-sidenav-background: #333333;
+   --vex-sidenav-background: #240046;
+   --vex-sidenav-item-icon-color-active: var(--vex-color-primary)
   }
-
+/*
   All possible variables can be found in @vex/styles/core or by simply inspecting the element you want to change
-  in Chrome/Firefox DevTools
-*/
+  in Chrome/Firefox DevTools*/
+
 
 /**
   Uncomment the below code and adjust the values to fit your colors, the application will automatically adjust

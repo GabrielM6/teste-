@@ -76,6 +76,11 @@ import { DealFormComponent } from '../../dashboards/components/deal-form/deal-fo
 })
 export class ScrumboardComponent implements OnInit {
 
+
+
+  selectedUserId: number | null = null;
+
+
   showDealModal = false;
   editingId?: number;
   deals: any[] = [];
@@ -98,10 +103,7 @@ export class ScrumboardComponent implements OnInit {
   pipelines: Array<{ id:number; name:string }> = [];
   selectedPipelineId: number | null = null;
 
-  users = [
-    { name: 'Gabriel', role: 'Referência', image: 'assets/user.jpg' },
-    { name: 'Maria', role: 'Gestora', image: 'assets/user2.jpg' }
-  ];
+  users: any[] = [];
   selectedUser = this.users[0];
 
   user = this.users[0];
@@ -154,9 +156,11 @@ export class ScrumboardComponent implements OnInit {
   profile: any
 
   ngOnInit() {
-       this.profile = this.auth.getLoggedProfile()
-       this.reload();
-       this.getpipelinesList();
+    this.profile = this.auth.getLoggedProfile()
+    this.reload();
+    this.getpipelinesList();
+    this.api.listUsers().subscribe(v => this.users = v);
+
   }
 
   open(board: Scrumboard, list: ScrumboardList, card: ScrumboardCard) {
@@ -407,15 +411,19 @@ export class ScrumboardComponent implements OnInit {
     this.api.listStages(pipelineId).subscribe(res => {
       this.stages = (res.results ?? res).map((s: any) => ({ ...s, deals: [] }));
       this.buildColumns()
-      this.loading = false
     });
   }
 
   loadDeals(pipelineId?: number) {
-    const params = pipelineId ? { pipeline_id: pipelineId } : undefined;
+    this.loading = true
+    const params: any = {};
+    if (pipelineId != null) params.pipeline_id = pipelineId;
+    if (this.selectedUserId != null) params.owner_id = this.selectedUserId;
+
     this.api.listDeals(params).subscribe(res => {
       this.deals = res.results ?? res;
       this.buildColumns();
+      this.loading = false
     });
   }
 
@@ -472,7 +480,7 @@ export class ScrumboardComponent implements OnInit {
   funcAbrir = () => this.abrirModal(this.selectedPipelineId ?? null);
 
   editarDeals(deal: any){
-    const dialogRef = this.dialog.open(CriarOportunidadeComponent,{width: "500px", data: {deal}})
+    const dialogRef = this.dialog.open(CriarOportunidadeComponent,{width: "800px", data: {deal}})
 
     dialogRef.afterClosed().subscribe(result => {
         if (result?.saved) {
@@ -495,6 +503,11 @@ export class ScrumboardComponent implements OnInit {
 
   private clearLastPipelineId(): void {
     localStorage.removeItem(this.LAST_PIPELINE_KEY);
+  }
+
+  onUserChange(id: number | null) {
+    this.selectedUserId = id;
+    this.loadDeals(this.selectedPipelineId || undefined);
   }
 
 

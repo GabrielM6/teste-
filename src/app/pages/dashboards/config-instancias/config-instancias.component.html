@@ -1,11 +1,11 @@
 <vex-status-instance></vex-status-instance>
-<div class="card p-6 relative hover:shadow-lg transition duration-200 ease-out-swift flex flex-col container grid grid-cols-2 gap-2 mb-2">
+<div class="bg-card-gradient rounded-lg p-6 relative hover:shadow-lg transition duration-200 ease-out-swift flex flex-col container grid grid-cols-2 gap-2 mb-2">
   <div class="grid grid-cols-1 gap-2">
-    <span class="text-[30px] text-primary-500">Configurações da conta</span>
-    <span class="text-primary-50">Gerencie as configurações da sua conta</span>
+    <span class="text-[30px] text-complement">Configurações da conta</span>
+    <span class="text-terciary">Gerencie as configurações da sua conta</span>
   </div>
 </div>
-<div class="p-6 flex flex-row gap-4 card container">
+<div class="p-6 flex flex-row gap-4 container card">
     <app-qr (loadingChange)="onLoadingChange($event)"></app-qr>
 </div>
 

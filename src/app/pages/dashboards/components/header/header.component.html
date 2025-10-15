@@ -1,9 +1,9 @@
 <vex-secondary-toolbar [current]="current"
-  class="h-16 bg-primary-50/40 border-b border-primary-200 shadow-sm">
+  class="h-16 border-b border-primary-200 shadow-sm">
 
   <button
     mat-icon-button
-    class="mr-3 lg:hidden"
+    class="mr-1 lg:hidden text-terciary"
     aria-label="Abrir menu lateral"
     title="Abrir menu"
     (click)="openSidenav()">
@@ -11,8 +11,10 @@
   </button>
 
   <!-- Caixa de busca -->
-  <div class="search-box flex items-center px-3 py-1 rounded-md border border-primary-200 bg-white
-              focus-within:ring-2 focus-within:ring-accent-300 transition">
+  <div class="search-box 
+            flex items-center px-3 py-1 rounded-md border border-primary-200 !bg-background-select
+            focus-within:ring-2 focus-within:ring-accent-300 transition
+            w-full max-w-xs md:max-w-sm">
     <mat-icon class="mr-2 text-primary-600" svgIcon="mat:search"></mat-icon>
     <input
       type="text"

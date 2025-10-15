@@ -20,11 +20,13 @@ export class AuthCallbackComponent {
     const email        = params['email'];
     const name         = params['nome'];     // backend envia 'nome'
     const picture      = params['picture'];
+    const usuario_id   = params['usuario_id'];
+    const perm         = params['perm']
 
     if (accessToken && refreshToken && email) {
       this.authService.setAuthTokensAndProfile(
         { access: accessToken, refresh: refreshToken },
-        { email, name, picture }
+        { email, name, picture, usuario_id, perm }
       );
       this.router.navigate(['/dashboard'], { replaceUrl: true });
     } else {

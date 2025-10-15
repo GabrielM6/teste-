@@ -7,6 +7,10 @@ import { from, interval, Subscription } from 'rxjs';
 import { NgModel, FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { StatusInstanceComponent } from 'src/app/layouts/components/status-instance/status-instance.component';
+import { MatIconRegistry } from '@angular/material/icon';
+import { DomSanitizer } from '@angular/platform-browser';
+import { VexLayoutService } from '@vex/services/vex-layout.service'; // <-- importar
+
 
 @Component({
   selector: 'vex-dashboard-analytics',
@@ -47,7 +51,48 @@ export class DashboardAnalyticsComponent {
   error: string | null = null;
 
 
-  constructor(private dashboardService: DashboardService) {}
+  constructor(private dashboardService: DashboardService, private layoutService: VexLayoutService, private matIconRegistry: MatIconRegistry, private sanitizer: DomSanitizer) {
+     const icons = [
+      'Ativo 1',
+      'Ativo 2',
+      'Ativo 3',
+      'Ativo 4',
+      'Ativo 5',
+      'Ativo 6',
+      'Ativo 7',
+      'Ativo 8',
+      'Ativo 9',
+      'Ativo 10',
+      'Ativo 11',
+      'Ativo 12',
+      'Ativo 13',
+      'Ativo 14',
+      'Ativo 15',
+      'Ativo 16',
+      'Ativo 17',
+      'Ativo 18',
+      'Ativo 19',
+      'Ativo 20',
+      'Ativo 21',
+    ];
+
+      icons.forEach(icon => {
+        this.matIconRegistry.addSvgIcon(
+          icon,
+          this.sanitizer.bypassSecurityTrustResourceUrl(`assets/img/icons/icons_dashboard/${icon}.svg`)
+        );
+      });
+  }
+
+  openSidenav() {
+    this.layoutService.openSidenav();
+    this.layoutService.expandSidenav();
+  }
+
+      
+
+ 
+    
 
   ngOnInit() {
     this.loadLeadsQualificados();

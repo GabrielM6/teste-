@@ -1,5 +1,5 @@
 .vex-sidenav {
-  background: var(--vex-sidenav-background);
+  background: #240046;
   color: var(--vex-sidenav-color);
   height: 100%;
   @apply transition-all duration-400 ease-out-swift;
@@ -77,14 +77,14 @@
 
 /** SIDENAV TOOLBAR */
 .vex-sidenav-toolbar__container {
-  background: var(--vex-sidenav-background);
+  background: #240046;
 
   @apply sticky top-0 z-10;
 }
 
 .sidenav-toolbar {
   align-items: center;
-  background: var(--vex-sidenav-toolbar-background);
+  background: #240046;
   box-sizing: border-box;
   display: flex;
   flex-direction: row;
@@ -110,7 +110,7 @@
 
 /** VEX SIDENAV USER */
 .vex-sidenav-user__container {
-  background: var(--vex-sidenav-toolbar-background);
+  background:#240046;
   border-color: var(--vex-sidenav-section-divider-color);
   position: sticky;
   bottom: 0;
@@ -121,7 +121,7 @@
 }
 
 .vex-sidenav-user {
-  @apply relative transition-all duration-300 ease-out rounded hover:bg-white/10 select-none cursor-pointer p-1.5 pt-2;
+  @apply relative transition-all duration-300 ease-out rounded bg-[#] hover:bg-white/10 select-none cursor-pointer p-1.5 pt-2;
 }
 
 .vex-sidenav-user__image {

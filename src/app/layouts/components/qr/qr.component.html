@@ -1,13 +1,13 @@
 <form [formGroup]="form" (ngSubmit)="conectar()" class="flex w-full items-center gap-4">
   <div *ngIf="instancias.length" class="mt-2">
-    <label class="text-lg text-gray-600">Instância:</label>
+    <label class="text-lg text-pricipal">Instância:</label>
     <select formControlName="instancia" class="border rounded px-2 py-1 ml-1">
       <option *ngFor="let i of instancias" [value]="i.nome">{{ i.nome }}</option>
     </select>
   </div>
 
   <div class="mt-2">
-    <button type="submit" mat-flat-button color="primary" *ngIf="statusReady && status !== 'open'">
+    <button type="submit" mat-flat-button color="accent" *ngIf="statusReady && status !== 'open'">
       Gerar QRCODE
     </button>
   </div>
