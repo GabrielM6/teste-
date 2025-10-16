@@ -23,7 +23,16 @@ export class NavigationLoaderService {
       'Ativo 4',
       'Ativo 5',
       'Ativo 6',
+      'Ativo 22'
     ];
+
+    const icons2 = [
+      'Ativo 12-active',
+      'Ativo 13-active',
+      'Ativo 14-active',
+      'Ativo 15-active',
+
+    ]
 
       icons.forEach(icon => {
         this.matIconRegistry.addSvgIcon(
@@ -31,6 +40,13 @@ export class NavigationLoaderService {
           this.sanitizer.bypassSecurityTrustResourceUrl(`assets/img/icons/icons_dashboard/${icon}.svg`)
         );
       });
+
+      icons2.forEach(icon => {
+        this.matIconRegistry.addSvgIcon(
+          `${icon}-active`,
+          this.sanitizer.bypassSecurityTrustResourceUrl(`assets/img/icons/icons_dashboard_ativos/${icon}.svg`)
+        );
+      })
   }
 
   loadNavigation(): void {
@@ -67,7 +83,7 @@ export class NavigationLoaderService {
             type: 'link',
             label: 'Atividades',
             route: '/atividades',
-            icon: 'mat:assessment',
+            icon: 'Ativo 22',
           },
         ])
         }

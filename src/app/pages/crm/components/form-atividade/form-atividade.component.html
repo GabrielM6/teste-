@@ -63,7 +63,7 @@
           <option value="">Selecione o responsável</option>
           <option *ngFor="let u of users" [value]="u.id">{{ u.name }}</option>
         </select>
-
+        <!--
         <select [formControl]="f.reminder" class="w-full border rounded-lg px-3 py-2 bg-white">
           <option value="none">Lembrete</option>
           <option value="0">No horário</option>
@@ -72,7 +72,7 @@
           <option value="30">30 min antes</option>
           <option value="60">1 hora antes</option>
           <option value="1440">1 dia antes</option>
-        </select>
+        </select>-->
 
         <select [formControl]="f.dealId" class="w-full border rounded-lg px-3 py-2 bg-white">
           <option value="">Selecione a oportunidade</option>

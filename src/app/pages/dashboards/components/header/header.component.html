@@ -12,14 +12,13 @@
 
   <!-- Caixa de busca -->
   <div class="search-box 
-            flex items-center px-3 py-1 rounded-md border border-primary-200 !bg-background-select
-            focus-within:ring-2 focus-within:ring-accent-300 transition
-            w-full max-w-xs md:max-w-sm">
-    <mat-icon class="mr-2 text-primary-600" svgIcon="mat:search"></mat-icon>
+            flex items-center px-3 py-1 rounded-md !bg-background-select
+             transition w-full max-w-xs md:max-w-sm">
+    <mat-icon class="mr-2 text-terciary" svgIcon="mat:search"></mat-icon>
     <input
       type="text"
       matInput
-      class="outline-none text-primary-700 placeholder-primary-300"
+      class="outline-none text-terciary placeholder-terciary"
       placeholder="Busca global"
       [(ngModel)]="searchText" />
   </div>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Camada_2" data-name="Camada 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 67.91 78.95">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #240046;
+      }
+    </style>
+  </defs>
+  <g id="Camada_1-2" data-name="Camada 1">
+    <g id="Layer_2" data-name="Layer 2">
+      <g id="Social_Icon" data-name="Social Icon">
+        <g id="Avatar">
+          <path class="cls-1" d="M33.96,45.04c5.09,0,9.79-1.43,13.55-3.87,2.91-1.87,6.71-1.56,9.27.77,7.11,6.45,11.15,15.59,11.13,25.2v4.12c0,4.26-3.45,7.69-7.71,7.69H7.71C3.45,78.95,0,75.51,0,71.26v-4.12c-.03-9.59,4.01-18.75,11.12-25.18,2.56-2.33,6.37-2.64,9.27-.77,3.78,2.42,8.47,3.86,13.57,3.86h0Z"/>
+          <circle class="cls-1" cx="33.96" cy="19.09" r="19.09"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
