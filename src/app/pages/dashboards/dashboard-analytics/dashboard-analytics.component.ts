@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { WidgetQuickValueCenterComponent } from '../components/widgets/widget-quick-value-center/widget-quick-value-center.component';
+import { DashboardCard } from './components/dashboard-card/dashboard-card.component';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { DashboardService, DateFilter, Lead, PresetType } from 'src/app/services/dashboard.service';
 import { from, interval, Subscription } from 'rxjs';
 import { NgModel, FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { StatusInstanceComponent } from 'src/app/layouts/components/status-instance/status-instance.component';
+import { StatusInstanceComponent } from 'src/app/pages/pages/instance-settings/components/status-instance/status-instance.component';
 import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
 import { VexLayoutService } from '@vex/services/vex-layout.service'; // <-- importar
@@ -20,7 +20,7 @@ import { VexLayoutService } from '@vex/services/vex-layout.service'; // <-- impo
   imports: [
     MatButtonModule,
     MatIconModule,
-    WidgetQuickValueCenterComponent,
+    DashboardCard,
     FormsModule, CommonModule, StatusInstanceComponent
   ]
 })
@@ -95,13 +95,13 @@ export class DashboardAnalyticsComponent {
     
 
   ngOnInit() {
-    this.loadLeadsQualificados();
-    this.loadConversasIniciadas()
-    this.loadReunioesAgendadas()
+    this.loadQualifiedLeads();
+    this.loadStartedConversations()
+    this.loadScheduledMeetings()
     this.loadShowRate()
-    this.loadTempoMedioResposta()
-    this.loadAgendamentoPorLead()
-    this.loadLeadsPerdidos()
+    this.loadAverageResponseTime()
+    this.loadSchedulingByLead()
+    this.loadLostLeads()
 
     const dateFilter: DateFilter = {preset: 'today'} 
   }
@@ -110,13 +110,13 @@ export class DashboardAnalyticsComponent {
   onPresetChange(preset: PresetType) {
     this.selectedPreset = preset;
     if (preset !== 'custom') {
-      this.loadLeadsQualificados();
-      this.loadConversasIniciadas()
-      this.loadReunioesAgendadas()
-      this.loadAgendamentoPorLead()
+      this.loadQualifiedLeads();
+      this.loadStartedConversations()
+      this.loadScheduledMeetings()
+      this.loadSchedulingByLead()
       this.loadShowRate()
-      this.loadTempoMedioResposta()
-      this.loadLeadsPerdidos()
+      this.loadAverageResponseTime()
+      this.loadLostLeads()
 
     }
   }
@@ -136,7 +136,7 @@ export class DashboardAnalyticsComponent {
     console.warn('Intervalo de datas inválido.');
     return;
   }
-  this.loadConversasIniciadas({
+  this.loadStartedConversations({
     preset: 'custom',
     from: fromDate,
     to: toDate
@@ -147,17 +147,17 @@ export class DashboardAnalyticsComponent {
     from: fromDate,
     to: toDate,
   });
-  this.loadLeadsQualificados({
+  this.loadQualifiedLeads({
     preset:'custom',
     from: fromDate,
     to: toDate
   })
-  this.loadReunioesAgendadas({
+  this.loadScheduledMeetings({
     preset:'custom',
     from: fromDate,
     to: toDate
   })
-  this.loadAgendamentoPorLead({
+  this.loadSchedulingByLead({
     preset:'custom',
     from: fromDate,
     to: toDate
@@ -167,12 +167,12 @@ export class DashboardAnalyticsComponent {
     from: fromDate,
     to: toDate
   })
-  this.loadTempoMedioResposta({
+  this.loadAverageResponseTime({
     preset:'custom',
     from: fromDate,
     to: toDate
   })
-  this.loadLeadsPerdidos({
+  this.loadLostLeads({
     preset:'custom',
     from: fromDate,
     to: toDate
@@ -222,7 +222,7 @@ export class DashboardAnalyticsComponent {
   variacaoLeadsQualificados: number = 0
 
 
-  loadLeadsQualificados(filter?: DateFilter) {
+  loadQualifiedLeads(filter?: DateFilter) {
 
     this.loading = true
     const effectiveFilter: DateFilter = filter ?? (
@@ -253,7 +253,7 @@ export class DashboardAnalyticsComponent {
   previousConversasIniciadas: number = 0
   variacaoConversasIniciadas: number = 0
 
-  loadConversasIniciadas(filter?: DateFilter) {
+  loadStartedConversations(filter?: DateFilter) {
     const effectiveFilter: DateFilter = filter ?? (
     this.selectedPreset === 'custom'
       ? {
@@ -280,7 +280,7 @@ export class DashboardAnalyticsComponent {
   previousReunioesAgendadas: number = 0
   variacaoReunioesAgendadas: number = 0
 
-  loadReunioesAgendadas(filter?: DateFilter) {
+  loadScheduledMeetings(filter?: DateFilter) {
     const effectiveFilter: DateFilter = filter ?? (
     this.selectedPreset === 'custom'
       ? {
@@ -308,7 +308,7 @@ export class DashboardAnalyticsComponent {
   previousAgendamentoPorLead: number = 0
   variacaoAgendamentoPorLead: number = 0
 
-  loadAgendamentoPorLead(filter?: DateFilter) {
+  loadSchedulingByLead(filter?: DateFilter) {
     const effectiveFilter: DateFilter = filter ?? (
     this.selectedPreset === 'custom'
       ? {
@@ -363,7 +363,7 @@ export class DashboardAnalyticsComponent {
   previousTempoMedioResposta: number = 0
   variacaoTempoMedopResposta: number = 0
   
-  loadTempoMedioResposta(filter?: DateFilter) {
+  loadAverageResponseTime(filter?: DateFilter) {
     const effectiveFilter: DateFilter = filter ?? (
     this.selectedPreset === 'custom'
       ? {
@@ -392,7 +392,7 @@ export class DashboardAnalyticsComponent {
   previousLeadsPerdidos: number = 0
   variacaoLeadsPerdidos: number = 0
   
-  loadLeadsPerdidos(filter?: DateFilter) {
+  loadLostLeads(filter?: DateFilter) {
     const effectiveFilter: DateFilter = filter ?? (
     this.selectedPreset === 'custom'
       ? {
@@ -419,12 +419,12 @@ export class DashboardAnalyticsComponent {
   }
 
   reloadData() {
-    this.loadLeadsQualificados();
-    this.loadConversasIniciadas();
-    this.loadAgendamentoPorLead()
+    this.loadQualifiedLeads();
+    this.loadStartedConversations();
+    this.loadSchedulingByLead()
     this.loadShowRate()
-    this.loadTempoMedioResposta()
-    this.loadLeadsPerdidos()
+    this.loadAverageResponseTime()
+    this.loadLostLeads()
   }
 
   autoRefresh: boolean = false; 

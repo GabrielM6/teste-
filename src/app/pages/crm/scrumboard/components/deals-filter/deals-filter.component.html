@@ -1,0 +1,83 @@
+<form class="p-4 grid gap-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 bg-white rounded-lg ring-1 ring-primary-200"
+[formGroup]="form"
+(ngSubmit)="emitApply()">
+
+    <!-- Título -->
+    <mat-form-field appearance="outline">
+      <mat-label>Título</mat-label>
+      <input matInput placeholder="Título da oportunidade" formControlName="title">
+    </mat-form-field>
+
+    <!-- Pessoa -->
+    <mat-form-field appearance="outline">
+      <mat-label>Pessoa</mat-label>
+      <mat-select formControlName="person_id">
+        <mat-option [value]="null" class="text-terciary">Selecione...</mat-option>
+        <mat-option *ngFor="let o of personList" [value]="o.id" class="text-terciary">{{ o.name }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Origem -->
+    <mat-form-field appearance="outline">
+      <mat-label>Origem</mat-label>
+      <mat-select formControlName="origin_id">
+        <mat-option [value]="null" class="text-terciary">Selecione...</mat-option>
+        <mat-option *ngFor="let o of origins" [value]="o.id" class="text-terciary">{{ o.name }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Valor de ... -->
+    <mat-form-field appearance="outline">
+      <mat-label>Valor mín.</mat-label>
+      <input matInput placeholder="Ex: 1.000,00" formControlName="amount_min">
+    </mat-form-field>
+
+    <!-- Valor até ... -->
+    <mat-form-field appearance="outline">
+      <mat-label>Valor máx.</mat-label>
+      <input matInput placeholder="Ex: 50.000,00" formControlName="amount_max">
+    </mat-form-field>
+
+    <!-- Data de cadastro (de) -->
+    <mat-form-field appearance="outline">
+      <mat-label>Cadastro (de)</mat-label>
+      <input matInput type="date" formControlName="created_from">
+    </mat-form-field>
+
+    <!-- Data de cadastro (até) -->
+    <mat-form-field appearance="outline">
+      <mat-label>Cadastro (até)</mat-label>
+      <input matInput type="date" formControlName="created_to">
+    </mat-form-field>
+
+    <!-- Etapa (pode filtrar client-side por pipeline selecionado, se quiser) -->
+    <mat-form-field appearance="outline">
+      <mat-label>Etapa</mat-label>
+      <mat-select formControlName="stage_id">
+        <mat-option [value]="''">Todas</mat-option>
+        <mat-option *ngFor="let s of stages" [value]="s.id">{{ s.name }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Situação de atividades -->
+    <mat-form-field appearance="outline">
+      <mat-label>Atividades</mat-label>
+      <mat-select formControlName="activity_state">
+        <mat-option *ngFor="let st of activityStates" [value]="st.value">{{ st.label }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Tipo de atividade (opcional) -->
+    <mat-form-field appearance="outline">
+      <mat-label>Tipos de Atividade</mat-label>
+      <mat-select formControlName="activity_type">
+        <mat-option *ngFor="let st of activityTypes" [value]="st.value">{{ st.label }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Ações -->
+    <div class="col-span-full flex gap-2 justify-end">
+      <button mat-stroked-button (click)="emitClear()">Limpar</button>
+      <button mat-raised-button color="primary" type="submit">Filtrar</button>
+    </div>
+</form>

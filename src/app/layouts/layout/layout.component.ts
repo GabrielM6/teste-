@@ -8,15 +8,11 @@ import { VexSidebarComponent } from '@vex/components/vex-sidebar/vex-sidebar.com
 
 import { AsyncPipe, NgIf, NgTemplateOutlet } from '@angular/common';
 import { SidenavComponent } from '../components/sidenav/sidenav.component';
-import { ToolbarComponent } from '../components/toolbar/toolbar.component';
-import { FooterComponent } from '../components/footer/footer.component';
 import { QuickpanelComponent } from '../components/quickpanel/quickpanel.component';
-import { ConfigPanelToggleComponent } from '../components/config-panel/config-panel-toggle/config-panel-toggle.component';
 import { ConfigPanelComponent } from '../components/config-panel/config-panel.component';
 import { MatDialogModule } from '@angular/material/dialog';
 import { BaseLayoutComponent } from '../base-layout/base-layout.component';
 import { MatDrawerMode, MatSidenavModule } from '@angular/material/sidenav';
-import { SearchComponent } from '../components/toolbar/search/search.component';
 import { VexProgressBarComponent } from '@vex/components/vex-progress-bar/vex-progress-bar.component';
 import { VexConfig } from '@vex/config/vex-config.interface';
 
@@ -29,17 +25,13 @@ import { VexConfig } from '@vex/config/vex-config.interface';
     NgIf,
     AsyncPipe,
     SidenavComponent,
-    ToolbarComponent,
-    FooterComponent,
     QuickpanelComponent,
-    ConfigPanelToggleComponent,
     VexSidebarComponent,
     ConfigPanelComponent,
     MatDialogModule,
     MatSidenavModule,
     NgTemplateOutlet,
     RouterOutlet,
-    SearchComponent,
     VexProgressBarComponent
   ],
   standalone: true

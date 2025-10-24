@@ -41,10 +41,10 @@ export class NavigationLoaderService {
         );
       });
 
-      icons2.forEach(icon => {
+      icons2.forEach(icon2 => {
         this.matIconRegistry.addSvgIcon(
-          `${icon}-active`,
-          this.sanitizer.bypassSecurityTrustResourceUrl(`assets/img/icons/icons_dashboard_ativos/${icon}.svg`)
+          `${icon2}`,
+          this.sanitizer.bypassSecurityTrustResourceUrl(`assets/img/icons/icons_dashboard_ativos/${icon2}.svg`)
         );
       })
   }
@@ -56,6 +56,7 @@ export class NavigationLoaderService {
             label: 'Dashboard',
             route: '/dashboard',
             icon: 'Ativo 4',
+            icon_active: 'Ativo 12-active',
             routerLinkActiveOptions: { exact: true }
           },
           {
@@ -63,6 +64,7 @@ export class NavigationLoaderService {
             label: 'Status',
             route: '/leads',
             icon: 'Ativo 5',
+            icon_active: 'Ativo 13-active',
             routerLinkActiveOptions: { exact: true }
           },
           /*
@@ -76,13 +78,15 @@ export class NavigationLoaderService {
           {
             type: 'link',
             label: 'CRM',
-            route: 'scrumboard',
+            route: '/scrumboard',
+            icon_active: 'Ativo 14-active',
             icon: 'Ativo 6',
           },
           {
             type: 'link',
             label: 'Atividades',
             route: '/atividades',
+            icon_active: 'Ativo 15-active',
             icon: 'Ativo 22',
           },
         ])

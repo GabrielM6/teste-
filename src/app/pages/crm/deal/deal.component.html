@@ -1,0 +1,153 @@
+<div *ngIf="loading" class="fixed inset-0 flex items-center justify-center bg-black/40 z-50">
+  <div class="w-10 h-10 border-4 border-primary-200 border-t-primary-600 rounded-full animate-spin"></div>
+</div>
+<vex-header></vex-header>
+
+<div class="bg-white rounded-lg shadow p-4 w-full">
+  <!-- Header -->
+  <div class="flex justify-between items-center mb-2">
+    <span class="font-semibold">{{deal?.title || '-'}}</span>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="w-full">
+    <div
+          
+          class="flex items-center gap-0 overflow-x-auto py-1 w-[100%]"
+          role="tablist"
+          aria-label="Etapas do funil"
+        >
+          <ng-container *ngFor="let s of stagesSorted; let i = index" class="w-[100%]">
+            <button
+              type="submit"
+              class="stage-pill"
+              [ngClass]="stagePillClass(i)"
+              [attr.aria-selected]="isSelectedStage(s.id)"
+              (click)="selectStage(s.id)"
+              (keydown.enter)="selectStage(s.id)"
+              (keydown.space)="selectStage(s.id)"
+              [matTooltip]="s.name"
+              matTooltipPosition="above"
+            >{{s.name}}
+              </button>
+          </ng-container>
+        </div>
+  </form>
+  <!--
+  <div class="flex items-center gap-0.5 mb-2 justify-between relative">
+    <ng-container *ngFor="let step of stages; let last = last; let i = index">
+      <span class="circle"
+        [ngClass]="{'active': i <= currentStepIndex}"
+      >{{step?.name}}</span>
+      <div class="progress-bar">
+        <span class="indicator" [style.width.%]="progressPercentage">
+
+        </span>
+      </div>
+    </ng-container>
+  </div>-->
+
+  <!-- Current Step Info -->
+  <div class="flex items-center justify-between mt-2">
+    <div>
+      <span class="text-sm text-gray-500">Etapa atual:</span>
+      <div class="font-semibold">
+        {{ selectedPipeline?.name || '—' }} » {{ selectedStage.name }}
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-2">
+      <img [src]="deal.owner_avatar" alt="Responsável" class="w-8 h-8 rounded-full"/>
+      <div *ngIf="!isClosed()" class="flex gap-1">
+        <button class="p-2 bg-green-400 text-white rounded hover:bg-green-500" (click)="Deal_Won_Lost(true)">Ganho</button>
+        <button class="p-2 bg-red-500 text-white rounded hover:bg-red-600" (click)="Deal_Won_Lost(false)">Perdido</button>
+      </div>
+      <button *ngIf="isClosed()" (click)="reopen()">Reabrir</button>
+    </div>
+  </div>
+</div>
+
+<div class="p-4 md:p-6 w-full h-full flex gap-4">
+  <aside class="w-full max-w-sm flex-none">
+    <section class="bg-white dark:bg-base rounded-lg shadow border">
+      <div class="px-4 py-3 border-b flex justify-between">
+        <h3 class="font-semibold">Detalhes</h3>
+        <button>
+          <mat-icon svgIcon="mat:edit" (click)="editDeal(deal)"></mat-icon>
+        </button>
+      </div>
+
+      <div class="p-4 text-sm space-y-3">
+        <div class="flex justify-between">
+          <span class="text-muted-foreground">Última atualização</span>
+          <span>{{ deal?.updated_at | date:'dd/MM/yyyy HH:mm':'pt-BR' }}</span>
+        </div>
+
+        <div class="flex justify-between">
+          <span class="text-muted-foreground">ID da oportunidade</span>
+          <span>{{ deal?.id }}</span>
+        </div>
+
+        <div class="flex justify-between">
+          <span class="text-muted-foreground">Valor de P&S</span>
+          <span>{{ deal?.amount}}</span>
+        </div>
+        <!--
+        <div class="flex justify-between">
+          <span class="text-muted-foreground">Valor de MRR</span>
+          <span>{{ opp().valorMRR | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
+        </div>-->
+
+        <div class="flex justify-between">
+          <span class="text-muted-foreground">Tempo da oportunidade</span>
+          <span>{{ tempoDiasOportunidade }} dias ({{ deal.created_at | date:'dd/MM/yyyy' }})</span>
+        </div>
+        <!--
+        <div class="flex justify-between">
+          <span class="text-muted-foreground">Previsão de fechamento</span>
+          <span>{{ opp().previsaoFechamento ?? 'Não informado' }}</span>
+        </div>-->
+
+        <div class="flex justify-between">
+          <span class="text-muted-foreground">Origem</span>
+          <span>{{ deal?.origin_name }}</span>
+        </div>
+
+        <div class="space-y-1">
+          <div class="text-muted-foreground">Observação</div>
+          <div class="whitespace-pre-wrap">
+            {{ '—' }}
+          </div>
+        </div>
+      </div>
+    </section>
+  </aside>
+
+  <!-- Coluna direita: Abas (Histórico ativa) -->
+  <main class="min-w-0 flex-1">
+    <!-- Abas “fantasia” como na imagem -->
+    <nav
+      class="flex flex-wrap gap-4 text-sm text-muted-foreground select-none mb-4">
+      <span class="cursor-pointer font-medium"
+      [ngClass]="{
+        'text-foreground': activeTab === 'history',
+        'opacity-60': activeTab !== 'history'
+      }" (click)="setActiveTab('history')">Histórico</span>
+      <span class="cursor-pointer font-medium"
+      [ngClass]="{
+        'text-foreground': activeTab === 'notes',
+        'opacity-60': activeTab !== 'notes'
+      }" (click)="setActiveTab('notes')">Notas</span>
+      <span class="cursor-pointer font-medium"
+        [ngClass]="{
+          'text-foreground': activeTab === 'activities',
+          'opacity-60': activeTab !== 'activities'
+        }" (click)="setActiveTab('activities')">Atividades</span>
+    </nav>
+    <ng-container [ngSwitch]="activeTab">
+      <app-deal-history [dealId]="dealId" [pageSizeInit]="25" *ngSwitchCase="'history'"></app-deal-history>
+      <vex-notas *ngSwitchCase="'notes'"   [dealId]="dealId"></vex-notas>
+      <app-activities-compact [dealId]="dealId" [pageSize]="20" *ngSwitchCase="'activities'"></app-activities-compact>
+    </ng-container>
+  </main>
+</div>

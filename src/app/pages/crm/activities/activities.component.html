@@ -1,0 +1,67 @@
+<!-- VEX Header Component (mantido) -->
+<vex-header botao="Atividade" [func]="createActivity"></vex-header>
+
+<!-- Title Block (mantido) -->
+<div class="bg-card-gradient p-6 relative transition duration-200 ease-out-swift flex flex-col container grid grid-cols-2 gap-2 mb-2
+             border hover:border-primary-300 hover:shadow-lg rounded-lg mt-3">
+  <div class="grid grid-cols-1 gap-2">
+    <b><span class="text-[30px] text-complement">Atividades</span></b>
+    <span class="text-terciary">Gestão e acompanhamento de atividades</span>
+  </div>
+</div>
+
+<!-- Tabela de Atividades usando vex-widget-table -->
+<div class="container rounded-2xl shadow-sm mt-3">
+  <div *ngIf="error" class="text-sm text-rose-600 px-6 py-2">
+    {{ error }}
+  </div>
+
+  <div *ngIf="loading; else tableTpl" class="flex justify-center items-center py-10">
+    <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+  </div>
+</div>
+
+<ng-template #tableTpl>
+  <vex-widget-table
+    [columns]="activityColumns"
+    [data]="rowsFiltered"
+    [pageSize]="pageSize"
+    [pageSizeOptions]="pageSizeOptions"
+
+    [rowClass]="rowClass"               
+    [isOverdueFn]="isOverdue" 
+    [overdueBadgeColumn]="'due'"
+    [overdueBadgeLabel]="'Atrasada'">
+
+    <!-- filtros extras via ng-content (se quiser manter os selects) -->
+    <mat-form-field appearance="outline" floatLabel="always" class="...">
+      <mat-label class="text-principal">Status</mat-label>
+      <mat-select [formControl]="statusFilterCtrl">
+        <mat-option value="all">Todas</mat-option>
+        <mat-option value="pending">Pendentes</mat-option>
+        <mat-option value="done">Concluídas</mat-option>
+        <mat-option value="overdue">Atrasadas</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </vex-widget-table>
+</ng-template>
+
+
+<!-- Modal de Atividade (mantido) -->
+<vex-form-atividade
+  [open]="modalOpen"
+  [title]="isEditing ? 'Editar atividade' : 'Adicionar atividade'"
+  [initialValue]="editingInitial"
+  [editMode]="isEditing"
+  [activityId]="editingId"
+  [typeOptions]="[
+    { id: 'task',    label: 'Tarefa'    },
+    { id: 'call',    label: 'Ligação'   },
+    { id: 'meeting', label: 'Reunião'   },
+    { id: 'email',   label: 'E-mail'    },
+    { id: 'whatsapp', label: 'WhatsApp' }
+  ]"
+  (created)="onCreated($event)"
+  (updated)="onUpdated($event)"
+  (closed)="onClosedModal()"
+></vex-form-atividade>

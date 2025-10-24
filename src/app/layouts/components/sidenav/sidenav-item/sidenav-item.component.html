@@ -1,6 +1,5 @@
 <a
   *ngIf="isLink(item) && !isFunction(item.route)"
-  #rla="routerLinkActive"
   [fragment]="item.fragment"
   [routerLinkActiveOptions]="item.routerLinkActiveOptions || { exact: false }"
   [routerLink]="item.route"

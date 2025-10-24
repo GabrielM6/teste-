@@ -1,0 +1,33 @@
+<vex-secondary-toolbar [current]="current"
+  class="h-16 border-b border-primary-200 shadow-sm">
+
+  <button
+    mat-icon-button
+    class="mr-1 lg:hidden text-terciary"
+    aria-label="Abrir menu lateral"
+    title="Abrir menu"
+    (click)="openSidenav()">
+    <mat-icon svgIcon="mat:menu"></mat-icon>
+  </button>
+
+  <!-- Caixa de busca -->
+  <div class="search-box 
+            flex items-center px-3 py-1 rounded-md !bg-background-select
+             transition w-full max-w-xs md:max-w-sm">
+    <mat-icon class="mr-2 text-terciary" svgIcon="mat:search"></mat-icon>
+    <input
+      type="text"
+      matInput
+      class="outline-none text-terciary placeholder-terciary"
+      placeholder="Busca global"
+      [(ngModel)]="searchText" />
+  </div>
+
+  <button *ngIf="botao" mat-raised-button color="accent" class="px-5 flex items-center justify-center rounded-md text-terciary
+             focus:ring-2 focus:ring-accent-300 transition" (click)="func?.()">
+    <mat-icon class="mr-1 -ml-1" svgIcon="mat:add"></mat-icon>
+    {{ botao }}
+  </button>
+
+  <ng-content class=""></ng-content>
+</vex-secondary-toolbar>

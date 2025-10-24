@@ -1,0 +1,165 @@
+<div *ngIf="loading" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+  <div class="w-10 h-10 border-4 border-accent-500 border-t-transparent rounded-full animate-spin"></div>
+</div>
+
+<div *ngIf="board$ | async as board" class="h-screen w-full overflow-hidden flex flex-col">
+  <div class="flex-none">
+    <!-- Header do board -->
+    <vex-header [func]="funcOpen" class="bg-primary-50/40 border-b border-primary-200">
+       <div class="flex items-center justify-center h-16 w-full">
+        <div class="flex items-center gap-0 h-10 rounded-md overflow-hidden shadow-sm">
+          <button
+            mat-raised-button
+            class="h-10 flex items-center px-4 rounded-md
+                  !bg-accent-500 text-white shadow-none hover:!bg-accent-400
+                  transition-none focus:ring-0"
+            (click)="funcOpen()">
+            <mat-icon class="mr-2" svgIcon="mat:add"></mat-icon>
+            Oportunidade
+          </button>
+
+          <button
+            mat-raised-button
+            class="h-10 flex items-center justify-center px-4 text-terciary rounded-md bg-background-select border border-principal"
+            (click)="toggleFilter()">
+            <mat-icon  svgIcon="mat:filter_list"></mat-icon></button>
+
+
+          <!-- Pipeline -->
+          <mat-form-field
+            appearance="outline"
+            class="h-10 w-48 !m-0 
+                  [&_.mat-mdc-text-field-wrapper]:!bg-background-select
+                  [&_.mat-mdc-select-value]:!text-terciary
+                  [&_.mat-mdc-select-placeholder]:!text-terciary
+                  [&_.mat-mdc-form-field-flex]:h-10
+                  [&_.mdc-text-field--outlined]:h-10
+                  [&_.mat-mdc-form-field-infix]:py-0
+                  [&_.mat-mdc-select-trigger]:h-10
+                  [&_.mat-mdc-select-trigger]:flex
+                  [&_.mat-mdc-select-trigger]:items-center
+                  focus-within:ring-0 rounded-none">
+            <mat-select placeholder="Selecione..." [(ngModel)]="selectedPipelineId" (selectionChange)="onPipelineChange($event.value)">
+              <mat-option *ngFor="let pipeline of pipelines" [value]="pipeline.id">
+                {{ pipeline.name }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <!-- Usuário -->
+          <mat-form-field
+            appearance="outline"
+            class="h-10 w-48 !m-0
+                  [&_.mat-mdc-text-field-wrapper]:!bg-background-select
+                  [&_.mat-mdc-select-value]:!text-terciary
+                  [&_.mat-mdc-select-placeholder]:!text-terciary
+                  [&_.mat-mdc-form-field-flex]:h-10
+                  [&_.mdc-text-field--outlined]:h-10
+                  [&_.mat-mdc-form-field-infix]:py-0
+                  [&_.mat-mdc-select-trigger]:h-10
+                  [&_.mat-mdc-select-trigger]:flex
+                  [&_.mat-mdc-select-trigger]:items-center
+                  focus-within:ring-0 rounded-none">
+            <mat-select placeholder="Usuário" [(ngModel)]="selectedUserId" (selectionChange)="onUserChange($event.value)">
+              <mat-option [value]="null">Todos</mat-option>
+              <mat-option *ngFor="let user of users" [value]="user.id">
+                {{ user.name }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+      
+    </vex-header>
+  </div>
+
+        <vex-deals-filter
+        *ngIf="showFilter"
+          [pipelines]="pipelines"
+          [stages]="stages"
+          [users]="users"
+          [showActivityType]="true"
+          [origins]="origins"
+          [personList]="personList"
+          (apply)="onApplyFilters($event)"
+          (clear)="onClearFilters()"
+        ></vex-deals-filter>
+
+  <div
+    @stagger
+    [class.container]="isVerticalLayout$ | async"
+    class="flex-1 min-h-0 overflow-hidden flex flex-col">
+
+    <div class="flex-1 min-h-0 overflow-x-auto overflow-y-hidden
+            flex items-start gap-3 p-6">
+
+
+    <!-- Coluna / Stage -->
+      <div
+        *ngFor="let stage of stages; index as i; trackBy: trackById"
+        @fadeInUp
+        class="group rounded overflow-hidden h-full min-h-0 
+         w-full max-w-xs flex-none flex flex-col
+         bg-white backdrop-blur ring-1 ring-primary-200 shadow-sm hover:shadow-md transition">
+
+        <!-- Cabeçalho da coluna -->
+        <div
+          class="sticky top-0 z-10 px-4 py-3 flex items-center justify-between
+             bg-transparent from-primary-50 to-white/90
+             backdrop-blur">
+          <h2 class="text-principal subheading-2 font-semibold m-0 select-none">
+            {{ stage.name }}
+          </h2>
+          <span
+            class="ml-2 inline-flex items-center justify-center min-w-6 h-6 px-2
+               text-xs font-semibold rounded
+               bg-primary-900 text-terciary ring-1">
+            {{ stage.deals.length || 0 }}
+          </span>
+        </div>
+
+        <!-- faixa lateral -->
+        <div class="relative flex-auto min-h-0">
+          <span class="absolute inset-y-0 left-0 w-1
+                   bg-transparent transition"></span>
+
+          <vex-scrollbar class="bg-transparent flex-auto h-full">
+            <div
+              (cdkDropListDropped)="onDealDrop($event, stage)"
+              [id]="'stage-' + stage.id"
+              [cdkDropListConnectedTo]="getConnectedStageIds()"
+              [cdkDropListData]="stage.deals"
+              cdkDropList
+              class="flex-auto min-h-screen pl-3 pr-2 pb-5
+                 bg-transparent
+                 [&.cdk-drop-list-dragging]:ring-2
+                 [&.cdk-drop-list-dragging]:ring-primary-600
+                 "
+              >
+
+              <div class="pt-3 space-y-4">
+                <div *ngFor="let d of stage.deals; trackBy: trackById"
+                     cdkDrag
+                     [cdkDragData]="d">
+                  <vex-scrumboard-card (click)="editDeals(d.id)"
+                    class="cursor-pointer hover:shadow-lg hover:ring-1 hover:ring-primary-600
+                       ring-1 ring-primary-100 rounded-lg transition"
+                    [title]="d.title"
+                    [orign]="d.origin_name"
+                    [owner]="d.owner_name"
+                    [person]="d.person?.name ?? ''"
+                    [phone]=" d.primary_phone || d.person?.phones?.[0]?.phone || '—'"
+                    [value]="'R$ ' + (d?.amount ?? '0,00')"
+                    [createdAt]="fmt1(d.created_at)"
+                    [updatedAT]="fmt2(d.updated_at)"
+                    [avatarUrl]="d.owner_avatar"
+                    [color]="dealColor(d)" />
+                </div>
+              </div>
+            </div>
+          </vex-scrollbar>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

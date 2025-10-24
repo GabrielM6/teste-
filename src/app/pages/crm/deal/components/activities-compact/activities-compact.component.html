@@ -1,0 +1,18 @@
+<section class="bg-white rounded-lg shadow border">
+  <div class="px-4 py-3 border-b flex items-center justify-between">
+    <h3 class="font-semibold">Atividades (resumo)</h3>
+    <div class="text-sm text-gray-500" *ngIf="rows?.length">Total: {{ rows.length }}</div>
+  </div>
+
+  <div class="p-3" *ngIf="error">
+    <div class="text-rose-600 text-sm">{{ error }}</div>
+  </div>
+
+  <vex-widget-table
+    [columns]="columns"
+    [data]="rows"
+    [pageSize]="pageSize"
+    [pageSizeOptions]="pageSizeOptions"
+    [rowClass]="rowClass">
+  </vex-widget-table>
+</section>

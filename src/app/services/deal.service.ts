@@ -38,11 +38,11 @@ export class DealService {
   constructor(private http: HttpClient) {}
 
   // CRUD Deals
-  listDeals(filters?: { owner_id?: number; pipeline_id?: number; stage_id?: number; q?: string; page?: number }): Observable<any> {
+  listDeals(filters?: Record<string, any>): Observable<any> { // <--- Mude o tipo aqui
     let params = new HttpParams();
     if (filters) Object.entries(filters).forEach(([k, v]) => { if (v !== undefined && v !== null) params = params.set(k, String(v)); });
     return this.http.get(`${this.base}/${this.crm}/deals/`, { params });
-  }
+}
   getDeal(id: number): Observable<any> { return this.http.get(`${this.base}/${this.crm}/deals/${id}/`); }
   createDeal(payload: DealPayload): Observable<any> { return this.http.post(`${this.base}/${this.crm}/deals/`, payload); }
   updateDeal(id: number, payload: DealPayload): Observable<any> { return this.http.put(`${this.base}/${this.crm}/deals/${id}/`, payload); }
@@ -58,7 +58,16 @@ export class DealService {
     return this.http.get(`${this.base}/${this.crm}/stages/`, { params });
   }
   moveDeal(id: number, stage_id: number) {
-    return this.http.patch(`${this.base}/${this.crm}/deals/${id}/move/`, { stage_id });
-}
+    return this.http.patch(`${this.base}/${this.crm}/deals/${id}/`, { stage_id });
+  }
+  getDealStatus(filters?: Record<string, any>): Observable<any>{ // <--- Mude o tipo aqui
+    let params = new HttpParams();
+    if (filters) Object.entries(filters).forEach(([k, v]) => { if (v !== undefined && v !== null) params = params.set(k, String(v)); });
+    return this.http.get(`${this.base}/${this.crm}/deals/status/`, { params });
+  }
+
+  getPersonList(): Observable <any>{
+    return this.http.get(`${this.base}/${this.crm}/person/`)
+  }
 }
 

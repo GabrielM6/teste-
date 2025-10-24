@@ -1,9 +1,9 @@
-import { ScrumboardUser } from '../app/pages/apps/scrumboard/interfaces/scrumboard-user.interface';
-import { ScrumboardLabel } from '../app/pages/apps/scrumboard/interfaces/scrumboard-label.interface';
-import { Scrumboard } from '../app/pages/apps/scrumboard/interfaces/scrumboard.interface';
+import { ScrumboardUser } from 'src/app/pages/crm/scrumboard/interfaces/scrumboard-user.interface';
+import { ScrumboardLabel } from 'src/app/pages/crm/scrumboard/interfaces/scrumboard-label.interface';
+import { Scrumboard } from 'src/app/pages/crm/scrumboard/interfaces/scrumboard.interface';
 import { DateTime } from 'luxon';
-import { ScrumboardAttachment } from '../app/pages/apps/scrumboard/interfaces/scrumboard-attachment.interface';
-import { ScrumboardComment } from '../app/pages/apps/scrumboard/interfaces/scrumboard-comment.interface';
+import { ScrumboardAttachment } from 'src/app/pages/crm/scrumboard/interfaces/scrumboard-attachment.interface';
+import { ScrumboardComment } from 'src/app/pages/crm/scrumboard/interfaces/scrumboard-comment.interface';
 
 export const scrumboardAttachments: ScrumboardAttachment[] = [
   {

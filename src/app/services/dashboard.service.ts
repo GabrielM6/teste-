@@ -8,7 +8,6 @@ const API_BASE_URL = environment.apiUrl;
 
 
 export interface MetricsResponse {
-  // Volume
   leadsQualificados: {
     current: number
     previous: number
@@ -29,7 +28,6 @@ export interface MetricsResponse {
     previous: number
     change: number
   }
-  // Conversão
   percentualAgendamento: {
     current: number
     previous: number
@@ -166,38 +164,7 @@ fetch(dateFilter: DateFilter, link: string): Observable<any> {
   return this.http.get<LeadsResponse>(`${API_BASE_URL}/${this.bot}/${link}`, { params });
 }
 
-fetchConversasIniciadas(dateFilter: DateFilter): Observable<any>{
-  let params = new HttpParams().set('preset', dateFilter.preset);
 
-  if (dateFilter.preset === 'custom' && dateFilter.from && dateFilter.to) {
-    params = params
-      .set('from', this.toDayBoundaryISO(dateFilter.from, false))
-      .set('to',   this.toDayBoundaryISO(dateFilter.to,   true));
-  }
-  return this.http.get<{ current_value: number, previous_value: number, variacao: number }>(`${API_BASE_URL}/conversasiniciadas`, { params });
-}
-
-fetchLeadsQualificados(dateFilter: DateFilter): Observable<any> {
-  let params = new HttpParams().set('preset', dateFilter.preset);
-
-  if (dateFilter.preset === 'custom' && dateFilter.from && dateFilter.to) {
-    params = params
-      .set('from', this.toDayBoundaryISO(dateFilter.from, false))
-      .set('to',   this.toDayBoundaryISO(dateFilter.to,   true));
-  }
-  return this.http.get<{ current_value: number, previous_value: number }>(`${API_BASE_URL}/leadsqualificados`, { params });
-}
-
-  fetchChats(): Observable<any> {
-    return this.http.get(`${API_BASE_URL}/alicis-chats`, {
-    });
-  }
-
-  fetchMessages(conversationId: string): Observable<any> {
-    return this.http.get(`${API_BASE_URL}/alicis-get-messages`, {
-      params: { id: conversationId }
-    });
-  }
   getTotalAlice(filter?: { from?: string, to?: string }) {
     let params: any = {};
     if (filter?.from) params.from = filter.from;

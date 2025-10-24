@@ -17,13 +17,6 @@
     <span class="text-[30px] text-complement font-semibold">Dashboard</span>
     <span class="text-terciary">Dashboard analítico com métricas de performance da IA</span>
   </div>
-  <div class="justify-self-end self-start grid grid-cols-1 gap-2 ">
-    <button color="accent" mat-flat-button (click)="reloadData()">Atualizar</button>
-    <label  class="text-terciary">
-      <input type="checkbox" [(ngModel)]="autoRefresh" (ngModelChange)="toggleAutoRefresh()">
-      Auto-refresh(60s)
-    </label>
-  </div>
 </div>
 
 <div class="flex items-center gap-3 mb-1 p-6 relative flex container">
@@ -51,7 +44,7 @@
 
 <div class="container p-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
 
-  <vex-widget-quick-value-center
+  <vex-dashboard-card
     [change]= "variacaoLeadsQualificados"
     icon="Ativo 8"
     iconClass="text-terciaria"
@@ -61,8 +54,8 @@
     tooltip="Quantos leads entraram já com perfil ideal"
     posicao="baixo"
     [value]="currentLeadsQualificados">
-  </vex-widget-quick-value-center>
-  <vex-widget-quick-value-center
+  </vex-dashboard-card>
+  <vex-dashboard-card
     [change]="variacaoConversasIniciadas"
     icon="Ativo 9"
     iconClass="text-terciaria"
@@ -72,8 +65,8 @@
     tooltip="Primeiro contato feito, independente de resposta"
     posicao="baixo"
     [value]="currentConversasIniciadas">
-  </vex-widget-quick-value-center>
-  <vex-widget-quick-value-center
+  </vex-dashboard-card>
+  <vex-dashboard-card
     [change]="variacaoReunioesAgendadas"
     icon="Ativo 10"
     iconClass="text-terciaria"
@@ -83,13 +76,13 @@
     tooltip="Reuniões agendadas: 0 | Reuniões realizadas: 0"
     posicao="baixo"
     [value]="currentReunioesAgendadas">
-  </vex-widget-quick-value-center>
+  </vex-dashboard-card>
 </div>
 
 <div class="container p-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
 
 
-  <vex-widget-quick-value-center
+  <vex-dashboard-card
     [change]="currentAgendamentoPorLead"
     icon="Ativo 11"
     iconClass="text-terciaria"
@@ -99,8 +92,8 @@
     tooltip="Agendamentos dividido por leads"
     posicao="baixo"
     [value]="currentAgendamentoPorLead">
-  </vex-widget-quick-value-center>
-  <vex-widget-quick-value-center
+  </vex-dashboard-card>
+  <vex-dashboard-card
     [change]="variacaoShowRate"
     icon="Ativo 12"
     iconClass="text-terciaria"
@@ -110,8 +103,8 @@
     tooltip="Reuniões realizadas dividido por agendamentos"
     posicao="baixo"
     [value]="currentShowRate">
-  </vex-widget-quick-value-center>
-  <vex-widget-quick-value-center
+  </vex-dashboard-card>
+  <vex-dashboard-card
     [change]="metricsData?.percentualConversaoFinal?.change ?? '0'"
     icon="Ativo 13"
     iconClass="text-terciaria"
@@ -121,14 +114,14 @@
     tooltip="Clientes fechados divididos por leads"
     posicao="baixo"
     [value]="metricsData?.percentualConversaoFinal?.current ?? '0'">
-  </vex-widget-quick-value-center>
+  </vex-dashboard-card>
 
 </div>
 
 
 <div class="container p-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
 
-  <vex-widget-quick-value-center
+  <vex-dashboard-card
     [change]="variacaoTempoMedopResposta"
     icon="Ativo 14"
     iconClass="text-terciaria"
@@ -137,8 +130,8 @@
     [oldValue]="previousTempoMedioResposta"
     tooltip="Quanto tempo leva para responder o lead"
     posicao="cima"
-    [value]="currentTempoMedioResposta"></vex-widget-quick-value-center>
-  <vex-widget-quick-value-center
+    [value]="currentTempoMedioResposta"></vex-dashboard-card>
+  <vex-dashboard-card
     [change]="metricsData?.tempoMedioFechamento?.change ?? '0'"
     icon="Ativo 15"
     iconClass="text-terciaria"
@@ -147,8 +140,8 @@
     [oldValue]="metricsData?.tempoMedioFechamento?.previous ?? '0'"
     tooltip="Lead até fechamento do negócio"
     posicao="cima"
-    [value]="metricsData?.tempoMedioFechamento?.current ?? '0'"></vex-widget-quick-value-center>
-  <vex-widget-quick-value-center
+    [value]="metricsData?.tempoMedioFechamento?.current ?? '0'"></vex-dashboard-card>
+  <vex-dashboard-card
     [change]="variacaoLeadsPerdidos"
     icon="Ativo 16"
     iconClass="text-terciaria"
@@ -157,7 +150,7 @@
     [oldValue]="previousLeadsPerdidos"
     tooltip="Leads que não avançaram no funil"
     posicao="cima"
-    [value]="currentLeadsPerdidos"></vex-widget-quick-value-center>
+    [value]="currentLeadsPerdidos"></vex-dashboard-card>
 
 </div>
 

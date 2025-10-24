@@ -60,6 +60,7 @@ export class ActivitiesService {
     );
   }
 
+
   createActivityForDeal(dealId: number, data: Omit<ActivityCreatePayload, 'deal'>): Observable<ActivityModel> {
     return this.http.post<ActivityModel>(
       `${this.url}/${this.crm}/activities/`,
