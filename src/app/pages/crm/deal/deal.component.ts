@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, signal } from '@angular/core';
+import { Component, Input, OnInit, signal, ViewChild } from '@angular/core';
 import { HeaderComponent } from '../../components/header/header.component';
 import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
@@ -8,51 +8,35 @@ import { scrumboards } from 'src/static-data/scrumboard';
 import { DealService } from 'src/app/services/deal.service';
 import { AuthService } from 'src/app/services/authgoogle.service';
 import { FormGroup } from '@angular/forms';
-import { DealForm, Stage } from '../scrumboard/components/deal-form/deal-form.component';
+import { DealForm} from '../scrumboard/components/deal-form/deal-form.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatDialog } from '@angular/material/dialog';
 import { HistoryService } from 'src/app/services/history.service';
 import { DealHistoryComponent } from './components/deal-history/deal-history.component';
 import { NotesComponent } from '../scrumboard/components/notes/notes.component';
 import { ActivitiesCompactComponent } from './components/activities-compact/activities-compact.component';
+import { ActivityFormComponent } from '../activities/components/activity-form/activity-form.component';
+import { ActivityRow } from '../activities/interfaces';
+import { FormControl } from '@angular/forms';
+import { ActivityModel } from 'src/app/services/activities.service';
+import { Stage } from '../scrumboard/components/deal-form/interfaces';
+import { HistoryKind, DealHistory } from './interfaces';
 
-
-export type HistoryKind =
-  | 'automation_failed'
-  | 'automation_ok'
-  | 'note'
-  | 'email'
-  | 'activity';
-
-export interface DealHistory {
-  id: string;
-  accountId: number;
-  dealId: number;
-  userId: number;
-  eventType: string;
-  fromStageId: number | null;
-  toStageId: number | null;
-  fieldName: string | null;
-  beforeData: unknown | null;
-  afterData: unknown | null;
-  description: string | null;
-  source: string;
-  ip: string | null;
-  userAgent: string | null;
-  createdAt: string;  // ou Date se preferir
-}
 
 
 @Component({
   selector: 'vex-oportunidade',
   standalone: true,
-  imports: [HeaderComponent, MatIconModule, ReactiveFormsModule, CommonModule, FormsModule, MatTooltipModule, DealHistoryComponent, NotesComponent, ActivitiesCompactComponent],
+  imports: [HeaderComponent, ActivityFormComponent, MatIconModule, ReactiveFormsModule, CommonModule, FormsModule, MatTooltipModule, DealHistoryComponent, NotesComponent, ActivitiesCompactComponent],
   templateUrl: './deal.component.html',
   styleUrl: './deal.component.scss'
 })
 
 export class OportunidadeComponent{
 
+  @ViewChild(DealHistoryComponent) historyView?: DealHistoryComponent;
+
+  modalOpen = false
   dealId!: number 
   deal: any
   button: any
@@ -95,6 +79,7 @@ export class OportunidadeComponent{
 
   setButtonHistory(){
     this.button = 'history'
+    this.historyView?.refresh();
   }
 
   setButtonActivities(){
@@ -110,9 +95,12 @@ export class OportunidadeComponent{
   setActiveTab(tab: 'history' | 'notes' | 'activities') {
     this.activeTab = tab;
 
-    if (tab === 'history') this.setButtonHistory();
-    else if (tab === 'notes') this.setButtonNotes();
-    else this.setButtonActivities();
+    if (tab === 'history') {
+      this.setButtonHistory() 
+      this.historyView?.refresh();
+    }
+    else if (tab === 'notes') {this.setButtonNotes();}
+    else {this.setButtonActivities()};
   }
 
   loadDeal(id: number){
@@ -211,12 +199,14 @@ export class OportunidadeComponent{
       return 'bg-[#c084fc] border-gray-300 text-gray-500';
     }
 
-    submit(){
-      const payload = {
-        stage_id: this.form.value.stage_id
-      }
-      this.dealApi.patchDeal(this.deal.id, payload as any).subscribe()
-      console.log(payload)
+    submit() {
+      const payload = { stage_id: this.form.value.stage_id };
+      this.dealApi.patchDeal(this.deal.id, payload as any).subscribe({
+        next: (res) => {
+          this.deal = { ...this.deal, ...res };
+          this.historyView?.refresh();
+        }
+      });
     }
 
     Deal_Won_Lost(x: boolean){
@@ -229,12 +219,14 @@ export class OportunidadeComponent{
       }
       this.dealApi.patchDeal(this.deal.id, payload as any).subscribe({
         next: (res) => {
-          this.deal = { ...this.deal, ...res };        // pega closed_at do backend
-          if (!res?.closed_at && (x || !x)) {          // fallback se backend não devolver
+          this.deal = { ...this.deal, ...res }; 
+          if (!res?.closed_at && (x || !x)) {
             this.deal.closed_at = payload.closed_at;
           }
           this.loading = false
-        }
+          this.historyView?.refresh();
+        },
+        error: () => { this.loading = false; }
       })
     }
 
@@ -244,11 +236,12 @@ export class OportunidadeComponent{
 
     reopen() {
       this.loading = true
-      const payload = { is_won: null, is_lost: null, closed_at: null };
+      const payload = { closed_at: null, is_won: false, is_lost: false };
       this.dealApi.patchDeal(this.deal.id, payload as any).subscribe({
         next: (res) => {
           this.deal = { ...this.deal, ...res, closed_at: null, is_won: false, is_lost: false }
           this.loading = false
+          this.historyView?.refresh();
         }
       });
     }
@@ -262,6 +255,7 @@ export class OportunidadeComponent{
         dialogRef.afterClosed().subscribe(result => {
           if(result){
             this.loadDeal(result.id)
+            this.historyView?.refresh();
           }
         })
   }
@@ -336,5 +330,35 @@ export class OportunidadeComponent{
     const diffDias = Math.floor(diffMs / (1000 * 60 * 60 * 24));
     return diffDias;
   }
+
+  createActivity = () => {
+    this.modalOpen = true
+  }
+
+  private rawById = new Map<number, ActivityModel>();
+
+  private mapActivityToRow = (a: ActivityModel): ActivityRow => ({
+    id: Number(a.id),
+    subject: a.title ?? '',
+    owner: a.user_name,
+    comment: a.description ?? '',
+    deal: a.deal_title ?? null,
+    person: a.person_name ?? null,
+    company: '',
+    start: a.started_at,
+    duration: a.duration ?? null,
+    due: a.due_at ?? null,
+    finishedAt: a.done_at ?? null,
+  });
+  
+  rowsAll: ActivityRow[] = [];
+
+  onCreated = (created: ActivityModel) => {
+    this.modalOpen = false;
+    this.rawById.set(created.id, created);
+    this.rowsAll = [this.mapActivityToRow(created), ...this.rowsAll];
+  };
+
+  onClosedModal = () => { this.modalOpen = false; };
 
 }

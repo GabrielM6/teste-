@@ -12,7 +12,7 @@ export interface TableButton<T> {
 export interface TableColumn<T> {
   label: string;
   property: string;
-  type: 'text' | 'image' | 'badge' | 'progress' | 'checkbox' | 'button' | 'buttons'; 
+  type: 'text' | 'image' | 'badge' | 'progress' | 'checkbox' | 'button' | 'buttons' | 'date'; 
   visible?: boolean;
   cssClasses?: string[];
   action?: (row: T) => void;

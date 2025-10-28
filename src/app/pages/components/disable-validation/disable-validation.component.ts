@@ -3,15 +3,8 @@ import { Component, Inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
+import { ConfirmData } from './interfaces';
 
-export interface ConfirmData {
-  title?: string;
-  message?: string;
-  confirmText?: string; // padrão: "Excluir"
-  cancelText?: string;  // padrão: "Cancelar"
-  icon?: string;        // ex: "delete", "block"
-  color?: 'primary' | 'accent' | 'warn'; // padrão: 'warn'
-}
 
 @Component({
   selector: 'vex-disable-validation',

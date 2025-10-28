@@ -74,7 +74,9 @@
           <option value="1440">1 dia antes</option>
         </select>-->
 
-        <select [formControl]="f.dealId" class="w-full border rounded-lg px-3 py-2 bg-white">
+        <input *ngIf="mode === 'deal'" type="hidden" [formControl]="f.dealId" />
+
+        <select *ngIf="mode !== 'deal'" [formControl]="f.dealId" class="w-full border rounded-lg px-3 py-2 bg-white">
           <option value="">Selecione a oportunidade</option>
           <option *ngFor="let o of deals" [value]="o.id">{{ o.title }}</option>
         </select>

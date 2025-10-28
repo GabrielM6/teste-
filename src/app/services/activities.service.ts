@@ -29,6 +29,7 @@ export interface ActivityModel {
   user_name: string;
   person: number;
   person_name: string;
+  person_phone: string | null
   type: ActivityType | string;
   type_display: string;
   title: string;

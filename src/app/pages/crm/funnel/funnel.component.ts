@@ -15,13 +15,8 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { ClipboardModule } from '@angular/cdk/clipboard';
 import { finalize } from 'rxjs';
 import { DisableValidationComponent } from '../../components/disable-validation/disable-validation.component';
+import { PipelineVM } from './interfaces';
 
-interface PipelineVM {
-  id: number;
-  name: string;
-  stages: Stage[];
-  newStageName?: string;
-}
 
 @Component({
   selector: 'app-funnels',

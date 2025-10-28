@@ -17,22 +17,9 @@ import { ActivityFormComponent } from './components/activity-form/activity-form.
 import { TableColumn } from '@vex/interfaces/table-column.interface';
 import { WidgetTableComponent } from '../../dashboards/leads/components/widget-table/widget-table.component';
 import { MatOptionModule } from '@angular/material/core';
+import { ActivityRow } from './interfaces';
 
 
-// Tabela
-export interface ActivityRow {
-  id: number;
-  subject: string;
-  owner: string;
-  comment?: string;
-  deal?: string | number | null;
-  person?: string | null;
-  company?: string;
-  start?: string;
-  duration?: string | null;
-  due?: string | null;
-  finishedAt?: string | null;
-}
 
 @Component({
   selector: 'app-activities-list',
@@ -132,7 +119,6 @@ export class ActivitiesListComponent implements OnInit {
     });
   }
 
-  // Backend -> Row
   private mapActivityToRow = (a: ActivityModel): ActivityRow => ({
     id: Number(a.id),
     subject: a.title ?? '',
@@ -140,6 +126,7 @@ export class ActivitiesListComponent implements OnInit {
     comment: a.description ?? '',
     deal: a.deal_title ?? null,
     person: a.person_name ?? null,
+    person_phone: a.person_phone ?? null,
     company: '',
     start: a.started_at,
     duration: a.duration ?? null,
@@ -147,8 +134,7 @@ export class ActivitiesListComponent implements OnInit {
     finishedAt: a.done_at ?? null,
   });
 
-  // === Filtro local (aplica apenas o filtro de status) ===
-  // O WidgetTable fará o filtro de texto sobre o resultado deste método.
+  
   applyFiltering(): void {
     const statusFilter = this.statusFilterCtrl.value;
 
@@ -285,12 +271,13 @@ export class ActivitiesListComponent implements OnInit {
   activityColumns: TableColumn<ActivityRow>[] = [
     { label: 'Assunto / Descrição', property: 'subject', type: 'text' },
     { label: 'Responsável',         property: 'owner',     type: 'text' },
+    { label: 'Telefone',         property: 'person_phone',     type: 'text' },
     { label: 'Oportunidade',        property: 'deal',      type: 'text' },
     { label: 'Pessoa',              property: 'person',    type: 'text' },
     {
       label: 'Início',
       property: 'start',
-      type: 'text',
+      type: 'date',
       cssClasses: ['whitespace-nowrap', 'min-w-[120px]'],
     },
     {
@@ -302,13 +289,13 @@ export class ActivitiesListComponent implements OnInit {
     {
       label: 'Prazo',
       property: 'due',
-      type: 'text',
+      type: 'date',
       cssClasses: ['whitespace-nowrap', 'min-w-[120px]'],
     },
     {
       label: 'Data Conclusão',
       property: 'finishedAt',
-      type: 'text',
+      type: 'date',
       cssClasses: ['whitespace-nowrap', 'min-w-[120px]'],
     },
     {

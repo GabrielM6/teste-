@@ -104,7 +104,10 @@ export class ConfigUsuarioComponent {
     if (this.avatarFile) {
       const fd = new FormData();
 
-      // envie apenas campos relevantes (string/number) junto com o arquivo
+      if (this.editingUserId != null) {
+        fd.append('id', String(this.editingUserId));
+      }
+
       Object.entries(dto).forEach(([k, v]) => {
         if (v !== null && v !== undefined && v !== '') {
           fd.append(k, String(v));
@@ -117,6 +120,7 @@ export class ConfigUsuarioComponent {
       const req$ = this.editingUserId
         ? this.profile.updateUserWithFile(this.editingUserId, fd)
         : this.profile.updateMeWithFile(fd);
+    
 
       req$.pipe(finalize(() => (this.loading = false))).subscribe({
         next: (user) => {

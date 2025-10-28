@@ -147,7 +147,23 @@
     <ng-container [ngSwitch]="activeTab">
       <app-deal-history [dealId]="dealId" [pageSizeInit]="25" *ngSwitchCase="'history'"></app-deal-history>
       <vex-notas *ngSwitchCase="'notes'"   [dealId]="dealId"></vex-notas>
-      <app-activities-compact [dealId]="dealId" [pageSize]="20" *ngSwitchCase="'activities'"></app-activities-compact>
+      <app-activities-compact [func]="createActivity" [dealId]="dealId" [pageSize]="20" *ngSwitchCase="'activities'"></app-activities-compact>
     </ng-container>
   </main>
 </div>
+
+<vex-form-atividade
+  [open]="modalOpen"
+  [typeOptions]="[
+    { id: 'task',    label: 'Tarefa'    },
+    { id: 'call',    label: 'Ligação'   },
+    { id: 'meeting', label: 'Reunião'   },
+    { id: 'email',   label: 'E-mail'    },
+    { id: 'whatsapp', label: 'WhatsApp' }
+  ]"
+  [dealId]="dealId"                            
+  [initialValue]="{ dealId: (dealId).toString()}" 
+  [mode]="'deal'"
+  (created)="onCreated($event)"
+  (closed)="onClosedModal()"
+></vex-form-atividade>

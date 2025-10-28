@@ -36,7 +36,7 @@
     <!-- Lista agrupada por dia -->
     <ng-container *ngFor="let group of grouped()">
       <h4 class="text-xs font-semibold text-gray-500 mb-2 mt-4">
-        {{ group[0] | date:'EEEE, dd/MM/yyyy':'pt-BR' }}
+        {{ group[0] | date:'EEEE, dd/MM/yyyy':'America/Sao_Paulo':'pt-BR' }}
       </h4>
 
       <ul class="space-y-3">
@@ -46,22 +46,25 @@
             <div
               class="min-w-8 h-8 rounded-full flex items-center justify-center"
               [ngClass]="chipClass(item)" matTooltip="{{ item.eventKind }}">
-              <mat-icon class="text-base">{{ iconFor(item) }}</mat-icon>
+              <mat-icon [svgIcon]="iconFor(item)"></mat-icon>
             </div>
 
             <!-- Conteúdo -->
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-3">
                 <p class="font-medium text-[15px] leading-5">
-                  {{ buildMessage(item) }}
+                  {{ item.description }}
                 </p>
+                <!--app-activities-list class="font-medium text-[15px] leading-5">
+                  {{ buildMessage(item) }}
+                </p>-->
                 <span class="text-xs text-gray-500 shrink-0">
-                  {{ item.createdAt | date:'shortTime':'pt-BR' }}
+                  {{ item.createdAt | date:'shortTime':'America/Sao_Paulo':'pt-BR' }}
                 </span>
               </div>
 
               <p *ngIf="item.description" class="text-sm text-gray-600 mt-1">
-                {{ item.description }}
+                {{ item.user?.name }}
               </p>
             </div>
           </div>

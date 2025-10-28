@@ -8,22 +8,9 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { HeaderComponent } from '../../components/header/header.component';
 import { MatDialog } from '@angular/material/dialog';
 import { CamposFormComponent } from './components/custom-fields-form/custom-fields-form.component';
+import { FieldType } from './interfaces';
+import { CustomField } from './interfaces';
 
-export type FieldType =
-  | 'Texto'
-  | 'Número'
-  | 'Data'
-  | 'Única escolha'
-  | 'Múltipla escolha'
-  | 'Booleano';
-
-export interface CustomField {
-  id: number;
-  nome: string;
-  pertenceA: 'Oportunidades' | 'Contatos' | 'Empresas' | 'Atividades' | 'Negócios';
-  tipo: FieldType;
-  valores?: string[];   // opções para escolha única/múltipla
-}
 
 @Component({
   selector: 'vex-campos-customizados',

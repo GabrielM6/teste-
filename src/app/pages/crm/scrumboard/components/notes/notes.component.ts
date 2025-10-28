@@ -20,7 +20,6 @@ Quill.register(Size, true);
 })
 export class NotesComponent implements OnChanges {
 
-  /** Id da oportunidade */
   @Input({ required: true }) dealId!: number;
 
   notes: NoteModel[] = [];

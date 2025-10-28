@@ -9,13 +9,8 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { HeaderComponent } from '../../components/header/header.component';
 import { MotivosPerdasFormComponent } from './components/loss-reasons-form/loss-reasons-form.component';
 import { MatDialog } from '@angular/material/dialog';
+import { LossReason } from './interfaces';
 
-export interface LossReason {
-  id: string;
-  title: string; 
-  funnels: string[]; 
-  enabled: boolean;    
-}
 
 @Component({
   selector: 'vex-motivos-perdas',

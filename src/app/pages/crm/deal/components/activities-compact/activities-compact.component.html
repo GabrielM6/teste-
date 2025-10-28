@@ -2,6 +2,11 @@
   <div class="px-4 py-3 border-b flex items-center justify-between">
     <h3 class="font-semibold">Atividades (resumo)</h3>
     <div class="text-sm text-gray-500" *ngIf="rows?.length">Total: {{ rows.length }}</div>
+    <button
+      class="inline-flex items-center gap-2 bg-button text-white px-3 py-1.5 rounded-lg hover:bg-emerald-700"
+      (click)="func?.()">
+      <span>＋</span><span>Adicionar atividade</span>
+    </button>
   </div>
 
   <div class="p-3" *ngIf="error">

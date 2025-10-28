@@ -18,6 +18,7 @@ import { FormsModule } from '@angular/forms';
 import { interval, Subscription } from 'rxjs';
 import { StatusInstanceComponent } from 'src/app/pages/pages/instance-settings/components/status-instance/status-instance.component';
 import { VexLayoutService } from '@vex/services/vex-layout.service'; // <-- importar
+import { ChangeDetectorRef } from '@angular/core';
 
 
 
@@ -106,7 +107,7 @@ export class LeadsComponent {
   leadsData: Lead[] = []
   error: string | null = null;
 
-  constructor(private dashboardService: DashboardService, private layoutService: VexLayoutService,){}
+  constructor(private dashboardService: DashboardService, private layoutService: VexLayoutService,private cdr: ChangeDetectorRef){}
 
   onPresetChange(preset: PresetType) {
       this.selectedPreset = preset;
@@ -158,6 +159,7 @@ export class LeadsComponent {
         }));
         console.log('Leads carregados:', data);
         this.loading = false
+        this.cdr.detectChanges();
       },
       error: (error) => {
         console.error('Erro ao carregar leads:', error);

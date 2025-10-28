@@ -3,52 +3,13 @@ import { CommonModule, DatePipe, CurrencyPipe, NgOptimizedImage } from '@angular
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { HistoryService } from 'src/app/services/history.service';
+import { registerLocaleData } from '@angular/common';
+import localePt from '@angular/common/locales/pt';
+import { LOCALE_ID } from '@angular/core';
+import { EventKind, StageRef, UserRef, DealHistoryDto, DealHistoryUI } from './interfaces';
 
-type EventKind =
-  | 'STAGE_CHANGED'
-  | 'VALUE_CHANGED'
-  | 'OWNER_CHANGED'
-  | 'PROBABILITY_CHANGED'
-  | 'STATUS_CHANGED'
-  | 'CUSTOM_FIELD_CHANGED'
-  | 'AUTOMATION_OK'
-  | 'AUTOMATION_FAILED'
-  | 'OTHER';
+registerLocaleData(localePt);
 
-interface StageRef { id: number; name?: string; }
-interface UserRef  { id: number; name?: string; avatar_url?: string; }
-
-interface DealHistoryDto {
-  id: string;
-  account: number;
-  deal: number;
-  user: UserRef | number;
-  event_type: string;
-  from_stage?: StageRef | number | null;
-  to_stage?: StageRef | number | null;
-  field_name?: string | null;
-  before_data?: any;
-  after_data?: any;
-  description?: string | null;
-  source: string;
-  ip?: string | null;
-  user_agent?: string | null;
-  created_at: string;
-}
-
-export interface DealHistoryUI {
-  id: string;
-  createdAt: string; // ISO
-  eventKind: EventKind;
-  fieldName?: string | null;
-  fromStage?: StageRef | null;
-  toStage?: StageRef | null;
-  beforeData?: any;
-  afterData?: any;
-  description?: string | null;
-  user?: UserRef | null;
-  source?: string;
-}
 
 @Component({
   selector: 'app-deal-history',
@@ -56,9 +17,10 @@ export interface DealHistoryUI {
   imports: [CommonModule, MatIconModule, MatTooltipModule, NgOptimizedImage],
   templateUrl: './deal-history.component.html',
   styleUrls: ['./deal-history.component.scss'],
-  providers: [DatePipe, CurrencyPipe]
+  providers: [DatePipe, CurrencyPipe, {provide: LOCALE_ID, useValue: 'pt-BR'}]
 })
 export class DealHistoryComponent implements OnChanges {
+
   private historyApi = inject(HistoryService);
   private currencyPipe = inject(CurrencyPipe);
 
@@ -115,6 +77,10 @@ export class DealHistoryComponent implements OnChanges {
     this.filtro.set(target?.value ?? '');
   }
 
+  refresh(): void {
+    this.load();
+  }
+
   private load() {
     this.loading.set(true);
     this.error.set(null);
@@ -133,7 +99,6 @@ export class DealHistoryComponent implements OnChanges {
     });
   }
 
-  /** Adapter snake_case -> UI (com normalização de amount) */
   private adaptRow = (h: DealHistoryDto): DealHistoryUI => {
     const eventKind = this.mapEventKind(h);
 
@@ -155,7 +120,7 @@ export class DealHistoryComponent implements OnChanges {
       beforeData: before,
       afterData: after,
       description: h.description ?? null,
-      user: this.asUser(h.user),
+      user: this.asUser(h.user, h.user_name,),
       source: h.source,
     };
   };
@@ -165,10 +130,10 @@ export class DealHistoryComponent implements OnChanges {
     if (typeof s === 'number') return { id: s };
     return { id: s.id, name: s.name };
   }
-  private asUser(u: UserRef | number | undefined): UserRef | null {
+  private asUser(u: UserRef | number | undefined, name: string): UserRef | null {
     if (!u) return null;
-    if (typeof u === 'number') return { id: u };
-    return u;
+    if (typeof u === 'number') return { id: u, name: name };
+    return u; 
   }
 
   private mapEventKind(h: DealHistoryDto): EventKind {
@@ -303,11 +268,10 @@ export class DealHistoryComponent implements OnChanges {
 
   private fmtBRL(anyVal: any): string {
     const n = this.toNumberLoose(anyVal);
-    if (n == null) return this.asText(anyVal); // fallback textual
+    if (n == null) return this.asText(anyVal);
     return this.currencyPipe.transform(n, 'BRL', 'symbol', '1.2-2', 'pt-BR') ?? String(n);
   }
 
-  // Ícones como SVG Material (prefixo "mat:")
   iconFor(r: DealHistoryUI): string {
     switch (r.eventKind) {
       case 'STAGE_CHANGED': return 'mat:swap_horiz';

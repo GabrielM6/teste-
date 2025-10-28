@@ -5,16 +5,9 @@ import { MatOptionModule } from '@angular/material/core';
 import { ActivitiesService, ActivityModel } from 'src/app/services/activities.service';
 import { TableColumn } from '@vex/interfaces/table-column.interface';
 import { WidgetTableComponent } from 'src/app/pages/dashboards/leads/components/widget-table/widget-table.component';
+import { ActivityCompactRow } from './interfaces';
 
-export interface ActivityCompactRow {
-  id: number;
-  status: 'Concluída' | 'Atrasada' | 'Pendente';
-  start: string | null;    // ISO
-  duration: string | null; // "HH:MM:SS"
-  type: string;            // task/call/meeting...
-  title: string;           // assunto
-  owner: string;           // responsável
-}
+
 
 @Component({
   selector: 'app-activities-compact',
@@ -24,7 +17,8 @@ export interface ActivityCompactRow {
 })
 export class ActivitiesCompactComponent implements OnInit, OnChanges {
 
-  /** ⬇️ ID da oportunidade para filtrar as atividades */
+  @Input() func?: () => void
+
   @Input() dealId?: number;
 
   @Input() pageSize = 20;

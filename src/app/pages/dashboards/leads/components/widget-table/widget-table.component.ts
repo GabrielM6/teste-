@@ -1,5 +1,6 @@
 import {
   AfterViewInit,
+  ChangeDetectorRef,
   Component,
   Input,
   OnChanges,
@@ -20,7 +21,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatOptionModule } from '@angular/material/core';
 import { TableColumn } from '@vex/interfaces/table-column.interface';
-import { Lead } from 'src/app/services/dashboard.service';
+import { MatTable } from '@angular/material/table';
 
 type FilterColumn = 'nome' | 'telefone';
 type FilterState = { nome: string; telefone: string };
@@ -48,7 +49,7 @@ interface DataRow {
     MatInputModule,
     CommonModule,
     MatSelectModule,
-    MatOptionModule
+    MatOptionModule,
   ]
 })
 export class WidgetTableComponent<T>
@@ -65,40 +66,54 @@ export class WidgetTableComponent<T>
   @Input() globalFilterFn?: (row: T, term: string) => boolean;
 
   @Input() pageSizeOptions: number[] = [10, 20, 40, 80]
-  visibleColumns!: Array<keyof T | string>;
+  visibleColumns: string[] = [];
   dataSource = new MatTableDataSource<T>();
 
   @ViewChild(MatPaginator, { static: true }) paginator?: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort?: MatSort;
+  @ViewChild(MatTable) table?: MatTable<T>;
 
   // estado interno
   dataFiltered: T[] = [];
+    
+  constructor(private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
-    this.dataSource.data = this.data;
-    this.dataFiltered = [...this.dataSource.data];
+    // Initial setup
+    this.dataFiltered = [...(this.data || [])];
+    this.dataSource.data = this.dataFiltered;
 
-    // Predicate do MatTableDataSource (caso queira usar .filter futuramente)
+    // Predicate do MatTableDataSource
     this.dataSource.filterPredicate = (row: T, raw: string) => {
       const term = (raw ?? '').toLowerCase().trim();
       return this.defaultGlobalFilter(row, term);
     };
 
+    this.visibleColumns = this.columns.map(c => c.property);
     this.syncDataSource();
   }
 
   isSvgIcon(name?: string | null): boolean {
-  return !!name && name.includes(':'); // ex.: "mat:done"
-}
+    return !!name && name.includes(':'); // ex.: "mat:done"
+  }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['columns']?.currentValue) {
       this.visibleColumns = this.columns.map(c => c.property);
     }
+    
     if (changes['data']?.currentValue) {
-      this.dataSource.data = this.data;
-      this.dataFiltered = [...this.dataSource.data];
+      // 1. **CORREÇÃO:** Atualiza a lista interna base com os novos dados
+      this.dataFiltered = [...(this.data || [])];
+
+      // 2. Aplica a nova lista ao MatTableDataSource e atualiza a view
       this.syncDataSource();
+
+      // 3. Força o check de detecção de mudança.
+      this.cdr.markForCheck();
+      
+      // Volta para a primeira página para garantir que os novos dados sejam visíveis
+      this.paginator?.firstPage();
     }
   }
 
@@ -139,12 +154,16 @@ export class WidgetTableComponent<T>
       this.paginator.pageSize = size;
       this.paginator.firstPage();
     }
-    this.dataSource._updateChangeSubscription();
+    this.dataSource._updateChangeSubscription(); 
   }
 
+  // **CORREÇÃO:** Centraliza o update e notifica a MatTable para re-renderizar
   private syncDataSource() {
     this.dataSource.data = this.dataFiltered;
-    this.dataSource._updateChangeSubscription();
+    // CRÍTICO: Notifica o MatTableDataSource sobre a mudança de dados.
+    this.dataSource._updateChangeSubscription(); 
+    // CRÍTICO: Força o redraw da MatTable.
+    if (this.table) this.table.renderRows(); 
   }
 
   private defaultGlobalFilter(row: T, term: string): boolean {

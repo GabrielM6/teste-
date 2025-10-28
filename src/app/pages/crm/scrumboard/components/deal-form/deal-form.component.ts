@@ -16,8 +16,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { OriginService } from 'src/app/services/origin.service';
 import { NotesComponent } from '../notes/notes.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
-
-export type Stage = { id: number; name: string; pipeline_id: number; position: number };
+import { Stage } from './interfaces';
 
 
 @Component({

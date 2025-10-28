@@ -7,23 +7,9 @@ import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } 
 import { ActivitiesService, ActivityType, ActivityStatus, ActivityModel } from 'src/app/services/activities.service';
 import { DealService } from 'src/app/services/deal.service';
 import { OnInit } from '@angular/core';
+import { ActivityFormValue } from '../interfaces';
+import { Option } from '../interfaces';
 
-export interface ActivityFormValue {
-  subject: string;
-  description?: string;
-  date: string;
-  time: string;
-  duration: number;
-  typeId?: string;
-  ownerId?: string;
-  reminder?: string;
-  dealId?: string;
-  companyId?: string;
-  personId?: string;
-  attendeesIds: string[];
-}
-
-type Option = { id: string; label: string };
 
 @Component({
   selector: 'vex-form-atividade',
@@ -137,6 +123,10 @@ export class ActivityFormComponent implements OnInit {
         personId: this.initialValue.personId ?? this.form.value.personId,
         attendeesIds: this.initialValue.attendeesIds ?? this.form.value.attendeesIds,
       }, { emitEvent: false });
+    }
+
+    if ((ch['dealId'] || ch['open']) && this.dealId) {
+      this.form.patchValue({ dealId: String(this.dealId) }, { emitEvent: false });
     }
 
     if (this.open) {

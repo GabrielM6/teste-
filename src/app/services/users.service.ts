@@ -59,7 +59,7 @@ export class UsuariosService {
   }
 
   updateUserWithFile(id: number, fd: FormData): Observable<User> {
-  fd.append('id', String(id));
-  return this.http.patch<User>(`${this.url}/${this.crm}/usuarios/`, fd);
-}
+    fd.append('id', String(id));
+    return this.http.patch<User>(`${this.url}/${this.crm}/usuarios/`, fd);
+  }
 }
